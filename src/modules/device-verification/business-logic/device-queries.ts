@@ -1,27 +1,25 @@
 import { fetchDevice } from "@/modules/device-verification/domain/fetch-device";
-import type { DeviceQueryParams } from "@/modules/device-verification/domain/device-verification-types";
 import { queryOptions } from "@tanstack/react-query";
 import type { KitaruApiRuntime } from "@zenml/shared-kitaru/api";
 
 export type DeviceDetailQueryArgs = {
 	deviceId: string;
-	queryParams?: DeviceQueryParams;
+	userCode: string;
 };
 
 export const deviceQueryKeys = {
 	all: (scopeKey: string) => [scopeKey, "device"] as const,
-	detail: (scopeKey: string, deviceId: string) =>
-		[...deviceQueryKeys.all(scopeKey), deviceId] as const,
+	detail: (scopeKey: string, deviceId: string, userCode: string) =>
+		[...deviceQueryKeys.all(scopeKey), deviceId, userCode] as const,
 };
 
 export const deviceQueries = {
 	detail: (
-		{ deviceId, queryParams = {} }: DeviceDetailQueryArgs,
+		{ deviceId, userCode }: DeviceDetailQueryArgs,
 		{ kitaruApiClient, scopeKey }: KitaruApiRuntime
 	) =>
 		queryOptions({
-			queryKey: [...deviceQueryKeys.detail(scopeKey, deviceId), queryParams],
-			queryFn: () =>
-				fetchDevice({ deviceId, queryParams }, { kitaruApiClient }),
+			queryKey: deviceQueryKeys.detail(scopeKey, deviceId, userCode),
+			queryFn: () => fetchDevice({ deviceId, userCode }, { kitaruApiClient }),
 		}),
 };

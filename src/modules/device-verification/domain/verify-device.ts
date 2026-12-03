@@ -16,7 +16,7 @@ export async function verifyDevice(
 	{ deviceId, payload }: VerifyDeviceArgs,
 	{ kitaruApiClient }: KitaruApiClientContext
 ): Promise<Device> {
-	const response = await kitaruApiClient.PUT(
+	const response = await kitaruApiClient.POST(
 		"/api/v1/devices/{device_id}/verify",
 		{
 			params: {

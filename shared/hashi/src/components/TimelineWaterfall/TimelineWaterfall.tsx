@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useHotkeys } from "@tanstack/react-hotkeys";
 import { cn } from "@zenml/hashi/lib/utils";
 import {
 	buildTimeMap,
@@ -129,33 +130,26 @@ export function TimelineWaterfall({
 		}
 	}, [flattenedCount, autoZoomThreshold, zoom, zoomMin, onZoomChange]);
 
-	useEffect(() => {
-		if (!enableKeyboardZoom) return;
-		const onKey = (e: KeyboardEvent) => {
-			const target = e.target as HTMLElement | null;
-			if (
-				target &&
-				(target.tagName === "INPUT" ||
-					target.tagName === "TEXTAREA" ||
-					target.isContentEditable)
-			) {
-				return;
-			}
-			if (e.metaKey || e.ctrlKey || e.altKey) return;
-			if (e.key === "+" || e.key === "=") {
-				e.preventDefault();
-				onZoomChange(Math.min(zoomMax, +(zoom * zoomStep).toFixed(2)));
-			} else if (e.key === "-" || e.key === "_") {
-				e.preventDefault();
-				onZoomChange(Math.max(zoomMin, +(zoom / zoomStep).toFixed(2)));
-			} else if (e.key === "0") {
-				e.preventDefault();
-				onZoomChange(zoomMin);
-			}
-		};
-		window.addEventListener("keydown", onKey);
-		return () => window.removeEventListener("keydown", onKey);
-	}, [enableKeyboardZoom, zoom, zoomMin, zoomMax, zoomStep, onZoomChange]);
+	const zoomIn = () =>
+		onZoomChange(Math.min(zoomMax, +(zoom * zoomStep).toFixed(2)));
+	const zoomOut = () =>
+		onZoomChange(Math.max(zoomMin, +(zoom / zoomStep).toFixed(2)));
+	// Bare keys with no modifier; they stand down while the user types.
+	useHotkeys(
+		[
+			{ hotkey: "+", callback: zoomIn },
+			{ hotkey: "=", callback: zoomIn },
+			{ hotkey: "-", callback: zoomOut },
+			{ hotkey: "_", callback: zoomOut },
+			{ hotkey: "0", callback: () => onZoomChange(zoomMin) },
+		],
+		{
+			enabled: enableKeyboardZoom,
+			target: typeof window === "undefined" ? null : window,
+			ignoreInputs: true,
+			stopPropagation: false,
+		}
+	);
 
 	const handleNameColDragStart = (e: React.MouseEvent) => {
 		e.preventDefault();
@@ -180,16 +174,27 @@ export function TimelineWaterfall({
 		dragCleanupRef.current = cleanup;
 	};
 
+	// h-full + min-h-0 so the scroller shrinks to whatever the parent leaves it;
+	// against an auto-height parent it falls back to content height and never
+	// scrolls. The outer box stays unscrolled so the resize handle and the
+	// minimap below can anchor to the visible pane.
 	return (
-		<div className="relative">
-			<div ref={setWaterfallRef} className="overflow-x-auto">
+		<div className="relative flex h-full min-h-0 flex-col">
+			<div
+				ref={setWaterfallRef}
+				data-slot="timeline-scroller"
+				className="min-h-0 flex-1 overflow-auto"
+			>
 				<div
 					className="relative flex flex-col"
 					style={{ minWidth: `${zoom * 100}%` }}
 				>
-					<div className="border-border bg-background sticky top-0 z-30 flex items-stretch border-b">
+					<div
+						data-slot="timeline-axis-header"
+						className="sticky top-0 z-30 flex items-stretch border-b border-border bg-background"
+					>
 						<div
-							className="bg-background border-border sticky left-0 z-10 shrink-0 border-r"
+							className="sticky left-0 z-10 shrink-0 border-r border-border bg-background"
 							style={{ width: nameColWidth }}
 						/>
 						<div className="relative flex-1 py-1.5">
@@ -290,7 +295,7 @@ export function TimelineWaterfall({
 									<div
 										key={`fork-marker-${i}-${markerMs}`}
 										aria-hidden
-										className="border-warning absolute top-0 bottom-0 border-l border-dashed"
+										className="absolute top-0 bottom-0 border-l border-dashed border-warning"
 										style={{ left: `${timeMap.msToPct(markerMs)}%` }}
 									/>
 								))}
@@ -300,7 +305,7 @@ export function TimelineWaterfall({
 				</div>
 			</div>
 			<div
-				className="hover:bg-primary/50 absolute top-0 bottom-0 z-40 w-px cursor-col-resize bg-transparent after:absolute after:inset-y-0 after:-right-1 after:-left-1"
+				className="absolute top-0 bottom-0 z-40 w-px cursor-col-resize bg-transparent after:absolute after:inset-y-0 after:-right-1 after:-left-1 hover:bg-primary/50"
 				style={{ left: nameColWidth - 1 }}
 				onMouseDown={handleNameColDragStart}
 				role="separator"

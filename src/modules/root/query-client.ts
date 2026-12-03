@@ -1,3 +1,4 @@
+import { clearAuthToken } from "@/shared/api/utils/auth-token";
 import { isFetchError } from "@zenml/shared-kitaru/api/domain";
 import { QueryCache, QueryClient } from "@tanstack/react-query";
 
@@ -23,6 +24,7 @@ export const queryClient = new QueryClient({
 	queryCache: new QueryCache({
 		onError: (error) => {
 			if (isFetchError(error) && error.status === 401) {
+				clearAuthToken();
 				redirectToLogin();
 			}
 		},

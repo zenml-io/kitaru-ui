@@ -71,11 +71,11 @@ function GapBand({ gap, label }: { gap: IdleGap; label: string }) {
 	const tone = GAP_TONE_STYLES[gap.tone];
 	return (
 		<div className="w-[760px] max-w-full">
-			<p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
+			<p className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 				{label}
 			</p>
-			<div className="border-border bg-background relative h-28 overflow-hidden rounded-lg border">
-				<div className="divide-border/70 absolute inset-0 flex flex-col divide-y">
+			<div className="relative h-28 overflow-hidden rounded-lg border border-border bg-background">
+				<div className="absolute inset-0 flex flex-col divide-y divide-border/70">
 					{Array.from({ length: 4 }).map((_, i) => (
 						<div key={i} className="flex-1" />
 					))}
@@ -89,7 +89,7 @@ function GapBand({ gap, label }: { gap: IdleGap; label: string }) {
 				/>
 				<TimelineGapStripe gap={gap} />
 			</div>
-			<p className="text-muted-foreground mt-2 text-xs">
+			<p className="mt-2 text-xs text-muted-foreground">
 				Hover the band for the tooltip.
 			</p>
 		</div>

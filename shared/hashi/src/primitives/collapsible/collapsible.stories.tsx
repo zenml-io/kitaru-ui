@@ -35,12 +35,12 @@ type Story = StoryObj<typeof Collapsible>;
 export const Default: Story = {
 	render: (args) => (
 		<Collapsible {...args} className="w-80">
-			<CollapsibleTrigger className="border-border bg-secondary text-foreground hover:bg-secondary/80 group/collapse flex w-full cursor-pointer items-center justify-between rounded-md border px-4 py-2.5 text-left text-sm font-medium transition-colors">
+			<CollapsibleTrigger className="group/collapse flex w-full cursor-pointer items-center justify-between rounded-md border border-border bg-secondary px-4 py-2.5 text-left text-sm font-medium text-foreground transition-colors hover:bg-secondary/80">
 				Toggle section
-				<ChevronDown className="text-muted-foreground size-4 transition-transform group-data-[panel-open]/collapse:rotate-180" />
+				<ChevronDown className="size-4 text-muted-foreground transition-transform group-data-[panel-open]/collapse:rotate-180" />
 			</CollapsibleTrigger>
 			<CollapsibleContent>
-				<div className="border-border bg-card text-muted-foreground mt-1 rounded-md border px-4 py-3 text-sm">
+				<div className="mt-1 rounded-md border border-border bg-card px-4 py-3 text-sm text-muted-foreground">
 					Hidden content revealed when the trigger is activated.
 				</div>
 			</CollapsibleContent>
@@ -60,24 +60,24 @@ export const Controlled: Story = {
 					<button
 						type="button"
 						onClick={() => setOpen((v) => !v)}
-						className="border-border bg-card text-foreground hover:bg-secondary rounded-md border px-3 py-1.5 text-xs transition-colors"
+						className="rounded-md border border-border bg-card px-3 py-1.5 text-xs text-foreground transition-colors hover:bg-secondary"
 					>
 						{open ? "Collapse" : "Expand"} externally
 					</button>
-					<span className="text-muted-foreground text-xs tabular-nums">
+					<span className="text-xs text-muted-foreground tabular-nums">
 						open: {String(open)}
 					</span>
 				</div>
 				<Collapsible open={open} onOpenChange={setOpen}>
-					<CollapsibleTrigger className="border-border bg-secondary text-foreground hover:bg-secondary/80 flex w-full cursor-pointer items-center justify-between rounded-md border px-4 py-2.5 text-left text-sm font-medium transition-colors">
+					<CollapsibleTrigger className="flex w-full cursor-pointer items-center justify-between rounded-md border border-border bg-secondary px-4 py-2.5 text-left text-sm font-medium text-foreground transition-colors hover:bg-secondary/80">
 						Pipeline config
 						<ChevronDown
-							className="text-muted-foreground size-4 transition-transform"
+							className="size-4 text-muted-foreground transition-transform"
 							style={{ transform: open ? "rotate(180deg)" : "rotate(0deg)" }}
 						/>
 					</CollapsibleTrigger>
 					<CollapsibleContent>
-						<div className="border-border bg-card text-muted-foreground mt-1 space-y-1 rounded-md border px-4 py-3 font-mono text-xs">
+						<div className="mt-1 space-y-1 rounded-md border border-border bg-card px-4 py-3 font-mono text-xs text-muted-foreground">
 							<div className="flex justify-between">
 								<span>schedule</span>
 								<span className="text-foreground">0 */6 * * *</span>
@@ -106,24 +106,24 @@ export const TriggerVariants: Story = {
 		<div className="flex w-96 flex-col gap-4">
 			{/* Outlined card header */}
 			<div>
-				<p className="text-2xs text-muted-foreground mb-1.5 font-medium tracking-wider uppercase">
+				<p className="mb-1.5 text-2xs font-medium tracking-wider text-muted-foreground uppercase">
 					Outlined card header
 				</p>
 				<Collapsible
 					defaultOpen
-					className="border-border overflow-hidden rounded-lg border"
+					className="overflow-hidden rounded-lg border border-border"
 				>
-					<CollapsibleTrigger className="bg-secondary data-[open]:border-border group/collapse flex w-full cursor-pointer items-center gap-2 px-4 py-2.5 text-left transition-all hover:brightness-[0.98] data-[open]:border-b">
-						<ChevronDown className="text-muted-foreground size-3.5 shrink-0 -rotate-90 transition-transform group-data-[panel-open]/collapse:rotate-0" />
-						<span className="text-foreground text-xs font-medium">
+					<CollapsibleTrigger className="group/collapse flex w-full cursor-pointer items-center gap-2 bg-secondary px-4 py-2.5 text-left transition-all hover:brightness-[0.98] data-[open]:border-b data-[open]:border-border">
+						<ChevronDown className="size-3.5 shrink-0 -rotate-90 text-muted-foreground transition-transform group-data-[panel-open]/collapse:rotate-0" />
+						<span className="text-xs font-medium text-foreground">
 							Stack Components
 						</span>
-						<span className="text-2xs text-muted-foreground ml-auto tabular-nums">
+						<span className="ml-auto text-2xs text-muted-foreground tabular-nums">
 							4 components
 						</span>
 					</CollapsibleTrigger>
 					<CollapsibleContent>
-						<div className="bg-card text-muted-foreground px-4 py-3 text-xs">
+						<div className="bg-card px-4 py-3 text-xs text-muted-foreground">
 							kubeflow · s3-zenfiles · aws-ecr-eu · mlflow
 						</div>
 					</CollapsibleContent>
@@ -132,28 +132,28 @@ export const TriggerVariants: Story = {
 
 			{/* Section label with divider line */}
 			<div>
-				<p className="text-2xs text-muted-foreground mb-1.5 font-medium tracking-wider uppercase">
+				<p className="mb-1.5 text-2xs font-medium tracking-wider text-muted-foreground uppercase">
 					Section label + divider
 				</p>
 				<Collapsible defaultOpen>
 					<CollapsibleTrigger className="group/collapse flex w-full cursor-pointer items-center gap-1.5 px-0 py-2 text-left">
-						<ChevronDown className="text-muted-foreground size-3.5 shrink-0 -rotate-90 transition-transform group-data-[panel-open]/collapse:rotate-0" />
-						<span className="text-2xs text-muted-foreground font-semibold tracking-wider uppercase">
+						<ChevronDown className="size-3.5 shrink-0 -rotate-90 text-muted-foreground transition-transform group-data-[panel-open]/collapse:rotate-0" />
+						<span className="text-2xs font-semibold tracking-wider text-muted-foreground uppercase">
 							Docker Image
 						</span>
-						<span className="bg-border ml-2 h-px flex-1" />
+						<span className="ml-2 h-px flex-1 bg-border" />
 					</CollapsibleTrigger>
 					<CollapsibleContent>
-						<div className="text-muted-foreground space-y-1 pb-2 pl-5 text-xs">
+						<div className="space-y-1 pb-2 pl-5 text-xs text-muted-foreground">
 							<div className="flex justify-between">
 								<span>Image</span>
-								<span className="text-foreground font-mono">
+								<span className="font-mono text-foreground">
 									eu.gcr.io/zenml/runner:1.4.2
 								</span>
 							</div>
 							<div className="flex justify-between">
 								<span>Registry</span>
-								<span className="text-foreground font-mono">aws-ecr-eu</span>
+								<span className="font-mono text-foreground">aws-ecr-eu</span>
 							</div>
 						</div>
 					</CollapsibleContent>
@@ -162,17 +162,17 @@ export const TriggerVariants: Story = {
 
 			{/* Chevron-right style (rotates to down when open) */}
 			<div>
-				<p className="text-2xs text-muted-foreground mb-1.5 font-medium tracking-wider uppercase">
+				<p className="mb-1.5 text-2xs font-medium tracking-wider text-muted-foreground uppercase">
 					Chevron-right rotates to down
 				</p>
 				<Collapsible defaultOpen>
-					<CollapsibleTrigger className="hover:bg-secondary group/collapse flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors">
-						<ChevronRight className="text-muted-foreground size-4 shrink-0 transition-transform group-data-[panel-open]/collapse:rotate-90" />
-						<Settings2 className="text-muted-foreground size-4 shrink-0" />
-						<span className="text-foreground text-sm">Advanced settings</span>
+					<CollapsibleTrigger className="group/collapse flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-secondary">
+						<ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]/collapse:rotate-90" />
+						<Settings2 className="size-4 shrink-0 text-muted-foreground" />
+						<span className="text-sm text-foreground">Advanced settings</span>
 					</CollapsibleTrigger>
 					<CollapsibleContent>
-						<div className="border-border bg-card text-muted-foreground mt-1 ml-8 rounded-md border px-3 py-2 text-xs">
+						<div className="mt-1 ml-8 rounded-md border border-border bg-card px-3 py-2 text-xs text-muted-foreground">
 							max_parallelism: 4 · enable_cache: true
 						</div>
 					</CollapsibleContent>
@@ -189,19 +189,19 @@ export const DefaultClosed: Story = {
 	render: () => (
 		<Collapsible
 			defaultOpen={false}
-			className="border-border w-80 overflow-hidden rounded-lg border"
+			className="w-80 overflow-hidden rounded-lg border border-border"
 		>
-			<CollapsibleTrigger className="bg-secondary data-[open]:border-border group/collapse flex w-full cursor-pointer items-center gap-2 px-4 py-2.5 text-left transition-all hover:brightness-[0.98] data-[open]:border-b">
-				<ChevronDown className="text-muted-foreground size-3.5 shrink-0 -rotate-90 transition-transform group-data-[panel-open]/collapse:rotate-0" />
-				<span className="text-foreground text-xs font-medium">
+			<CollapsibleTrigger className="group/collapse flex w-full cursor-pointer items-center gap-2 bg-secondary px-4 py-2.5 text-left transition-all hover:brightness-[0.98] data-[open]:border-b data-[open]:border-border">
+				<ChevronDown className="size-3.5 shrink-0 -rotate-90 text-muted-foreground transition-transform group-data-[panel-open]/collapse:rotate-0" />
+				<span className="text-xs font-medium text-foreground">
 					Environment variables
 				</span>
-				<span className="text-2xs text-muted-foreground ml-auto">
+				<span className="ml-auto text-2xs text-muted-foreground">
 					8 variables
 				</span>
 			</CollapsibleTrigger>
 			<CollapsibleContent>
-				<div className="bg-card text-muted-foreground px-4 py-3 font-mono text-xs">
+				<div className="bg-card px-4 py-3 font-mono text-xs text-muted-foreground">
 					ZENML_SERVER_URL · AWS_REGION · S3_BUCKET · ...
 				</div>
 			</CollapsibleContent>
@@ -217,19 +217,19 @@ export const Disabled: Story = {
 		<Collapsible
 			disabled
 			defaultOpen={false}
-			className="border-border w-80 overflow-hidden rounded-lg border opacity-60"
+			className="w-80 overflow-hidden rounded-lg border border-border opacity-60"
 		>
-			<CollapsibleTrigger className="bg-secondary flex w-full cursor-not-allowed items-center gap-2 px-4 py-2.5 text-left">
-				<ChevronDown className="text-muted-foreground size-3.5 shrink-0" />
-				<span className="text-foreground text-xs font-medium">
+			<CollapsibleTrigger className="flex w-full cursor-not-allowed items-center gap-2 bg-secondary px-4 py-2.5 text-left">
+				<ChevronDown className="size-3.5 shrink-0 text-muted-foreground" />
+				<span className="text-xs font-medium text-foreground">
 					Checkpoint outputs
 				</span>
-				<span className="text-2xs text-muted-foreground ml-auto">
+				<span className="ml-auto text-2xs text-muted-foreground">
 					not available
 				</span>
 			</CollapsibleTrigger>
 			<CollapsibleContent>
-				<div className="bg-card text-muted-foreground px-4 py-3 text-xs">
+				<div className="bg-card px-4 py-3 text-xs text-muted-foreground">
 					This content is unreachable while disabled.
 				</div>
 			</CollapsibleContent>
@@ -244,18 +244,18 @@ export const LongContent: Story = {
 	render: () => (
 		<Collapsible
 			defaultOpen
-			className="border-border w-96 overflow-hidden rounded-lg border"
+			className="w-96 overflow-hidden rounded-lg border border-border"
 		>
-			<CollapsibleTrigger className="bg-secondary data-[open]:border-border group/collapse flex w-full cursor-pointer items-center gap-2 px-4 py-2.5 text-left transition-all hover:brightness-[0.98] data-[open]:border-b">
-				<ChevronDown className="text-muted-foreground size-3.5 shrink-0 -rotate-90 transition-transform group-data-[panel-open]/collapse:rotate-0" />
-				<span className="text-foreground text-xs font-medium">Traceback</span>
+			<CollapsibleTrigger className="group/collapse flex w-full cursor-pointer items-center gap-2 bg-secondary px-4 py-2.5 text-left transition-all hover:brightness-[0.98] data-[open]:border-b data-[open]:border-border">
+				<ChevronDown className="size-3.5 shrink-0 -rotate-90 text-muted-foreground transition-transform group-data-[panel-open]/collapse:rotate-0" />
+				<span className="text-xs font-medium text-foreground">Traceback</span>
 			</CollapsibleTrigger>
 			<CollapsibleContent>
 				<div
 					role="group"
 					aria-label="Stack trace"
 					tabIndex={0}
-					className="bg-card text-muted-foreground max-h-48 overflow-y-auto px-4 py-3 font-mono text-xs leading-relaxed"
+					className="max-h-48 overflow-y-auto bg-card px-4 py-3 font-mono text-xs leading-relaxed text-muted-foreground"
 				>
 					{Array.from({ length: 18 }, (_, i) => (
 						<p key={i} className="py-0.5">
@@ -308,19 +308,19 @@ export const Stacked: Story = {
 					<Collapsible
 						key={section.id}
 						defaultOpen={section.id === "orchestrator"}
-						className="border-border overflow-hidden rounded-lg border"
+						className="overflow-hidden rounded-lg border border-border"
 					>
-						<CollapsibleTrigger className="bg-secondary data-[open]:border-border group/collapse flex w-full cursor-pointer items-center gap-2 px-4 py-2.5 text-left transition-all hover:brightness-[0.98] data-[open]:border-b">
-							<ChevronDown className="text-muted-foreground size-3.5 shrink-0 -rotate-90 transition-transform group-data-[panel-open]/collapse:rotate-0" />
-							<span className="text-foreground w-36 shrink-0 text-xs font-medium">
+						<CollapsibleTrigger className="group/collapse flex w-full cursor-pointer items-center gap-2 bg-secondary px-4 py-2.5 text-left transition-all hover:brightness-[0.98] data-[open]:border-b data-[open]:border-border">
+							<ChevronDown className="size-3.5 shrink-0 -rotate-90 text-muted-foreground transition-transform group-data-[panel-open]/collapse:rotate-0" />
+							<span className="w-36 shrink-0 text-xs font-medium text-foreground">
 								{section.label}
 							</span>
-							<span className="text-muted-foreground truncate font-mono text-xs">
+							<span className="truncate font-mono text-xs text-muted-foreground">
 								{section.badge}
 							</span>
 						</CollapsibleTrigger>
 						<CollapsibleContent>
-							<div className="bg-card text-muted-foreground px-4 py-3 font-mono text-xs leading-relaxed">
+							<div className="bg-card px-4 py-3 font-mono text-xs leading-relaxed text-muted-foreground">
 								{section.details}
 							</div>
 						</CollapsibleContent>
@@ -348,34 +348,34 @@ export const Composed: Story = {
 			<div className="w-[480px]">
 				<Collapsible
 					defaultOpen
-					className="border-border bg-card overflow-hidden rounded-lg border"
+					className="overflow-hidden rounded-lg border border-border bg-card"
 				>
-					<CollapsibleTrigger className="border-border hover:bg-accent/30 group/collapse flex h-10 w-full cursor-pointer items-center gap-2 border-b px-4 text-left transition-colors">
-						<span className="bg-destructive size-2 shrink-0 rounded-full" />
-						<span className="text-foreground shrink-0 font-mono text-xs font-semibold">
+					<CollapsibleTrigger className="group/collapse flex h-10 w-full cursor-pointer items-center gap-2 border-b border-border px-4 text-left transition-colors hover:bg-accent/30">
+						<span className="size-2 shrink-0 rounded-full bg-destructive" />
+						<span className="shrink-0 font-mono text-xs font-semibold text-foreground">
 							train_classifier
 						</span>
-						<span className="text-muted-foreground flex-1 truncate text-xs">
+						<span className="flex-1 truncate text-xs text-muted-foreground">
 							ValueError: Input shape mismatch — expected (None, 768), got
 							(None, 512)
 						</span>
-						<span className="text-2xs text-destructive shrink-0 font-mono tabular-nums">
+						<span className="shrink-0 font-mono text-2xs text-destructive tabular-nums">
 							failed
 						</span>
-						<ChevronDown className="text-muted-foreground size-3.5 shrink-0 -rotate-90 transition-transform group-data-[panel-open]/collapse:rotate-0" />
+						<ChevronDown className="size-3.5 shrink-0 -rotate-90 text-muted-foreground transition-transform group-data-[panel-open]/collapse:rotate-0" />
 					</CollapsibleTrigger>
 
 					<CollapsibleContent>
 						<div className="flex flex-col gap-4 p-4">
 							<div>
-								<p className="text-2xs text-muted-foreground mb-2 font-semibold tracking-wider uppercase">
+								<p className="mb-2 text-2xs font-semibold tracking-wider text-muted-foreground uppercase">
 									Error
 								</p>
-								<div className="border-border bg-muted/30 rounded-md border p-3">
-									<p className="text-destructive font-mono text-xs font-medium">
+								<div className="rounded-md border border-border bg-muted/30 p-3">
+									<p className="font-mono text-xs font-medium text-destructive">
 										ValueError
 									</p>
-									<p className="text-2xs text-muted-foreground mt-1 font-mono leading-relaxed">
+									<p className="mt-1 font-mono text-2xs leading-relaxed text-muted-foreground">
 										Input shape mismatch — expected (None, 768), got (None,
 										512). Ensure the embedding model matches the downstream
 										classifier input.
@@ -384,19 +384,19 @@ export const Composed: Story = {
 							</div>
 
 							<div>
-								<p className="text-2xs text-muted-foreground mb-2 font-semibold tracking-wider uppercase">
+								<p className="mb-2 text-2xs font-semibold tracking-wider text-muted-foreground uppercase">
 									Resume from this step
 								</p>
-								<div className="group border-border bg-muted/30 relative overflow-hidden rounded-md border">
+								<div className="group relative overflow-hidden rounded-md border border-border bg-muted/30">
 									<div className="absolute top-2 right-2 z-10">
 										<button
 											type="button"
 											onClick={handleCopy}
 											aria-label={copied ? "Copied" : "Copy command"}
-											className="border-border bg-card text-muted-foreground hover:text-foreground flex size-7 items-center justify-center rounded-md border opacity-0 transition-opacity group-hover:opacity-100"
+											className="flex size-7 items-center justify-center rounded-md border border-border bg-card text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 hover:text-foreground"
 										>
 											{copied ? (
-												<Check className="text-success size-3.5" />
+												<Check className="size-3.5 text-success" />
 											) : (
 												<Copy className="size-3.5" />
 											)}
@@ -406,7 +406,7 @@ export const Composed: Story = {
 										role="group"
 										aria-label="Command"
 										tabIndex={0}
-										className="text-foreground overflow-x-auto px-4 py-3 font-mono text-xs"
+										className="overflow-x-auto px-4 py-3 font-mono text-xs text-foreground"
 									>
 										<code>
 											zenml pipeline run training-pipeline --step

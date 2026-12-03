@@ -29,6 +29,10 @@ const meta: Meta<typeof TabsBar> = {
 			control: "select",
 			options: ["page", "panel"],
 		},
+		width: {
+			control: "select",
+			options: ["contained", "full"],
+		},
 	},
 };
 
@@ -74,7 +78,7 @@ export const Default: Story = {
 		// eslint-disable-next-line react-hooks/rules-of-hooks
 		const [active, setActive] = useState(args.activeTab ?? "overview");
 		return (
-			<div className="border-border overflow-hidden rounded-lg border">
+			<div className="overflow-hidden rounded-lg border border-border">
 				<TabsBar
 					{...args}
 					tabs={flowTabs}
@@ -97,10 +101,10 @@ export const Surfaces: Story = {
 		return (
 			<div className="flex flex-col gap-8">
 				<div>
-					<p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
+					<p className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 						surface="page" — layout chrome, full-bleed bg-card
 					</p>
-					<div className="border-border overflow-hidden rounded-lg border">
+					<div className="overflow-hidden rounded-lg border border-border">
 						<TabsBar
 							surface="page"
 							tabs={flowTabs}
@@ -112,10 +116,10 @@ export const Surfaces: Story = {
 				</div>
 
 				<div>
-					<p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
+					<p className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 						surface="panel" — scoped content panel, bg-secondary
 					</p>
-					<div className="border-border overflow-hidden rounded-lg border">
+					<div className="overflow-hidden rounded-lg border border-border">
 						<TabsBar
 							surface="panel"
 							tabs={flowTabs}
@@ -131,6 +135,43 @@ export const Surfaces: Story = {
 };
 
 // ---------------------------------------------------------------------------
+// Widths
+// ---------------------------------------------------------------------------
+
+/**
+ * `width` only affects `surface="page"`. Keep it matched to the
+ * `PageIdentityHeader` above the bar: `"contained"` for container-centered
+ * pages, `"full"` for full-bleed pages with their own side rails.
+ */
+export const Widths: Story = {
+	render: () => {
+		// eslint-disable-next-line react-hooks/rules-of-hooks
+		const [active, setActive] = useState("overview");
+		return (
+			<div className="flex flex-col gap-8">
+				{(["contained", "full"] as const).map((width) => (
+					<div key={width}>
+						<p className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
+							width="{width}"
+						</p>
+						<div className="overflow-hidden rounded-lg border border-border">
+							<TabsBar
+								surface="page"
+								width={width}
+								tabs={flowTabs}
+								activeTab={active}
+								onTabChange={setActive}
+								sticky={false}
+							/>
+						</div>
+					</div>
+				))}
+			</div>
+		);
+	},
+};
+
+// ---------------------------------------------------------------------------
 // WithBadge
 // ---------------------------------------------------------------------------
 
@@ -140,7 +181,7 @@ export const WithBadge: Story = {
 		// eslint-disable-next-line react-hooks/rules-of-hooks
 		const [active, setActive] = useState("executions");
 		return (
-			<div className="border-border overflow-hidden rounded-lg border">
+			<div className="overflow-hidden rounded-lg border border-border">
 				<TabsBar
 					surface="panel"
 					tabs={flowTabs}
@@ -170,10 +211,10 @@ export const WithActions: Story = {
 		return (
 			<div className="flex flex-col gap-8">
 				<div>
-					<p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
+					<p className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 						Flow page — single action
 					</p>
-					<div className="border-border overflow-hidden rounded-lg border">
+					<div className="overflow-hidden rounded-lg border border-border">
 						<TabsBar
 							surface="panel"
 							tabs={flowTabs}
@@ -191,10 +232,10 @@ export const WithActions: Story = {
 				</div>
 
 				<div>
-					<p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
+					<p className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 						Execution page — multiple actions
 					</p>
-					<div className="border-border overflow-hidden rounded-lg border">
+					<div className="overflow-hidden rounded-lg border border-border">
 						<TabsBar
 							surface="panel"
 							tabs={executionTabs}
@@ -218,10 +259,10 @@ export const WithActions: Story = {
 				</div>
 
 				<div>
-					<p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
+					<p className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 						Artifact page — icon-only action
 					</p>
-					<div className="border-border overflow-hidden rounded-lg border">
+					<div className="overflow-hidden rounded-lg border border-border">
 						<TabsBar
 							surface="panel"
 							tabs={artifactTabs}
@@ -255,7 +296,7 @@ export const NoActions: Story = {
 		// eslint-disable-next-line react-hooks/rules-of-hooks
 		const [active, setActive] = useState("overview");
 		return (
-			<div className="border-border overflow-hidden rounded-lg border">
+			<div className="overflow-hidden rounded-lg border border-border">
 				<TabsBar
 					surface="panel"
 					tabs={flowTabs}
@@ -278,7 +319,7 @@ export const Composed: Story = {
 		// eslint-disable-next-line react-hooks/rules-of-hooks
 		const [active, setActive] = useState("execution");
 		return (
-			<div className="bg-background min-h-48 overflow-hidden rounded-lg border">
+			<div className="min-h-48 overflow-hidden rounded-lg border bg-background">
 				<TabsBar
 					surface="page"
 					tabs={executionTabs}
@@ -298,7 +339,7 @@ export const Composed: Story = {
 						</>
 					}
 				/>
-				<div className="text-muted-foreground px-8 py-6 text-sm">
+				<div className="px-8 py-6 text-sm text-muted-foreground">
 					Active tab: <strong className="text-foreground">{active}</strong>
 				</div>
 			</div>

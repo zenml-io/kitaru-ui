@@ -38,7 +38,7 @@ export function TimelineAxis({
 	return (
 		<div
 			ref={setContainerEl}
-			className="text-2xs text-muted-foreground relative h-5 flex-1 font-mono tabular-nums"
+			className="relative h-5 flex-1 font-mono text-2xs text-muted-foreground tabular-nums"
 			style={{ marginLeft: leftPadPx, marginRight: rightPadPx }}
 		>
 			{markers.map((marker, i) => {
@@ -58,7 +58,7 @@ export function TimelineAxis({
 						}}
 					>
 						{marker.label}
-						<span className="bg-border mx-auto mt-0.5 block h-1.5 w-px" />
+						<span className="mx-auto mt-0.5 block h-1.5 w-px bg-border" />
 					</span>
 				);
 			})}

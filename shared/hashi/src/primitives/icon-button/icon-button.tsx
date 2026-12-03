@@ -19,6 +19,10 @@ interface IconButtonProps extends Omit<
 	variant?: ButtonProps["variant"];
 	size?: ButtonProps["size"];
 	tooltipSide?: "top" | "bottom" | "left" | "right";
+	/** Gap between the button and its tooltip, in px. */
+	tooltipSideOffset?: number;
+	/** The shortcut shown as keycaps in the tooltip. */
+	keys?: string | readonly string[];
 	render?: useRender.ComponentProps<"button">["render"];
 }
 
@@ -28,12 +32,17 @@ function IconButton({
 	variant = "ghost",
 	size = "icon-sm",
 	tooltipSide = "bottom",
+	tooltipSideOffset,
+	keys,
 	render,
 	...rest
 }: IconButtonProps) {
 	return (
 		<Tooltip>
+			{/* The trigger's own data-slot would replace the button's, and the
+			    secondary fill in globals.css is keyed on data-slot="button". */}
 			<TooltipTrigger
+				data-slot="button"
 				render={
 					<Button
 						render={render}
@@ -46,7 +55,15 @@ function IconButton({
 			>
 				{icon}
 			</TooltipTrigger>
-			<TooltipContent side={tooltipSide}>{label}</TooltipContent>
+			<TooltipContent
+				side={tooltipSide}
+				{...(tooltipSideOffset !== undefined && {
+					sideOffset: tooltipSideOffset,
+				})}
+				{...(keys !== undefined && { keys })}
+			>
+				{label}
+			</TooltipContent>
 		</Tooltip>
 	);
 }

@@ -31,8 +31,8 @@ export const Default: Story = {
 	args: {
 		children: (
 			<div className="flex items-center gap-2">
-				<Workflow className="text-muted-foreground size-4" aria-hidden />
-				<span className="text-foreground text-lg font-semibold">
+				<Workflow className="size-4 text-muted-foreground" aria-hidden />
+				<span className="text-lg font-semibold text-foreground">
 					production-traces
 				</span>
 			</div>
@@ -51,8 +51,8 @@ export const WithActions: Story = {
 		<IdentityBand>
 			<div className="flex items-center justify-between gap-4">
 				<div className="flex items-center gap-2">
-					<Workflow className="text-muted-foreground size-4" aria-hidden />
-					<span className="text-foreground text-lg font-semibold">
+					<Workflow className="size-4 text-muted-foreground" aria-hidden />
+					<span className="text-lg font-semibold text-foreground">
 						nightly-finetune
 					</span>
 				</div>
@@ -73,7 +73,7 @@ export const WithActions: Story = {
 export const CustomPadding: Story = {
 	render: () => (
 		<IdentityBand className="px-4 py-3">
-			<span className="text-muted-foreground text-sm">
+			<span className="text-sm text-muted-foreground">
 				Tighter padding via className
 			</span>
 		</IdentityBand>
@@ -92,14 +92,14 @@ export const Composed: Story = {
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<div className="flex min-w-0 items-center gap-3">
 					<Workflow
-						className="text-muted-foreground size-5 shrink-0"
+						className="size-5 shrink-0 text-muted-foreground"
 						aria-hidden
 					/>
 					<div className="flex min-w-0 flex-col">
-						<span className="text-foreground truncate text-lg font-semibold">
+						<span className="truncate text-lg font-semibold text-foreground">
 							feature-engineering-pipeline
 						</span>
-						<span className="text-muted-foreground inline-flex items-center gap-1.5 font-mono text-xs">
+						<span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
 							<GitBranch className="size-3" aria-hidden />
 							main · a4f1c2e
 						</span>

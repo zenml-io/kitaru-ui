@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect } from "storybook/test";
 import type { TimelineNode } from "@zenml/hashi/lib/timeline/types";
 import { TimelineWaterfall } from "./TimelineWaterfall";
 import { buildTimeMap, IDLE_GAP_PX } from "@zenml/hashi/lib/timeline/time-map";
@@ -15,11 +16,12 @@ type Spec =
 	| { kind: "wait"; durationMs: number; label: string }
 	| { kind: "idle"; durationMs: number };
 
-const step = (
-	label: string,
-	durationMs: number,
-	running = false
-): Spec => ({ kind: "step", label, durationMs, running });
+const step = (label: string, durationMs: number, running = false): Spec => ({
+	kind: "step",
+	label,
+	durationMs,
+	running,
+});
 const wait = (durationMs: number, label = "User Input"): Spec => ({
 	kind: "wait",
 	durationMs,
@@ -94,34 +96,34 @@ function Harness({ nodes, extentMsOverride, searchFilter }: HarnessProps) {
 	const [selectedId, setSelectedId] = useState<string | null>(null);
 
 	return (
-		<div className="bg-background text-foreground min-h-screen p-6">
+		<div className="min-h-screen bg-background p-6 text-foreground">
 			<div className="mb-3 flex items-center gap-2">
 				<button
 					type="button"
-					className="border-border hover:bg-muted rounded-md border px-2 py-1 text-xs"
+					className="rounded-md border border-border px-2 py-1 text-xs hover:bg-muted"
 					onClick={() => setZoom((z) => Math.max(1, +(z / 1.5).toFixed(2)))}
 				>
 					−
 				</button>
-				<span className="text-muted-foreground w-12 text-center font-mono text-xs tabular-nums">
+				<span className="w-12 text-center font-mono text-xs text-muted-foreground tabular-nums">
 					{zoom.toFixed(1)}x
 				</span>
 				<button
 					type="button"
-					className="border-border hover:bg-muted rounded-md border px-2 py-1 text-xs"
+					className="rounded-md border border-border px-2 py-1 text-xs hover:bg-muted"
 					onClick={() => setZoom((z) => Math.min(8, +(z * 1.5).toFixed(2)))}
 				>
 					+
 				</button>
 				<button
 					type="button"
-					className="border-border hover:bg-muted rounded-md border px-2 py-1 text-xs"
+					className="rounded-md border border-border px-2 py-1 text-xs hover:bg-muted"
 					onClick={() => setZoom(1)}
 				>
 					Fit
 				</button>
 			</div>
-			<div className="border-border rounded-lg border">
+			<div className="rounded-lg border border-border">
 				<TimelineWaterfall
 					nodes={nodes}
 					selectedId={selectedId}
@@ -284,7 +286,11 @@ export const BackToBackWaits: Story = {
 
 export const WaitAtStart: Story = {
 	args: {
-		nodes: build([wait(5 * M), step("load_input", 1 * S), step("finalize", 2 * S)]),
+		nodes: build([
+			wait(5 * M),
+			step("load_input", 1 * S),
+			step("finalize", 2 * S),
+		]),
 	},
 };
 
@@ -473,7 +479,7 @@ function GapOverflowHarness({ containerWidthPx, waitCount }: GapOverflowProps) {
 	const overflows = rightEdgePct > 100.01;
 
 	return (
-		<div className="bg-background text-foreground min-h-screen p-6">
+		<div className="min-h-screen bg-background p-6 text-foreground">
 			<div className="mb-3 max-w-prose font-mono text-xs leading-relaxed">
 				<div>
 					container <b>{containerWidthPx}px</b> · non-merged waits{" "}
@@ -486,7 +492,7 @@ function GapOverflowHarness({ containerWidthPx, waitCount }: GapOverflowProps) {
 				</div>
 			</div>
 			<div
-				className="border-border overflow-hidden rounded-lg border"
+				className="overflow-hidden rounded-lg border border-border"
 				style={{ width: containerWidthPx }}
 			>
 				<TimelineWaterfall
@@ -511,5 +517,84 @@ export const NarrowGapOverflow: StoryObj<typeof GapOverflowHarness> = {
 			control: { type: "range", min: 160, max: 900, step: 20 },
 		},
 		waitCount: { control: { type: "range", min: 1, max: 40, step: 1 } },
+	},
+};
+
+// --- Bounded height ------------------------------------------------------
+// Pins that a session taller than its pane scrolls, and that the axis stays
+// pinned while it does.
+
+const manyRowSpecs: Spec[] = Array.from({ length: 60 }, (_, i) =>
+	step(`checkpoint_${i}`, 2 * S)
+);
+
+export const BoundedHeight: StoryObj = {
+	render: () => (
+		<div className="bg-background p-6 text-foreground">
+			<div className="h-[360px] overflow-hidden rounded-lg border border-border">
+				<TimelineWaterfall
+					nodes={build(manyRowSpecs)}
+					selectedId={null}
+					onSelect={() => {}}
+					onToggle={() => {}}
+					zoom={1}
+					onZoomChange={() => {}}
+				/>
+			</div>
+		</div>
+	),
+	play: async ({ canvasElement }) => {
+		const scroller = canvasElement.querySelector<HTMLElement>(
+			'[data-slot="timeline-scroller"]'
+		);
+		const header = canvasElement.querySelector<HTMLElement>(
+			'[data-slot="timeline-axis-header"]'
+		);
+		expect(scroller).not.toBeNull();
+		expect(header).not.toBeNull();
+		expect(scroller!.scrollHeight).toBeGreaterThan(scroller!.clientHeight);
+
+		// The axis is only useful if it survives the scroll it now permits.
+		scroller!.scrollTop = 200;
+		expect(header!.getBoundingClientRect().top).toBeCloseTo(
+			scroller!.getBoundingClientRect().top,
+			0
+		);
+	},
+};
+
+// The same pane at zoom, where the x axis overflows too and the minimap mounts.
+// Its vertical branch was unreachable while the waterfall had no bounded height.
+export const BoundedHeightZoomed: StoryObj = {
+	render: () => (
+		<div className="bg-background p-6 text-foreground">
+			<div className="h-[360px] overflow-hidden rounded-lg border border-border">
+				<TimelineWaterfall
+					nodes={build(manyRowSpecs)}
+					selectedId={null}
+					onSelect={() => {}}
+					onToggle={() => {}}
+					zoom={2}
+					onZoomChange={() => {}}
+				/>
+			</div>
+		</div>
+	),
+	play: async ({ canvasElement }) => {
+		const scroller = canvasElement.querySelector<HTMLElement>(
+			'[data-slot="timeline-scroller"]'
+		);
+		expect(scroller).not.toBeNull();
+		expect(scroller!.scrollWidth).toBeGreaterThan(scroller!.clientWidth);
+		expect(scroller!.scrollHeight).toBeGreaterThan(scroller!.clientHeight);
+
+		const minimap = canvasElement.querySelector<HTMLElement>(
+			'[aria-label="Timeline minimap"]'
+		);
+		expect(minimap).not.toBeNull();
+		// The minimap sits over the pane, not past the end of the scrolled content.
+		expect(minimap!.getBoundingClientRect().bottom).toBeLessThanOrEqual(
+			scroller!.getBoundingClientRect().bottom + 1
+		);
 	},
 };

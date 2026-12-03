@@ -1,12 +1,6 @@
 import type { LoginPayload } from "@/modules/session/domain/login-schema";
-import {
-	isLoginTokenResponse,
-	type LoginSuccessResponse,
-} from "@/modules/session/domain/types";
-import {
-	clearCsrfToken,
-	setCsrfToken,
-} from "@/shared/api/utils/csrf-token-cookie";
+import { type LoginSuccessResponse } from "@/modules/session/domain/types";
+import { setAuthToken } from "@/shared/api/utils/auth-token";
 import { expectData } from "@zenml/shared-kitaru/api/utils/unwrap-api-result";
 import type { KitaruApiClientContext } from "@zenml/shared-kitaru/api";
 
@@ -20,18 +14,16 @@ export async function loginUser(
 		headers: {
 			"Content-Type": "application/x-www-form-urlencoded",
 		},
-		body: new URLSearchParams(payload),
+		body: { username: payload.username, password: payload.password ?? "" },
+		bodySerializer: (body) =>
+			new URLSearchParams({
+				username: body?.username ?? "",
+				password: body?.password ?? "",
+			}).toString(),
 	});
 
 	const loginResponse = expectData(response);
-
-	if (isLoginTokenResponse(loginResponse)) {
-		if (loginResponse.csrf_token) {
-			setCsrfToken(loginResponse.csrf_token);
-		} else {
-			clearCsrfToken();
-		}
-	}
+	setAuthToken(loginResponse.access_token);
 
 	return loginResponse;
 }

@@ -1,7 +1,4 @@
 import { DeviceVerificationFormContainer } from "@/modules/device-verification/feature/DeviceVerificationFormContainer";
-import { DeviceInfo } from "@/modules/device-verification/ui/DeviceInfo";
-import { DeviceVerificationCard } from "@/modules/device-verification/ui/DeviceVerificationCard";
-import { DeviceVerificationSuccessState } from "@/modules/device-verification/ui/DeviceVerificationSuccessState";
 import {
 	SUCCESS_REDIRECT_SECONDS,
 	startDeviceVerificationSuccessCountdown,
@@ -10,11 +7,12 @@ import {
 import { useRouter } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useDevice } from "../business-logic/use-device";
+import { DeviceAuthorizeCard } from "../ui/DeviceAuthorizeCard";
+import { DeviceAuthorizedState } from "../ui/DeviceAuthorizedState";
 
 type DeviceVerificationFlowProps = {
 	deviceId: string;
 	userCode: string;
-	onVerificationSuccess?: () => void;
 };
 
 type Step = "authorize" | "success";
@@ -22,19 +20,13 @@ type Step = "authorize" | "success";
 export function DeviceVerificationFlow({
 	deviceId,
 	userCode,
-	onVerificationSuccess,
 }: DeviceVerificationFlowProps) {
 	const router = useRouter();
 	const [step, setStep] = useState<Step>("authorize");
 	const [countdown, setCountdown] = useState(SUCCESS_REDIRECT_SECONDS);
 	const timerRef = useRef<CountdownTimer | null>(null);
 
-	const { deviceData: device } = useDevice(deviceId, { user_code: userCode });
-
-	const location =
-		device.metadata?.city && device.metadata?.region
-			? `${device.metadata?.city ?? ""}, ${device.metadata?.region ?? ""}`
-			: undefined;
+	const { deviceData: device } = useDevice(deviceId, userCode);
 
 	const goHome = useCallback(() => {
 		if (timerRef.current) {
@@ -51,9 +43,7 @@ export function DeviceVerificationFlow({
 		}
 
 		timerRef.current = startDeviceVerificationSuccessCountdown({
-			onTick: (secondsRemaining) => {
-				setCountdown(secondsRemaining);
-			},
+			onTick: setCountdown,
 			onComplete: goHome,
 			totalSeconds: SUCCESS_REDIRECT_SECONDS,
 		});
@@ -67,32 +57,23 @@ export function DeviceVerificationFlow({
 	}, [goHome, step]);
 
 	function handleVerified() {
-		onVerificationSuccess?.();
 		setCountdown(SUCCESS_REDIRECT_SECONDS);
 		setStep("success");
 	}
 
-	return (
-		<DeviceVerificationCard showHeader={step === "authorize"}>
-			{step === "authorize" ? (
-				<>
-					<DeviceInfo
-						hostname={device.body?.hostname ?? undefined}
-						ipAddress={device.body?.ip_address ?? undefined}
-						location={location}
-					/>
-					<DeviceVerificationFormContainer
-						deviceId={deviceId}
-						onVerified={handleVerified}
-						userCode={userCode}
-					/>
-				</>
-			) : (
-				<DeviceVerificationSuccessState
-					countdown={countdown}
-					onContinue={goHome}
-				/>
-			)}
-		</DeviceVerificationCard>
+	return step === "authorize" ? (
+		<DeviceAuthorizeCard
+			hostname={device.hostname}
+			ipAddress={device.ip_address}
+			os={device.os}
+		>
+			<DeviceVerificationFormContainer
+				deviceId={deviceId}
+				onVerified={handleVerified}
+				userCode={userCode}
+			/>
+		</DeviceAuthorizeCard>
+	) : (
+		<DeviceAuthorizedState countdown={countdown} onContinue={goHome} />
 	);
 }

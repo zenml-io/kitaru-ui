@@ -55,7 +55,7 @@ export function FlowSwitcherPillView({
 				footer={
 					<DropdownMenuItem
 						onClick={onCreateFlow}
-						className="text-muted-foreground m-1 flex items-center gap-2.5 py-1.5"
+						className="m-1 flex items-center gap-2.5 py-1.5 text-muted-foreground"
 					>
 						<Plus className="size-3.5" aria-hidden />
 						<span className="text-sm">New agent</span>
@@ -86,10 +86,10 @@ export function FlowSwitcherPillView({
 								onSelect={() => onSelectFlow(item.id)}
 							>
 								<StatusDot status={item.status} />
-								<span className="text-foreground min-w-0 flex-1 truncate text-sm">
+								<span className="min-w-0 flex-1 truncate text-sm text-foreground">
 									{item.name}
 								</span>
-								<span className="text-2xs text-muted-foreground shrink-0 whitespace-nowrap tabular-nums">
+								<span className="shrink-0 text-2xs whitespace-nowrap text-muted-foreground tabular-nums">
 									{label}
 								</span>
 							</SwitcherRow>

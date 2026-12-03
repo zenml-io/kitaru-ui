@@ -70,10 +70,10 @@ export const CopyableId: Story = {
 	name: "Composed — Copyable ID (hover to reveal)",
 	render: () => (
 		<div className="group/execid flex items-center gap-1.5">
-			<span className="text-2xs text-muted-foreground font-semibold tracking-wider uppercase">
+			<span className="text-2xs font-semibold tracking-wider text-muted-foreground uppercase">
 				ID
 			</span>
-			<span className="text-foreground font-mono text-sm">
+			<span className="font-mono text-sm text-foreground">
 				9f8c1a2b-4d3e-4f5a-8b6c-7d8e9f0a1b2c
 			</span>
 			<CopyButton

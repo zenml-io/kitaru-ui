@@ -37,10 +37,7 @@ async function activateUserAndLogin(
 ) {
 	const user = await activateUser(params, { kitaruApiClient });
 	const loginResponse = await loginUser(
-		{
-			username: user.name,
-			password: params.payload.password,
-		},
+		{ username: user.name, password: params.password },
 		{ kitaruApiClient }
 	);
 	return loginResponse;

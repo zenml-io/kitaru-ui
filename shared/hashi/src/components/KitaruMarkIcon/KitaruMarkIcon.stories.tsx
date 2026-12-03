@@ -25,36 +25,22 @@ export const Sizes: Story = {
 		<div className="flex items-end gap-6">
 			<div className="flex flex-col items-center gap-2">
 				<KitaruMarkIcon className="size-4" />
-				<span className="text-muted-foreground text-xs">size-4</span>
+				<span className="text-xs text-muted-foreground">size-4</span>
 			</div>
 			<div className="flex flex-col items-center gap-2">
 				<KitaruMarkIcon className="size-7" />
-				<span className="text-muted-foreground text-xs">
+				<span className="text-xs text-muted-foreground">
 					size-7 (tile canonical)
 				</span>
 			</div>
 			<div className="flex flex-col items-center gap-2">
 				<KitaruMarkIcon className="size-10" />
-				<span className="text-muted-foreground text-xs">size-10</span>
+				<span className="text-xs text-muted-foreground">size-10</span>
 			</div>
 			<div className="flex flex-col items-center gap-2">
 				<KitaruMarkIcon className="size-16" />
-				<span className="text-muted-foreground text-xs">size-16</span>
+				<span className="text-xs text-muted-foreground">size-16</span>
 			</div>
-		</div>
-	),
-};
-
-// The torii ring carries `animate-ring-spin` — you'll see it rotating here.
-export const SpinningRing: Story = {
-	name: "Spinning ring (live)",
-	render: () => (
-		<div className="flex flex-col items-center gap-2">
-			<KitaruMarkIcon className="size-12" />
-			<span className="text-muted-foreground text-xs">
-				<code>animate-ring-spin</code> is always active — this is intentional
-				brand motion
-			</span>
 		</div>
 	),
 };
@@ -63,11 +49,11 @@ export const SpinningRing: Story = {
 export const ColorInheritance: Story = {
 	render: () => (
 		<div className="flex items-center gap-4">
-			<div className="bg-background border-border flex size-16 items-center justify-center rounded-full border">
-				<KitaruMarkIcon className="text-foreground size-8" />
+			<div className="flex size-16 items-center justify-center rounded-full border border-border bg-background">
+				<KitaruMarkIcon className="size-8 text-foreground" />
 			</div>
-			<div className="bg-primary flex size-16 items-center justify-center rounded-full">
-				<KitaruMarkIcon className="text-primary-foreground size-8" />
+			<div className="flex size-16 items-center justify-center rounded-full bg-primary">
+				<KitaruMarkIcon className="size-8 text-primary-foreground" />
 			</div>
 			<div className="flex size-16 items-center justify-center rounded-full bg-orange-100 dark:bg-orange-950">
 				<KitaruMarkIcon className="size-8 text-orange-700 dark:text-orange-300" />
@@ -87,7 +73,7 @@ export const InTileContext: Story = {
 			>
 				<KitaruMarkIcon className="size-7" />
 			</div>
-			<span className="text-muted-foreground text-xs">
+			<span className="text-xs text-muted-foreground">
 				Driven by <code>--brand-mark-bg</code> / <code>--brand-mark-fg</code>{" "}
 				tokens set by <code>data-app-mark="kitaru"</code>
 			</span>

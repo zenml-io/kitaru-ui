@@ -1,8 +1,11 @@
+"use client";
+
 import * as React from "react";
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog";
 
 import { cn } from "../../lib/utils";
 import { Button } from "../button/button";
+import { usePortalContainer } from "../portal-provider/portal-provider";
 
 function AlertDialog({
 	...props
@@ -19,10 +22,16 @@ function AlertDialogTrigger({
 }
 
 function AlertDialogPortal({
+	container,
 	...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Portal>) {
+	const portalContainer = usePortalContainer(container);
 	return (
-		<AlertDialogPrimitive.Portal data-slot="alert-dialog-portal" {...props} />
+		<AlertDialogPrimitive.Portal
+			data-slot="alert-dialog-portal"
+			{...(portalContainer !== undefined && { container: portalContainer })}
+			{...props}
+		/>
 	);
 }
 
@@ -34,7 +43,7 @@ function AlertDialogOverlay({
 		<AlertDialogPrimitive.Backdrop
 			data-slot="alert-dialog-overlay"
 			className={cn(
-				"data-[closed]:animate-out data-[closed]:fade-out-0 data-[open]:animate-in data-[open]:fade-in-0 fixed inset-0 z-50 bg-black/50",
+				"data-[closed]:animate-out data-[closed]:fade-out-0 data-[open]:animate-in data-[open]:fade-in-0 fixed inset-0 z-50 bg-(--alert-dialog-backdrop)",
 				className
 			)}
 			{...props}
@@ -45,18 +54,22 @@ function AlertDialogOverlay({
 function AlertDialogContent({
 	className,
 	size = "default",
+	container,
 	...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Popup> & {
 	size?: "default" | "sm";
+	container?: React.ComponentProps<
+		typeof AlertDialogPrimitive.Portal
+	>["container"];
 }) {
 	return (
-		<AlertDialogPortal>
+		<AlertDialogPortal container={container}>
 			<AlertDialogOverlay />
 			<AlertDialogPrimitive.Popup
 				data-slot="alert-dialog-content"
 				data-size={size}
 				className={cn(
-					"group/alert-dialog-content bg-background data-[closed]:animate-out data-[closed]:fade-out-0 data-[closed]:zoom-out-95 data-[open]:animate-in data-[open]:fade-in-0 data-[open]:zoom-in-95 fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border p-6 shadow-lg outline-none data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-lg",
+					"group/alert-dialog-content data-[closed]:animate-out data-[closed]:fade-out-0 data-[closed]:zoom-out-95 data-[open]:animate-in data-[open]:fade-in-0 data-[open]:zoom-in-95 fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-(--dialog-gap) rounded-(--dialog-radius) border bg-(--dialog-bg) p-(--dialog-padding) shadow-(--alert-dialog-shadow) outline-none data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-(--dialog-max-width)",
 					className
 				)}
 				{...props}
@@ -73,7 +86,7 @@ function AlertDialogHeader({
 		<div
 			data-slot="alert-dialog-header"
 			className={cn(
-				"grid grid-rows-[auto_1fr] place-items-center gap-1.5 text-center has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] has-data-[slot=alert-dialog-media]:gap-x-6 sm:group-data-[size=default]/alert-dialog-content:place-items-start sm:group-data-[size=default]/alert-dialog-content:text-left sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_1fr]",
+				"grid grid-rows-[auto_1fr] place-items-center gap-[var(--dialog-header-gap,0.375rem)] text-center has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] has-data-[slot=alert-dialog-media]:gap-x-6 sm:group-data-[size=default]/alert-dialog-content:place-items-start sm:group-data-[size=default]/alert-dialog-content:text-left sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_1fr]",
 				className
 			)}
 			{...props}
@@ -105,7 +118,7 @@ function AlertDialogTitle({
 		<AlertDialogPrimitive.Title
 			data-slot="alert-dialog-title"
 			className={cn(
-				"text-lg font-semibold sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
+				"text-[length:var(--dialog-title-size,var(--text-lg))] leading-[var(--dialog-title-leading,var(--text-lg--line-height))] font-semibold sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
 				className
 			)}
 			{...props}
@@ -120,7 +133,7 @@ function AlertDialogDescription({
 	return (
 		<AlertDialogPrimitive.Description
 			data-slot="alert-dialog-description"
-			className={cn("text-muted-foreground text-sm", className)}
+			className={cn("text-sm text-(color:--dialog-description)", className)}
 			{...props}
 		/>
 	);
@@ -152,7 +165,12 @@ function AlertDialogAction({
 		<AlertDialogPrimitive.Close
 			data-slot="alert-dialog-action"
 			render={
-				<Button variant={variant} size={size} className={className} {...props} />
+				<Button
+					variant={variant}
+					size={size}
+					className={className}
+					{...props}
+				/>
 			}
 		/>
 	);
@@ -168,7 +186,12 @@ function AlertDialogCancel({
 		<AlertDialogPrimitive.Close
 			data-slot="alert-dialog-cancel"
 			render={
-				<Button variant={variant} size={size} className={className} {...props} />
+				<Button
+					variant={variant}
+					size={size}
+					className={className}
+					{...props}
+				/>
 			}
 		/>
 	);

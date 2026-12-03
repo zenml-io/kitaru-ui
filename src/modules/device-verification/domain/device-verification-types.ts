@@ -1,9 +1,5 @@
-import type { components, operations } from "@zenml/shared-kitaru/api/openapi";
+import type { components } from "@zenml/shared-kitaru/api/openapi";
 
-export type Device = components["schemas"]["OAuthDeviceResponse"];
-export type DeviceQueryParams = NonNullable<
-	operations["get_authorization_device_api_v1_devices__device_id__get"]["parameters"]["query"]
->;
+export type Device = components["schemas"]["DeviceResponse"];
 
-export type DeviceVerifyPayload =
-	components["schemas"]["OAuthDeviceVerificationRequest"];
+export type DeviceVerifyPayload = components["schemas"]["DeviceVerifyRequest"];

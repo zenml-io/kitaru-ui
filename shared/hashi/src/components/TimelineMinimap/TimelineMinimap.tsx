@@ -282,7 +282,7 @@ export function TimelineMinimap({
 		>
 			<div
 				ref={trackRef}
-				className="border-border bg-background/90 focus-visible:ring-primary relative w-[160px] cursor-grab overflow-hidden rounded-md border shadow-md backdrop-blur-sm outline-none select-none focus-visible:ring-2 active:cursor-grabbing"
+				className="relative w-[160px] cursor-grab overflow-hidden rounded-md border border-border bg-background/90 shadow-md backdrop-blur-sm outline-none select-none focus-visible:ring-2 focus-visible:ring-primary active:cursor-grabbing"
 				style={{ height: trackHeight }}
 				tabIndex={0}
 				onMouseDown={handleTrackMouseDown}
@@ -302,7 +302,7 @@ export function TimelineMinimap({
 				    prohibited, so this stays hidden from AT). */}
 				<div
 					onMouseDown={handleViewportMouseDown}
-					className="ring-foreground/80 bg-foreground/10 absolute cursor-grab ring-2 active:cursor-grabbing"
+					className="absolute cursor-grab bg-foreground/10 ring-2 ring-foreground/80 active:cursor-grabbing"
 					style={{
 						left: `${viewportLeftPct}%`,
 						width: `${viewportWidthPct}%`,

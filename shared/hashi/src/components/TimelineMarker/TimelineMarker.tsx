@@ -146,7 +146,7 @@ export function TimelineMarker({
 				</div>
 				{/* Dashed position line spanning the rows below the lane. */}
 				<div
-					className="border-primary absolute bottom-0 border-l-2 border-dashed"
+					className="absolute bottom-0 border-l-2 border-dashed border-primary"
 					style={{ left: `${positionPct}%`, top: handleLaneHeightPx }}
 				/>
 			</div>

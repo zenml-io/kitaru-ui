@@ -20,7 +20,7 @@ interface WorkspaceTypeVersionBadgeProps {
 // (a ZenML pill keeps its own colour even on a Kitaru-themed page), same
 // pattern as WorkspaceAvatar — that's why Kitaru lives inline rather than as
 // theme tokens. The ZenML half reads from tokens because the ZenML brand
-// colour itself changes per brand (purple under the legacy zenml-pro theme).
+// colour itself may change per brand.
 type TagPalette = {
 	bgStrong: string;
 	bgSoft: string;
@@ -30,8 +30,8 @@ type TagPalette = {
 
 const PALETTES: Record<WorkspaceType, TagPalette> = {
 	// Paper: #E1E7DE / #F5F7F4 / #D4DED0 / #7A9268 (= --zen-green-palm-leaf).
-	// Tokenized because the ZenML brand colour is itself brand-dependent: the
-	// legacy Pro theme restates these in purple. Kitaru below stays literal.
+	// Tokenized because the ZenML brand colour may differ per brand. Kitaru
+	// below stays literal.
 	zenml: {
 		bgStrong: "var(--ws-tag-zenml-bg-strong)",
 		bgSoft: "var(--ws-tag-zenml-bg-soft)",

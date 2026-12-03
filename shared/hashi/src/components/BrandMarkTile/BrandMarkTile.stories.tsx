@@ -40,11 +40,11 @@ export const Variants: Story = {
 		<div className="flex flex-wrap items-end gap-8">
 			<div className="flex flex-col items-center gap-2">
 				<BrandMarkTile brand="zenml" />
-				<span className="text-muted-foreground text-xs">zenml</span>
+				<span className="text-xs text-muted-foreground">zenml</span>
 			</div>
 			<div className="flex flex-col items-center gap-2">
 				<BrandMarkTile brand="kitaru" />
-				<span className="text-muted-foreground text-xs">kitaru</span>
+				<span className="text-xs text-muted-foreground">kitaru</span>
 			</div>
 		</div>
 	),
@@ -58,11 +58,11 @@ export const CustomClassName: Story = {
 		<div className="flex items-end gap-6">
 			<div className="flex flex-col items-center gap-2">
 				<BrandMarkTile brand="zenml" />
-				<span className="text-muted-foreground text-xs">default (size-12)</span>
+				<span className="text-xs text-muted-foreground">default (size-12)</span>
 			</div>
 			<div className="flex flex-col items-center gap-2">
 				<BrandMarkTile brand="zenml" className="size-16" />
-				<span className="text-muted-foreground text-xs">
+				<span className="text-xs text-muted-foreground">
 					className="size-16"
 				</span>
 			</div>
@@ -77,7 +77,7 @@ export const InMockNavbar: Story = {
 	name: "In mock navbar",
 	render: () => (
 		<div className="flex flex-col gap-3">
-			<div className="bg-card border-border flex h-12 items-center gap-2 overflow-hidden rounded-md border px-5">
+			<div className="flex h-12 items-center gap-2 overflow-hidden rounded-md border border-border bg-card px-5">
 				<NavbarBrandSlot>
 					<BrandMarkTile brand="zenml" />
 				</NavbarBrandSlot>
@@ -87,9 +87,9 @@ export const InMockNavbar: Story = {
 					variant="ghost"
 					size="icon-sm"
 				/>
-				<span className="text-muted-foreground text-sm">ZenML context</span>
+				<span className="text-sm text-muted-foreground">ZenML context</span>
 			</div>
-			<div className="bg-card border-border flex h-12 items-center gap-2 overflow-hidden rounded-md border px-5">
+			<div className="flex h-12 items-center gap-2 overflow-hidden rounded-md border border-border bg-card px-5">
 				<NavbarBrandSlot>
 					<BrandMarkTile brand="kitaru" />
 				</NavbarBrandSlot>
@@ -99,7 +99,7 @@ export const InMockNavbar: Story = {
 					variant="ghost"
 					size="icon-sm"
 				/>
-				<span className="text-muted-foreground text-sm">Kitaru context</span>
+				<span className="text-sm text-muted-foreground">Kitaru context</span>
 			</div>
 		</div>
 	),
@@ -130,11 +130,11 @@ export const TokenReference: Story = {
 				<div className="text-xs">
 					<p className="font-medium">Kitaru</p>
 					<p className="text-muted-foreground">
-						<code>--brand-mark-bg</code>: lightest orange surface → deeper warm
-						tone (dark)
+						<code>--brand-mark-bg</code>: very light orange tint (light) / warm
+						brown (dark)
 					</p>
 					<p className="text-muted-foreground">
-						<code>--brand-mark-fg</code>: icon color via{" "}
+						<code>--brand-mark-fg</code>: ink (light) / tint (dark) via{" "}
 						<code>currentColor</code>
 					</p>
 				</div>

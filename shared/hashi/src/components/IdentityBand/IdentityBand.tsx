@@ -7,7 +7,7 @@ interface IdentityBandProps {
 
 export function IdentityBand({ className, children }: IdentityBandProps) {
 	return (
-		<section className="bg-secondary border-border shrink-0 border-b">
+		<section className="shrink-0 border-b border-border bg-secondary">
 			<div className={cn("px-8 pt-5 pb-4", className)}>{children}</div>
 		</section>
 	);

@@ -73,7 +73,7 @@ export const WithTooltip: Story = {
  */
 export const Composed: Story = {
 	render: () => (
-		<div className="border-border w-80 divide-y rounded-lg border text-sm">
+		<div className="w-80 divide-y rounded-lg border border-border text-sm">
 			{[
 				{
 					name: "zenml-eu-central",
@@ -97,9 +97,9 @@ export const Composed: Story = {
 				>
 					<span className="flex items-center gap-2">
 						<WorkspaceStatusDot status={status} withTooltip />
-						<span className="text-foreground font-medium">{name}</span>
+						<span className="font-medium text-foreground">{name}</span>
 					</span>
-					<span className="text-muted-foreground text-xs">{region}</span>
+					<span className="text-xs text-muted-foreground">{region}</span>
 				</div>
 			))}
 		</div>

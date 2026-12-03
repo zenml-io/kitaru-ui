@@ -94,6 +94,21 @@ export const KitaruType: Story = {
 	},
 };
 
+// ─── Full-bleed width ────────────────────────────────────────────────────────
+
+/**
+ * `width` is passed straight to `PageIdentityHeader`. Kitaru workspaces run
+ * their content edge to edge, so their band drops the centred container.
+ */
+export const FullWidth: Story = {
+	args: {
+		workspace: KITARU_WORKSPACE,
+		...baseArgs,
+		memberCount: 4,
+		width: "full",
+	},
+};
+
 // ─── Status: degraded ────────────────────────────────────────────────────────
 
 /** Degraded health — the status dot and label reflect the workspace state. */

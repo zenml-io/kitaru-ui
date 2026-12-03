@@ -32,10 +32,10 @@ type Story = StoryObj<typeof AppNavbar>;
 export const Default: Story = {
 	args: {
 		leading: (
-			<span className="text-muted-foreground text-sm">leading region</span>
+			<span className="text-sm text-muted-foreground">leading region</span>
 		),
 		trailing: (
-			<span className="text-muted-foreground text-sm">trailing region</span>
+			<span className="text-sm text-muted-foreground">trailing region</span>
 		),
 	},
 };
@@ -75,13 +75,13 @@ export const WithBrandSlot: Story = {
 						variant="ghost"
 						size="icon-sm"
 					/>
-					<span className="text-muted-foreground text-sm">
+					<span className="text-sm text-muted-foreground">
 						zenml-eu-central / production-traces
 					</span>
 				</>
 			}
 			trailing={
-				<span className="text-muted-foreground text-sm">actions · user</span>
+				<span className="text-sm text-muted-foreground">actions · user</span>
 			}
 		/>
 	),
@@ -108,7 +108,7 @@ export const Brands: Story = {
 						<BrandMarkTile brand="zenml" />
 					</NavbarBrandSlot>
 				}
-				trailing={<span className="text-muted-foreground text-sm">ZenML</span>}
+				trailing={<span className="text-sm text-muted-foreground">ZenML</span>}
 			/>
 			<AppNavbar
 				leading={
@@ -116,7 +116,7 @@ export const Brands: Story = {
 						<BrandMarkTile brand="kitaru" />
 					</NavbarBrandSlot>
 				}
-				trailing={<span className="text-muted-foreground text-sm">Kitaru</span>}
+				trailing={<span className="text-sm text-muted-foreground">Kitaru</span>}
 			/>
 		</div>
 	),
@@ -136,7 +136,7 @@ export const Truncation: Story = {
 					very-long-project-name / very-long-pipeline-name / v1.2.3 / #exec_42
 				</span>
 			}
-			trailing={<span className="text-muted-foreground text-sm">user</span>}
+			trailing={<span className="text-sm text-muted-foreground">user</span>}
 		/>
 	),
 };
@@ -169,7 +169,7 @@ export const Composed: Story = {
 						size="icon-sm"
 					/>
 					<span className="truncate text-sm">
-						<span className="text-foreground font-medium">
+						<span className="font-medium text-foreground">
 							zenml-eu-central
 						</span>
 						<span className="text-muted-foreground"> / production-traces</span>

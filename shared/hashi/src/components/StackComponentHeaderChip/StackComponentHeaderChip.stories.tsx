@@ -103,7 +103,7 @@ export const PermissionDenied: Story = {
 export const Composed: Story = {
 	render: () => (
 		<div className="flex max-w-md flex-wrap items-center gap-2">
-			<span className="text-muted-foreground shrink-0 text-xs font-semibold tracking-wider uppercase">
+			<span className="shrink-0 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
 				Stack
 			</span>
 			{(

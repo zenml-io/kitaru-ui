@@ -4,7 +4,10 @@ import {
 	Copy,
 	GitBranch,
 	Info,
+	ListFilter,
+	MessageSquare,
 	MoreHorizontal,
+	PanelRight,
 	Settings,
 	Trash2,
 	Zap,
@@ -209,7 +212,7 @@ export const DelayVariants: Story = {
 	render: () => (
 		<div className="flex items-center gap-6">
 			<div className="flex flex-col items-center gap-2">
-				<span className="text-muted-foreground text-xs">delay 0 ms</span>
+				<span className="text-xs text-muted-foreground">delay 0 ms</span>
 				<TooltipProvider delay={0}>
 					<Tooltip>
 						<TooltipTrigger
@@ -229,7 +232,7 @@ export const DelayVariants: Story = {
 			</div>
 
 			<div className="flex flex-col items-center gap-2">
-				<span className="text-muted-foreground text-xs">delay 400 ms</span>
+				<span className="text-xs text-muted-foreground">delay 400 ms</span>
 				<TooltipProvider delay={400}>
 					<Tooltip>
 						<TooltipTrigger
@@ -249,7 +252,7 @@ export const DelayVariants: Story = {
 			</div>
 
 			<div className="flex flex-col items-center gap-2">
-				<span className="text-muted-foreground text-xs">delay 800 ms</span>
+				<span className="text-xs text-muted-foreground">delay 800 ms</span>
 				<TooltipProvider delay={800}>
 					<Tooltip>
 						<TooltipTrigger
@@ -278,13 +281,13 @@ export const DelayVariants: Story = {
 export const TruncatedText: Story = {
 	render: () => (
 		<div className="w-64 space-y-2">
-			<p className="text-muted-foreground text-xs">
+			<p className="text-xs text-muted-foreground">
 				Hover the pipeline name to see the full value.
 			</p>
 			<Tooltip>
 				<TooltipTrigger
 					render={
-						<p className="text-foreground cursor-default truncate text-sm font-medium" />
+						<p className="cursor-default truncate text-sm font-medium text-foreground" />
 					}
 				>
 					training-pipeline-v3-eu-central-nightly-2026-06-11
@@ -303,9 +306,9 @@ export const TruncatedText: Story = {
 
 export const Composed: Story = {
 	render: () => (
-		<div className="bg-card rounded-lg border p-4">
+		<div className="rounded-lg border bg-card p-4">
 			<div className="mb-3 flex items-center justify-between">
-				<span className="text-foreground text-sm font-medium">
+				<span className="text-sm font-medium text-foreground">
 					production-traces · zenml-eu-central
 				</span>
 				<div className="flex items-center gap-1">
@@ -370,9 +373,82 @@ export const Composed: Story = {
 					</Tooltip>
 				</div>
 			</div>
-			<p className="text-muted-foreground text-xs">
+			<p className="text-xs text-muted-foreground">
 				Last run 3 minutes ago · 14 steps completed
 			</p>
 		</div>
+	),
+};
+
+// ---------------------------------------------------------------------------
+// Open — the control's shortcut as a keycap after the label
+// ---------------------------------------------------------------------------
+
+export const Open: Story = {
+	parameters: { docs: { story: { inline: false, iframeHeight: 96 } } },
+	render: () => (
+		<Tooltip open>
+			<TooltipTrigger
+				render={<Button variant="ghost" size="icon-sm" aria-label="Show Ask" />}
+			>
+				<MessageSquare />
+			</TooltipTrigger>
+			<TooltipContent side="bottom" sideOffset={6} keys="⌘J">
+				Show Ask
+			</TooltipContent>
+		</Tooltip>
+	),
+};
+
+// ---------------------------------------------------------------------------
+// WithNote — a quieter second phrase after the label
+// ---------------------------------------------------------------------------
+
+export const WithNote: Story = {
+	parameters: { docs: { story: { inline: false, iframeHeight: 96 } } },
+	render: () => (
+		<Tooltip open>
+			<TooltipTrigger
+				render={<Button variant="ghost" size="icon-sm" aria-label="Filter" />}
+			>
+				<ListFilter />
+			</TooltipTrigger>
+			<TooltipContent side="top" sideOffset={6} note="Not in this prototype">
+				Filter
+			</TooltipContent>
+		</Tooltip>
+	),
+};
+
+/**
+ * Source-sized chat header: hover Show outputs and its tooltip opens after
+ * 300 ms, 6 px below, aligned to the button's end; leave and it closes.
+ * Replays the `tooltip-in` and `tooltip-out` traces.
+ */
+export const Replay: Story = {
+	parameters: { layout: "fullscreen" },
+	render: () => (
+		<TooltipProvider delay={300}>
+			<main className="min-h-[900px] w-[1440px] bg-background">
+				<header className="flex h-[73px] items-center justify-end pr-16">
+					<Tooltip>
+						<TooltipTrigger
+							render={
+								<Button
+									variant="ghost"
+									size="icon-sm"
+									aria-label="Show outputs"
+								/>
+							}
+						>
+							<PanelRight />
+						</TooltipTrigger>
+						<TooltipContent side="bottom" align="end" sideOffset={6}>
+							Show outputs
+						</TooltipContent>
+					</Tooltip>
+				</header>
+			</main>
+		</TooltipProvider>
 	),
 };

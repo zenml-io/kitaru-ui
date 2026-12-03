@@ -4,12 +4,14 @@ import {
 	FileText,
 	Info,
 	LayoutGrid,
+	ListFilterIcon,
 	Package,
 	ScrollText,
 	Search,
 	Workflow,
 } from "lucide-react";
 
+import { CodeBlock } from "@zenml/hashi/components/CodeBlock";
 import { Button } from "../button/button";
 import {
 	Empty,
@@ -62,13 +64,13 @@ export const MediaVariants: Story = {
 	render: () => (
 		<div className="flex flex-col gap-8">
 			<div className="flex flex-col gap-1">
-				<p className="text-muted-foreground mb-2 text-xs font-semibold tracking-wider uppercase">
+				<p className="mb-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
 					variant=&quot;default&quot; — transparent, any content
 				</p>
 				<Empty className="border-dashed">
 					<EmptyHeader>
 						<EmptyMedia variant="default">
-							<span className="text-muted-foreground/75 font-mono text-7xl font-bold tabular-nums select-none">
+							<span className="font-mono text-7xl font-bold text-muted-foreground/75 tabular-nums select-none">
 								404
 							</span>
 						</EmptyMedia>
@@ -81,7 +83,7 @@ export const MediaVariants: Story = {
 			</div>
 
 			<div className="flex flex-col gap-1">
-				<p className="text-muted-foreground mb-2 text-xs font-semibold tracking-wider uppercase">
+				<p className="mb-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
 					variant=&quot;icon&quot; — muted rounded container, 24px icon
 				</p>
 				<Empty className="border-dashed">
@@ -149,7 +151,7 @@ export const WithContent: Story = {
 			<EmptyContent>
 				<a
 					href="#docs"
-					className="text-foreground hover:text-primary inline-flex items-center gap-1 text-sm font-medium underline underline-offset-4"
+					className="inline-flex items-center gap-1 text-sm font-medium text-foreground underline underline-offset-4 hover:text-primary"
 				>
 					Read the artifacts guide
 				</a>
@@ -164,7 +166,7 @@ export const WithContent: Story = {
 
 export const NoBorder: Story = {
 	render: () => (
-		<div className="border-border rounded-lg border">
+		<div className="rounded-lg border border-border">
 			<Empty className="border-none">
 				<EmptyHeader>
 					<EmptyMedia variant="icon">
@@ -213,7 +215,7 @@ export const LongText: Story = {
 
 export const Composed: Story = {
 	render: () => (
-		<div className="bg-background flex min-h-[480px] items-center justify-center rounded-lg p-8">
+		<div className="flex min-h-[480px] items-center justify-center rounded-lg bg-background p-8">
 			<Empty className="max-w-md border-dashed">
 				<EmptyHeader>
 					<EmptyMedia variant="icon">
@@ -232,6 +234,66 @@ export const Composed: Story = {
 					</div>
 				</EmptyContent>
 			</Empty>
+		</div>
+	),
+};
+
+// ---------------------------------------------------------------------------
+// Kaizen list empty states — a filtered list, and a project with no runs yet
+// ---------------------------------------------------------------------------
+
+export const KaizenFiltered: Story = {
+	render: () => (
+		<div data-crop="empty-filtered" className="w-[420px]">
+			<div className="rounded-lg border border-border bg-card">
+				<Empty className="gap-4 p-12 md:p-12">
+					<EmptyMedia className="mb-0">
+						<ListFilterIcon size={20} className="text-tertiary-foreground" />
+					</EmptyMedia>
+					<EmptyHeader>
+						<EmptyTitle className="text-title leading-5 font-medium tracking-normal">
+							No runs match these filters
+						</EmptyTitle>
+					</EmptyHeader>
+					<EmptyContent>
+						<Button type="button" variant="outline" size="sm">
+							Clear filters
+						</Button>
+					</EmptyContent>
+				</Empty>
+			</div>
+		</div>
+	),
+};
+
+export const KaizenFirstRun: Story = {
+	render: () => (
+		<div data-crop="empty-first" className="w-[420px]">
+			<div className="rounded-lg border border-border bg-card">
+				<Empty className="items-start gap-3 p-8 text-left md:p-8">
+					<EmptyHeader className="max-w-none items-start gap-1 text-left">
+						<EmptyTitle className="text-title font-medium tracking-normal">
+							No runs in forecasting yet
+						</EmptyTitle>
+						<EmptyDescription className="text-body text-wrap">
+							Run any pipeline with this project active and it shows up here.
+						</EmptyDescription>
+					</EmptyHeader>
+					<EmptyContent className="max-w-none items-start gap-3">
+						<CodeBlock
+							variant="card"
+							code="zenml project set forecasting"
+							className="w-full rounded-lg border-0 bg-background px-3 py-3 [&_button]:opacity-100 [&>div]:text-body [&>div]:leading-4"
+						/>
+						<a
+							href="#quickstart"
+							className="text-body font-medium text-primary hover:underline"
+						>
+							Quickstart guide
+						</a>
+					</EmptyContent>
+				</Empty>
+			</div>
 		</div>
 	),
 };

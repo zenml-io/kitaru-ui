@@ -62,16 +62,16 @@ export function ProvenanceStrip({
 				<span
 					key={`divider-${stat.label}`}
 					aria-hidden
-					className="bg-border h-4 w-px shrink-0"
+					className="h-4 w-px shrink-0 bg-border"
 				/>
 			);
 		}
 		nodes.push(
 			<div key={stat.label} className="flex items-center gap-1.5">
-				<span className="text-2xs text-primary-text font-semibold tracking-wider uppercase">
+				<span className="text-2xs font-semibold tracking-wider text-primary-text uppercase">
 					{stat.label}
 				</span>
-				<span className="text-foreground font-mono text-xs tabular-nums">
+				<span className="font-mono text-xs text-foreground tabular-nums">
 					{stat.value}
 				</span>
 				{stat.delta ? (
@@ -100,14 +100,14 @@ export function ProvenanceStrip({
 				{role === "replay" ? (
 					<>
 						<RotateCcw
-							className="text-primary-text size-3.5 shrink-0"
+							className="size-3.5 shrink-0 text-primary-text"
 							aria-hidden
 						/>
-						<span className="text-foreground text-xs font-medium">
+						<span className="text-xs font-medium text-foreground">
 							{source ? "Replay of" : "Replay"}
 						</span>
 						{source ? (
-							<span className="text-primary-text font-mono text-xs font-medium underline decoration-1 underline-offset-4">
+							<span className="font-mono text-xs font-medium text-primary-text underline decoration-1 underline-offset-4">
 								{source}
 							</span>
 						) : null}
@@ -115,10 +115,10 @@ export function ProvenanceStrip({
 				) : (
 					<>
 						<Network
-							className="text-muted-foreground size-3.5 shrink-0"
+							className="size-3.5 shrink-0 text-muted-foreground"
 							aria-hidden
 						/>
-						<span className="text-foreground text-xs font-medium">
+						<span className="text-xs font-medium text-foreground">
 							Original
 						</span>
 					</>
@@ -137,10 +137,10 @@ export function ProvenanceStrip({
 					<Separator orientation="vertical" className="h-5" />
 					<div className="flex items-center gap-1.5">
 						<ArrowLeftRight
-							className="text-primary-text size-3.5 shrink-0"
+							className="size-3.5 shrink-0 text-primary-text"
 							aria-hidden
 						/>
-						<span className="text-primary-text text-xs font-medium underline decoration-1 underline-offset-4">
+						<span className="text-xs font-medium text-primary-text underline decoration-1 underline-offset-4">
 							{comparison}
 						</span>
 					</div>

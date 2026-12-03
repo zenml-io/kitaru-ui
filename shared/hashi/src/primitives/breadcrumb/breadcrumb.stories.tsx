@@ -125,7 +125,7 @@ export const Separators: Story = {
 		<div className="flex flex-col gap-5">
 			{/* Default: chevron icon */}
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs">Chevron (default)</p>
+				<p className="mb-2 text-xs text-muted-foreground">Chevron (default)</p>
 				<Breadcrumb aria-label="breadcrumb chevron">
 					<BreadcrumbList>
 						<BreadcrumbItem>
@@ -141,7 +141,7 @@ export const Separators: Story = {
 
 			{/* Slash: used in top-navbar breadcrumbs */}
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs">
+				<p className="mb-2 text-xs text-muted-foreground">
 					Slash (top-navbar style)
 				</p>
 				<Breadcrumb aria-label="breadcrumb slash">
@@ -152,7 +152,7 @@ export const Separators: Story = {
 						<BreadcrumbSeparator>
 							<span
 								aria-hidden
-								className="text-border text-base font-light select-none"
+								className="text-base font-light text-border select-none"
 							>
 								/
 							</span>
@@ -163,7 +163,7 @@ export const Separators: Story = {
 						<BreadcrumbSeparator>
 							<span
 								aria-hidden
-								className="text-border text-base font-light select-none"
+								className="text-base font-light text-border select-none"
 							>
 								/
 							</span>
@@ -247,7 +247,7 @@ export const States: Story = {
 		<div className="flex flex-col gap-5">
 			{/* Disabled mid-crumb (treated as non-navigable BreadcrumbPage) */}
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs">
+				<p className="mb-2 text-xs text-muted-foreground">
 					Disabled / non-navigable mid-crumb
 				</p>
 				<Breadcrumb aria-label="breadcrumb disabled">
@@ -270,7 +270,7 @@ export const States: Story = {
 
 			{/* Current crumb with bold weight (semibold) */}
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs">
+				<p className="mb-2 text-xs text-muted-foreground">
 					Current crumb — semibold
 				</p>
 				<Breadcrumb aria-label="breadcrumb semibold">
@@ -290,7 +290,7 @@ export const States: Story = {
 
 			{/* Monospace execution ID */}
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs">
+				<p className="mb-2 text-xs text-muted-foreground">
 					Monospace execution id (font-mono)
 				</p>
 				<Breadcrumb aria-label="breadcrumb monospace">
@@ -329,7 +329,7 @@ export const WithTrailingSlot: Story = {
 				<BreadcrumbItem>
 					<BreadcrumbLink href="#">checkout-pipeline</BreadcrumbLink>
 					{/* trailing: inline version switcher pill */}
-					<span className="bg-accent/40 text-foreground ml-1 inline-flex h-5 items-center rounded-md px-1.5 text-xs">
+					<span className="ml-1 inline-flex h-5 items-center rounded-md bg-accent/40 px-1.5 text-xs text-foreground">
 						v1.2.3
 					</span>
 				</BreadcrumbItem>
@@ -348,7 +348,7 @@ export const WithTrailingSlot: Story = {
 export const PolymorphicLink: Story = {
 	render: () => (
 		<div className="flex flex-col gap-4">
-			<p className="text-muted-foreground text-xs">
+			<p className="text-xs text-muted-foreground">
 				<code>BreadcrumbLink</code> accepts a <code>render</code> prop to swap
 				the underlying element — e.g. a router Link, a button, or a span.
 			</p>
@@ -409,10 +409,10 @@ export const LongText: Story = {
 // ---------------------------------------------------------------------------
 export const Composed: Story = {
 	render: () => (
-		<div className="bg-card border-border flex h-12 items-center gap-3 border-b px-4">
+		<div className="flex h-12 items-center gap-3 border-b border-border bg-card px-4">
 			{/* Simulated org mark */}
-			<div className="bg-primary size-6 rounded" aria-hidden="true" />
-			<span className="text-muted-foreground text-sm">/</span>
+			<div className="size-6 rounded bg-primary" aria-hidden="true" />
+			<span className="text-sm text-muted-foreground">/</span>
 
 			<Breadcrumb>
 				<BreadcrumbList>
@@ -424,7 +424,7 @@ export const Composed: Story = {
 					<BreadcrumbSeparator>
 						<span
 							aria-hidden
-							className="text-border text-base font-light select-none"
+							className="text-base font-light text-border select-none"
 						>
 							/
 						</span>
@@ -437,7 +437,7 @@ export const Composed: Story = {
 					<BreadcrumbSeparator>
 						<span
 							aria-hidden
-							className="text-border text-base font-light select-none"
+							className="text-base font-light text-border select-none"
 						>
 							/
 						</span>

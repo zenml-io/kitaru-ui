@@ -40,14 +40,14 @@ export function SwitcherDropdownMenu({
 
 	return (
 		<div className={cn("flex flex-col", className)}>
-			<div className="border-border border-b">
-				<div className="text-2xs text-muted-foreground px-3 pt-2 pb-1 font-semibold tracking-wider uppercase">
+			<div className="border-b border-border">
+				<div className="px-3 pt-2 pb-1 text-2xs font-semibold tracking-wider text-muted-foreground uppercase">
 					{contextLabel}
 				</div>
 				<div className="flex items-center gap-2 px-2 pt-1 pb-2">
 					<div className="relative min-w-0 flex-1">
 						<Search
-							className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2"
+							className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-muted-foreground"
 							aria-hidden
 						/>
 						<Input
@@ -67,7 +67,7 @@ export function SwitcherDropdownMenu({
 				{children({ query })}
 			</div>
 			{footer && (
-				<div className="border-border border-t">
+				<div className="border-t border-border">
 					{typeof footer === "function" ? footer({ query }) : footer}
 				</div>
 			)}

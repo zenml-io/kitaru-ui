@@ -50,9 +50,8 @@ describe("Avatar", () => {
 		for (const overlayClass of [
 			"after:rounded-[inherit]",
 			"after:border",
-			"after:border-black/10",
+			"after:border-(--avatar-border)",
 			"after:mix-blend-multiply",
-			"dark:after:border-white/10",
 			"dark:after:mix-blend-screen",
 		]) {
 			expect(avatar?.className).toContain(overlayClass);
@@ -64,6 +63,7 @@ describe("Avatar", () => {
 	});
 
 	it.each([
+		["xs", "size-5"],
 		["sm", "size-6"],
 		["default", "size-8"],
 		["lg", "size-10"],
@@ -97,6 +97,20 @@ describe("Avatar", () => {
 		expect(handleClick).toHaveBeenCalledOnce();
 		const element = container!.querySelector("[data-slot=avatar-fallback]");
 		expect(element?.className).toContain("custom-fallback-button");
+	});
+
+	it("paints a member tint on the fallback and marks it with data-tint", () => {
+		render(
+			<Avatar>
+				<AvatarFallback tint={3}>D</AvatarFallback>
+			</Avatar>
+		);
+
+		const fallback = container!.querySelector("[data-slot=avatar-fallback]");
+		expect(fallback?.getAttribute("data-tint")).toBe("3");
+		expect(fallback?.className).toContain("bg-[var(--member-tint-3-bg)]");
+		expect(fallback?.className).toContain("text-[var(--member-tint-3-fg)]");
+		expect(fallback?.className).not.toContain("bg-muted");
 	});
 
 	it.each([
@@ -168,6 +182,7 @@ describe("Avatar image and fallback", () => {
 
 describe("Avatar compound components", () => {
 	it.each([
+		["xs", "size-2", "[&>svg]:hidden"],
 		["sm", "size-2", "[&>svg]:hidden"],
 		["default", "size-2.5", "[&>svg]:size-2"],
 		["lg", "size-3", "[&>svg]:size-2"],

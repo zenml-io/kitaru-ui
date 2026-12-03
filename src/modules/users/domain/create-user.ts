@@ -4,11 +4,15 @@ import type { CreateUserDialogSuccess } from "./users";
 
 export type CreateUserParams = {
 	name: string;
-	is_admin: boolean;
+	email?: string;
 };
 
 type CreateUserRequestArgs = CreateUserParams;
 
+/**
+ * Created without a password, so the account starts inactive and the response
+ * carries its activation token once — the only time it is ever readable.
+ */
 export async function createUserRequest(
 	params: CreateUserRequestArgs,
 	{ kitaruApiClient }: KitaruApiClientContext
@@ -16,20 +20,21 @@ export async function createUserRequest(
 	const response = await kitaruApiClient.POST("/api/v1/users", {
 		body: {
 			name: params.name,
-			is_admin: params.is_admin,
+			email: params.email || null,
+			// Every account this dialog creates is a plain member. Admin is granted
+			// afterwards, so it is never a field on the create form.
+			is_admin: false,
 		},
 	});
 
 	const data = expectData(response);
-
-	const activationToken = data.body?.activation_token ?? "";
-	if (!activationToken) {
+	if (!("activation_token" in data)) {
 		throw new Error("Activation token not returned from API");
 	}
 
 	return {
 		userId: data.id,
 		username: data.name,
-		activationToken,
+		activationToken: data.activation_token,
 	};
 }

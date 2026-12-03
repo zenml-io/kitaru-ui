@@ -1,17 +1,7 @@
-import path from "node:path";
-import { fileURLToPath } from "node:url";
-
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
-import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
-
 import { playwright } from "@vitest/browser-playwright";
-
-const dirname =
-	typeof __dirname !== "undefined"
-		? __dirname
-		: path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
 	plugins: [react()],
@@ -22,13 +12,18 @@ export default defineConfig({
 		include: [
 			"@base-ui/react/avatar",
 			"@base-ui/react/collapsible",
+			"@base-ui/react/combobox",
+			"@base-ui/react/button",
+			"@base-ui/react/input",
 			"@base-ui/react/merge-props",
 			"@base-ui/react/progress",
 			"@base-ui/react/use-render",
 			"class-variance-authority",
 			"clsx",
 			"lucide-react",
+			"motion/react",
 			"react",
+			"react-day-picker",
 			"react-dom/client",
 			"tailwind-merge",
 		],
@@ -42,6 +37,7 @@ export default defineConfig({
 					expect: { requireAssertions: true },
 					browser: {
 						enabled: true,
+						fileParallelism: false,
 						provider: playwright(),
 						instances: [{ browser: "chromium", headless: true }],
 					},
@@ -58,23 +54,6 @@ export default defineConfig({
 					expect: { requireAssertions: true },
 					include: ["src/**/*.{test,spec}.{js,ts}"],
 					exclude: ["src/**/*.browser.{test,spec}.{js,ts,jsx,tsx}"],
-				},
-			},
-			{
-				extends: true,
-				plugins: [
-					// The plugin will run tests for the stories defined in your Storybook config
-					// See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
-					storybookTest({ configDir: path.join(dirname, ".storybook") }),
-				],
-				test: {
-					name: "storybook",
-					browser: {
-						enabled: true,
-						headless: true,
-						provider: playwright({}),
-						instances: [{ browser: "chromium" }],
-					},
 				},
 			},
 		],

@@ -8,10 +8,9 @@ import { Button } from "@zenml/hashi/primitives/button";
 import { PageIdentityHeader } from "./PageIdentityHeader";
 
 /**
- * `PageIdentityHeader` is the shared layout shell behind the org / workspace /
- * project identity bands. It owns the container, alignment, padding, and bottom
- * surface; consumers fill four slots — `avatar`, `pretitle`, `title`, `meta`,
- * and `actions` — so the three pages stay visually consistent.
+ * `PageIdentityHeader` is the shared layout shell behind the entity identity
+ * bands — see the component docstring for the slots and the bottom-border
+ * contract.
  *
  * It is intentionally presentation-only: no copy-to-clipboard, no router, no
  * data. The specialized bands (`OrgIdentityBand`, `WorkspaceIdentityBand`,
@@ -69,9 +68,22 @@ export const WithMeta: Story = {
 		meta: (
 			<>
 				<Badge variant="secondary">ZenML 0.68.1</Badge>
-				<span className="text-muted-foreground text-xs">Production</span>
+				<span className="text-xs text-muted-foreground">Production</span>
 			</>
 		),
+	},
+};
+
+// ─── With subtitle ───────────────────────────────────────────────────────────
+
+/** The `subtitle` slot is a quiet line under the title. */
+export const WithSubtitle: Story = {
+	args: {
+		avatar: <PlaceholderAvatar />,
+		pretitle: undefined,
+		title: "Refunds and escalations",
+		subtitle: "Oct 19, 09:12",
+		width: "full",
 	},
 };
 
@@ -127,6 +139,23 @@ export const LongTitle: Story = {
 	},
 };
 
+// ─── Full-bleed width ────────────────────────────────────────────────────────
+
+/**
+ * `width="full"` drops the centered container and tightens the gutter, for
+ * pages whose content runs edge to edge (detail pages with side rails). The
+ * `TabsBar` below such a header needs the same `width` to stay aligned.
+ */
+export const FullWidth: Story = {
+	args: {
+		avatar: <PlaceholderAvatar />,
+		width: "full",
+		pretitle: "Cohort",
+		title: "sandbox-cohort",
+		meta: <Badge variant="secondary">v2 current</Badge>,
+	},
+};
+
 // ─── Composed: stat-cluster header ───────────────────────────────────────────
 
 /**
@@ -175,10 +204,10 @@ function HeaderStat({
 }) {
 	return (
 		<div className="flex flex-col items-end gap-0.5">
-			<span className="text-muted-foreground text-2xs font-semibold tracking-[0.5px] uppercase">
+			<span className="text-2xs font-semibold tracking-[0.5px] text-muted-foreground uppercase">
 				{label}
 			</span>
-			<span className="text-foreground inline-flex items-center gap-1 text-sm font-semibold tabular-nums">
+			<span className="inline-flex items-center gap-1 text-sm font-semibold text-foreground tabular-nums">
 				{icon}
 				{value}
 			</span>

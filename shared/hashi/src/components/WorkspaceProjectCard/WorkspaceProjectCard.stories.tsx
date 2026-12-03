@@ -47,7 +47,7 @@ export const Gradients: Story = {
 	render: () => (
 		<div className="grid grid-cols-2 gap-4">
 			<div className="flex flex-col gap-1.5">
-				<span className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+				<span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					zen-green
 				</span>
 				<WorkspaceProjectCard
@@ -58,7 +58,7 @@ export const Gradients: Story = {
 				/>
 			</div>
 			<div className="flex flex-col gap-1.5">
-				<span className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+				<span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					zen-slate
 				</span>
 				<WorkspaceProjectCard
@@ -69,7 +69,7 @@ export const Gradients: Story = {
 				/>
 			</div>
 			<div className="flex flex-col gap-1.5">
-				<span className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+				<span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					zen-sand
 				</span>
 				<WorkspaceProjectCard
@@ -80,7 +80,7 @@ export const Gradients: Story = {
 				/>
 			</div>
 			<div className="flex flex-col gap-1.5">
-				<span className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+				<span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					kitaru-amber
 				</span>
 				<WorkspaceProjectCard
@@ -160,7 +160,7 @@ export const WithCommandFooter: Story = {
 			path="/kitaru/model-training"
 			statisticsSlot={<ProjectStatistics flows={9} executions={1204} />}
 			footerSlot={
-				<div className="bg-secondary flex items-center justify-between gap-2 rounded-md px-3 py-2 font-mono text-xs">
+				<div className="flex items-center justify-between gap-2 rounded-md bg-secondary px-3 py-2 font-mono text-xs">
 					<code>kitaru project use model-training</code>
 				</div>
 			}

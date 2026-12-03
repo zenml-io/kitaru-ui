@@ -41,10 +41,10 @@ export function WorkspaceProjectCard({
 			<div className={cn("h-28 w-full", GRADIENT_BG[gradient])} aria-hidden />
 			<div className="space-y-3 p-4">
 				<div>
-					<div className="text-foreground truncate font-mono text-base font-semibold">
+					<div className="truncate font-mono text-base font-semibold text-foreground">
 						{name}
 					</div>
-					<div className="text-muted-foreground mt-0.5 truncate font-mono text-xs">
+					<div className="mt-0.5 truncate font-mono text-xs text-muted-foreground">
 						{path}
 					</div>
 				</div>
@@ -64,12 +64,12 @@ export function ProjectStatistics({
 }) {
 	return (
 		<div className="flex items-center gap-4 text-xs">
-			<span className="text-muted-foreground inline-flex items-center gap-1 tabular-nums">
-				<span className="text-foreground font-semibold">{flows}</span>
+			<span className="inline-flex items-center gap-1 text-muted-foreground tabular-nums">
+				<span className="font-semibold text-foreground">{flows}</span>
 				{flows === 1 ? "agent" : "agents"}
 			</span>
-			<span className="text-muted-foreground inline-flex items-center gap-1 tabular-nums">
-				<span className="text-foreground font-semibold">{executions}</span>
+			<span className="inline-flex items-center gap-1 text-muted-foreground tabular-nums">
+				<span className="font-semibold text-foreground">{executions}</span>
 				{executions === 1 ? "execution" : "executions"}
 			</span>
 		</div>

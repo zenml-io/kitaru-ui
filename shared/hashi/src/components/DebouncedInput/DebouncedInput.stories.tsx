@@ -39,9 +39,9 @@ export const Default: Story = {
 					onValueChange={setValue}
 					placeholder={args.placeholder}
 				/>
-				<p className="text-muted-foreground text-xs">
+				<p className="text-xs text-muted-foreground">
 					Live:{" "}
-					<span className="text-foreground font-mono">{value || "—"}</span>
+					<span className="font-mono text-foreground">{value || "—"}</span>
 				</p>
 			</div>
 		);
@@ -76,7 +76,7 @@ export const Callbacks: Story = {
 				<dl className="space-y-1 text-xs">
 					<div className="flex justify-between gap-2">
 						<dt className="text-muted-foreground">onValueChange (live)</dt>
-						<dd className="text-foreground truncate font-mono">
+						<dd className="truncate font-mono text-foreground">
 							{liveValue || "—"}
 						</dd>
 					</div>
@@ -84,12 +84,12 @@ export const Callbacks: Story = {
 						<dt className="text-muted-foreground">
 							onDebouncedValueChange (400 ms)
 						</dt>
-						<dd className="text-foreground truncate font-mono">
+						<dd className="truncate font-mono text-foreground">
 							{debouncedValue || "—"}
 						</dd>
 					</div>
 				</dl>
-				<p className="text-muted-foreground text-xs">
+				<p className="text-xs text-muted-foreground">
 					The debounced value lags behind as expected. Fast typists see the live
 					value update immediately; the debounced value settles 400 ms after the
 					last keystroke.
@@ -120,20 +120,20 @@ export const ExternalReset: Story = {
 				<div className="flex gap-2">
 					<button
 						type="button"
-						className="text-muted-foreground hover:text-foreground text-xs underline"
+						className="text-xs text-muted-foreground underline hover:text-foreground"
 						onClick={() => setValue("")}
 					>
 						Clear
 					</button>
 					<button
 						type="button"
-						className="text-muted-foreground hover:text-foreground text-xs underline"
+						className="text-xs text-muted-foreground underline hover:text-foreground"
 						onClick={() => setValue("training-pipeline")}
 					>
 						Reset to default
 					</button>
 				</div>
-				<p className="text-muted-foreground text-xs">
+				<p className="text-xs text-muted-foreground">
 					When the parent sets a new controlled value the input resets
 					immediately (pending debounce is cancelled).
 				</p>
@@ -173,9 +173,9 @@ export const Composed: Story = {
 
 		return (
 			<div className="flex flex-col gap-4">
-				<div className="bg-card border-border flex items-center gap-2 rounded-lg border px-3 py-2">
+				<div className="flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-2">
 					<Search
-						className="text-muted-foreground size-4 shrink-0"
+						className="size-4 shrink-0 text-muted-foreground"
 						aria-hidden
 					/>
 					<DebouncedInput
@@ -187,9 +187,9 @@ export const Composed: Story = {
 						onDebouncedValueChange={setCommitted}
 					/>
 				</div>
-				<p className="text-muted-foreground text-xs">
+				<p className="text-xs text-muted-foreground">
 					Committed query (sent to server):{" "}
-					<span className="text-foreground font-mono">{committed || "—"}</span>
+					<span className="font-mono text-foreground">{committed || "—"}</span>
 				</p>
 			</div>
 		);

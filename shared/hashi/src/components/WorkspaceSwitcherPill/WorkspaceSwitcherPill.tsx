@@ -89,7 +89,7 @@ export function WorkspaceSwitcherPillView({
 				footer={
 					<DropdownMenuItem
 						onClick={onBackToOrganization}
-						className="text-muted-foreground m-1 flex items-center gap-2.5 py-1.5"
+						className="m-1 flex items-center gap-2.5 py-1.5 text-muted-foreground"
 					>
 						<ArrowLeft className="size-3.5" aria-hidden />
 						<span className="text-sm">Back to organization</span>
@@ -109,7 +109,7 @@ export function WorkspaceSwitcherPillView({
 									<DropdownMenuSeparator className="my-1" />
 								)}
 								{section.label ? (
-									<div className="text-2xs text-muted-foreground px-2 pt-1.5 pb-1 font-semibold tracking-wider uppercase">
+									<div className="px-2 pt-1.5 pb-1 text-2xs font-semibold tracking-wider text-muted-foreground uppercase">
 										{section.label}
 									</div>
 								) : null}
@@ -141,12 +141,12 @@ function Row({
 }) {
 	return (
 		<SwitcherRow active={isActive} onSelect={onSelect}>
-			<span className="text-foreground min-w-0 flex-1 truncate text-sm font-medium">
+			<span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
 				{item.name}
 			</span>
 			<Badge
 				variant="outline"
-				className="text-2xs h-4 shrink-0 px-1.5 font-mono"
+				className="h-4 shrink-0 px-1.5 font-mono text-2xs"
 			>
 				{item.version}
 			</Badge>

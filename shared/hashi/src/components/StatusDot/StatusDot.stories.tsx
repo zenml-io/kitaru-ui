@@ -51,7 +51,8 @@ export const Default: Story = {};
 
 /**
  * All ExecStatus values side-by-side. The semantic color groups are:
- * success (completed), warning (running / retrying / waiting),
+ * success (completed), status-running (running / retrying; warning except
+ * in Kaizen, where it is sage), warning (waiting),
  * destructive (failed), teal (initializing / provisioning / resuming),
  * muted (everything else).
  */
@@ -118,7 +119,7 @@ export const InlineWithLabel: Story = {
  */
 export const Composed: Story = {
 	render: () => (
-		<div className="border-border w-72 divide-y rounded-lg border text-sm">
+		<div className="w-72 divide-y rounded-lg border border-border text-sm">
 			{[
 				{
 					id: "run-a4f1c2",
@@ -154,9 +155,9 @@ export const Composed: Story = {
 				<div key={id} className="flex items-center justify-between px-3 py-2">
 					<span className="flex items-center gap-2">
 						<StatusDot status={status} />
-						<span className="text-foreground font-medium">{name}</span>
+						<span className="font-medium text-foreground">{name}</span>
 					</span>
-					<span className="text-muted-foreground text-xs">{duration}</span>
+					<span className="text-xs text-muted-foreground">{duration}</span>
 				</div>
 			))}
 		</div>

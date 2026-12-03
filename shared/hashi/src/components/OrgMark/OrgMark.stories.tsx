@@ -32,7 +32,7 @@ export const Sizes: Story = {
 					imageSrc="https://github.com/zenml-io.png"
 					size="sm"
 				/>
-				<span className="text-muted-foreground text-xs">sm (default)</span>
+				<span className="text-xs text-muted-foreground">sm (default)</span>
 			</div>
 			<div className="flex flex-col items-center gap-2">
 				<OrgMark
@@ -40,7 +40,7 @@ export const Sizes: Story = {
 					imageSrc="https://github.com/zenml-io.png"
 					size="xl"
 				/>
-				<span className="text-muted-foreground text-xs">xl</span>
+				<span className="text-xs text-muted-foreground">xl</span>
 			</div>
 		</div>
 	),
@@ -54,11 +54,11 @@ export const FallbackState: Story = {
 		<div className="flex items-end gap-6">
 			<div className="flex flex-col items-center gap-2">
 				<OrgMark name="Acme Corp" imageSrc="/does-not-exist.png" size="sm" />
-				<span className="text-muted-foreground text-xs">sm — no image</span>
+				<span className="text-xs text-muted-foreground">sm — no image</span>
 			</div>
 			<div className="flex flex-col items-center gap-2">
 				<OrgMark name="Acme Corp" imageSrc="/does-not-exist.png" size="xl" />
-				<span className="text-muted-foreground text-xs">xl — no image</span>
+				<span className="text-xs text-muted-foreground">xl — no image</span>
 			</div>
 		</div>
 	),
@@ -68,7 +68,7 @@ export const FallbackState: Story = {
 // separator and a workspace name — matches the three-identity navbar pattern.
 export const InNavbarBreadcrumb: Story = {
 	render: () => (
-		<div className="bg-card border-border flex h-12 w-96 items-center gap-2 rounded-md border px-4">
+		<div className="flex h-12 w-96 items-center gap-2 rounded-md border border-border bg-card px-4">
 			<OrgMark
 				name="ZenML"
 				imageSrc="https://github.com/zenml-io.png"

@@ -1,97 +1,45 @@
-import { Field, FieldError, FieldGroup, FieldLabel } from "@zenml/shared-kitaru/ui/field";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useQueryClient } from "@tanstack/react-query";
-import { Button } from "@zenml/hashi/primitives/button";
-import { Input } from "@zenml/hashi/primitives/input";
-import { Switch } from "@zenml/hashi/primitives/switch";
-import { useKitaruContext } from "@zenml/shared-kitaru/contexts";
-import { Controller, useForm } from "react-hook-form";
-import { toast } from "sonner";
+import { getErrorMessage } from "@zenml/shared-kitaru/api/utils/error-message";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
 import {
-	createUserSchema,
-	type CreateUserFormType,
-} from "../business-logic/create-user-schema";
-import { useCreateUser } from "../business-logic/use-create-user";
-import { userQueryKeys } from "../business-logic/user-queries";
-import type { CreateUserDialogSuccess } from "../domain/users";
+	createUserFormSchema,
+	type CreateUserFormValues,
+} from "../domain/create-user-form-schema";
+import { InviteMemberForm } from "../ui/InviteMemberForm";
 
-type CreateUserFormProps = {
-	onSuccess: (data: CreateUserDialogSuccess) => void;
+type CreateUserFormContainerProps = {
+	onInvite: (values: CreateUserFormValues) => Promise<unknown>;
+	onCancel: () => void;
 };
 
-export function CreateUserFormContainer({ onSuccess }: CreateUserFormProps) {
-	const queryClient = useQueryClient();
-	const { scopeKey } = useKitaruContext();
-	const form = useForm<CreateUserFormType>({
-		resolver: zodResolver(createUserSchema),
-		defaultValues: {
-			username: "",
-			isAdmin: false,
-		},
+export function CreateUserFormContainer({
+	onInvite,
+	onCancel,
+}: CreateUserFormContainerProps) {
+	const form = useForm<CreateUserFormValues>({
+		resolver: zodResolver(createUserFormSchema),
+		defaultValues: { username: "", email: "" },
 	});
+	const [error, setError] = useState<string | null>(null);
 
-	const { createUser, isPending } = useCreateUser({
-		onSuccess: (data) => {
-			queryClient.invalidateQueries({
-				queryKey: userQueryKeys.all(scopeKey),
-			});
-			onSuccess(data);
-		},
-		onError: (error) => {
-			toast.error(error.message);
-		},
+	const submit = form.handleSubmit(async (values) => {
+		setError(null);
+		try {
+			await onInvite(values);
+		} catch (cause) {
+			setError(
+				getErrorMessage(cause, "Could not invite this member. Try again.")
+			);
+		}
 	});
-
-	function handleFormSubmit(data: CreateUserFormType) {
-		createUser({
-			name: data.username,
-			is_admin: data.isAdmin,
-		});
-	}
 
 	return (
-		<form onSubmit={form.handleSubmit(handleFormSubmit)}>
-			<FieldGroup className="gap-4">
-				<Controller
-					name="username"
-					control={form.control}
-					render={({ field, fieldState }) => (
-						<Field data-invalid={fieldState.invalid}>
-							<FieldLabel htmlFor="username">Username</FieldLabel>
-							<Input
-								{...field}
-								id="username"
-								placeholder="john"
-								aria-invalid={fieldState.invalid}
-							/>
-							{fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-						</Field>
-					)}
-				/>
-				<Controller
-					name="isAdmin"
-					control={form.control}
-					render={({ field: { value, onChange, ...rest }, fieldState }) => (
-						<Field orientation="horizontal" data-invalid={fieldState.invalid}>
-							<Switch
-								checked={value}
-								onCheckedChange={onChange}
-								{...rest}
-								id="isAdmin"
-								aria-invalid={fieldState.invalid}
-							/>
-							<FieldLabel className="w-fit" htmlFor="isAdmin">
-								Add user as admin
-							</FieldLabel>
-							{fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-						</Field>
-					)}
-				/>
-
-				<Button disabled={isPending} type="submit">
-					Invite User
-				</Button>
-			</FieldGroup>
-		</form>
+		<InviteMemberForm
+			form={form}
+			error={error}
+			onSubmit={(event) => void submit(event)}
+			onCancel={onCancel}
+		/>
 	);
 }

@@ -79,7 +79,7 @@ export function TimelineRow({
 					style={{ width: nameColWidth }}
 				>
 					{isSelected && (
-						<div className="bg-primary absolute top-0 bottom-0 left-0 w-[3px]" />
+						<div className="absolute top-0 bottom-0 left-0 w-[3px] bg-primary" />
 					)}
 					{hasChildren && (
 						<IconButton
@@ -111,7 +111,7 @@ export function TimelineRow({
 					<Tooltip>
 						<TooltipTrigger
 							render={
-								<span className="text-foreground min-w-0 truncate font-mono text-xs" />
+								<span className="min-w-0 truncate font-mono text-xs text-foreground" />
 							}
 						>
 							{node.label}
@@ -128,7 +128,7 @@ export function TimelineRow({
 					className="relative flex h-full min-w-0 flex-1 items-center"
 					style={{ paddingLeft: leftPadPx, paddingRight: trackPadPx }}
 				>
-					<div className="bg-foreground/10 relative h-3.5 flex-1 rounded-sm">
+					<div className="relative h-3.5 flex-1 rounded-sm bg-foreground/10">
 						<Tooltip trackCursorAxis="x">
 							<TooltipTrigger
 								render={<div />}
@@ -150,7 +150,7 @@ export function TimelineRow({
 						/>
 						{node.pulseMarker && (
 							<div
-								className="bg-warning absolute top-[-3px] bottom-[-3px] w-0.5 animate-pulse rounded-sm"
+								className="absolute top-[-3px] bottom-[-3px] w-0.5 animate-pulse rounded-sm bg-warning"
 								style={{ left: `${leftPct}%` }}
 							/>
 						)}

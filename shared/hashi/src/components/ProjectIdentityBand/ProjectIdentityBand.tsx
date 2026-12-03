@@ -59,7 +59,7 @@ export function ProjectIdentityBandView({
 							<DropdownMenuSeparator />
 							<DropdownMenuItem closeOnClick={false} onClick={onCopyProjectId}>
 								{copied ? (
-									<Check className="text-success size-4" aria-hidden />
+									<Check className="size-4 text-success" aria-hidden />
 								) : (
 									<Copy className="size-4" aria-hidden />
 								)}

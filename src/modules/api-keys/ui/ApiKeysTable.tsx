@@ -1,148 +1,139 @@
 import { KeyRound } from "lucide-react";
-import { useState } from "react";
-import type { ColumnDef, SortingState } from "@tanstack/react-table";
+import { useMemo, useState, type ReactNode } from "react";
 import {
-	flexRender,
-	getCoreRowModel,
-	getSortedRowModel,
-	useReactTable,
-} from "@tanstack/react-table";
-import type { ReactNode } from "react";
-
-import {
-	SortableHeader,
-	Table,
-	TableBody,
-	TableCell,
-	TableHead,
-	TableHeader,
-	TableRow,
-} from "@zenml/shared-kitaru/ui/Table";
-import { TextRenderer } from "@zenml/shared-kitaru/ui/Table/CellRenderer";
-
+	DataTable,
+	type DataColumnDef,
+} from "@zenml/hashi/components/DataTable";
+import { TableIdentityCell } from "@zenml/hashi/components/TableIdentityCell";
+import { useResizableColumns } from "@zenml/hashi/hooks/use-resizable-columns";
+import { fitListColumns } from "@zenml/hashi/lib/fit-list-columns";
+import { useElementWidth } from "@zenml/hashi/lib/layout-motion";
+import { formatDate } from "@zenml/shared-kitaru/utils/time";
+import { shortId } from "@zenml/shared-kitaru/utils/short-id";
 import type { ApiKey } from "../domain/api-key";
+import { apiKeyColumns, type ApiKeyColumnKey } from "./api-key-columns";
 
 type ApiKeysTableProps = {
 	apiKeys: ApiKey[];
-	renderActions?: (apiKey: ApiKey) => ReactNode;
-	renderActiveCell?: (apiKey: ApiKey) => ReactNode;
+	/** The Active column's switch. */
+	renderActive: (apiKey: ApiKey) => ReactNode;
+	/** The row's ⋯ menu. */
+	renderActions: (apiKey: ApiKey) => ReactNode;
 };
 
-function formatLastLogin(date?: Date) {
-	if (!date) return "Never";
-	return date.toLocaleString();
+type Sort = { key: ApiKeyColumnKey; direction: "asc" | "desc" };
+
+/** The width of the trailing ⋯ lane: a 28px button and the row's end inset. */
+const ACTIONS_WIDTH = 48;
+
+function compare(a: ApiKey, b: ApiKey, key: ApiKeyColumnKey) {
+	if (key === "name") return a.name.localeCompare(b.name);
+	if (key === "active") return Number(a.active) - Number(b.active);
+	return (a.lastUsedAt?.getTime() ?? 0) - (b.lastUsedAt?.getTime() ?? 0);
 }
 
 export function ApiKeysTable({
 	apiKeys,
+	renderActive,
 	renderActions,
-	renderActiveCell,
 }: ApiKeysTableProps) {
-	const [sorting, setSorting] = useState<SortingState>([]);
+	const [ref, width] = useElementWidth<HTMLDivElement>();
+	const { columnWidths, getResizeHandler } = useResizableColumns(apiKeyColumns);
+	// The API's order until a column is picked.
+	const [sort, setSort] = useState<Sort | null>(null);
 
-	const columns = createColumns({ renderActions, renderActiveCell });
+	const rows = useMemo(() => {
+		if (!sort) return apiKeys;
+		const sign = sort.direction === "asc" ? 1 : -1;
+		return [...apiKeys].sort((a, b) => sign * compare(a, b, sort.key));
+	}, [apiKeys, sort]);
 
-	const table = useReactTable({
-		data: apiKeys,
-		columns,
-		state: { sorting },
-		onSortingChange: setSorting,
-		getCoreRowModel: getCoreRowModel(),
-		getSortedRowModel: getSortedRowModel(),
-		getRowId: (row) => row.id,
+	const { shown, slack } = fitListColumns(apiKeyColumns, {
+		hidden: new Set(),
+		width,
+		columnWidths,
+		lanes: 40 + ACTIONS_WIDTH,
+	});
+	const columns: DataColumnDef<ApiKey>[] = shown.map((column, index) => ({
+		...column,
+		defaultVisible: true,
+		sortable: true,
+		resizable: index > 0 && column.key !== "active",
+		headerClassName: `px-0 pr-3 text-label font-normal normal-case tracking-normal text-tertiary-foreground ${index === 0 ? "pl-5" : ""} ${column === slack ? "w-auto!" : ""} ${sort?.key === column.key ? "font-medium text-foreground" : ""}`,
+		cellClassName: `p-0 pr-3 ${index === 0 ? "pl-5" : ""}`,
+		render: (apiKey) => (
+			<div
+				className={`flex max-w-full min-w-0 items-center overflow-hidden ${index === 0 ? "text-cell-lead text-foreground" : "text-value"}`}
+			>
+				{column.key === "name" ? (
+					<TableIdentityCell
+						className="max-w-full min-w-0"
+						media={
+							<KeyRound
+								aria-hidden
+								className="size-4 text-tertiary-foreground"
+							/>
+						}
+						title={
+							<span className="truncate font-mono" title={apiKey.name}>
+								{apiKey.name}
+							</span>
+						}
+						subtitle={<span title={apiKey.id}>{shortId(apiKey.id)}</span>}
+					/>
+				) : column.key === "active" ? (
+					renderActive(apiKey)
+				) : apiKey.lastUsedAt ? (
+					<span className="truncate text-label text-muted-foreground">
+						{formatDate(apiKey.lastUsedAt)}
+					</span>
+				) : (
+					<span className="truncate text-label text-tertiary-foreground">
+						Never
+					</span>
+				)}
+			</div>
+		),
+	}));
+	columns.push({
+		key: "actions",
+		label: "Actions",
+		labelHidden: true,
+		defaultWidth: ACTIONS_WIDTH,
+		defaultVisible: true,
+		resizable: false,
+		cellClassName: "p-0 pr-5",
+		render: (apiKey) => (
+			<span className="flex justify-end">{renderActions(apiKey)}</span>
+		),
 	});
 
 	return (
-		<Table>
-			<TableHeader>
-				{table.getHeaderGroups().map((headerGroup) => (
-					<TableRow key={headerGroup.id}>
-						{headerGroup.headers.map((header) => (
-							<TableHead key={header.id}>
-								{header.isPlaceholder
-									? null
-									: flexRender(
-											header.column.columnDef.header,
-											header.getContext()
-										)}
-							</TableHead>
-						))}
-					</TableRow>
-				))}
-			</TableHeader>
-			<TableBody>
-				{table.getRowModel().rows.map((row) => (
-					<TableRow key={row.id}>
-						{row.getVisibleCells().map((cell) => (
-							<TableCell key={cell.id}>
-								{flexRender(cell.column.columnDef.cell, cell.getContext())}
-							</TableCell>
-						))}
-					</TableRow>
-				))}
-			</TableBody>
-		</Table>
+		<div ref={ref} className="[&_table]:min-w-0!">
+			<DataTable
+				rows={rows}
+				rowKey={(apiKey) => apiKey.id}
+				columns={columns}
+				visibleColumns={new Set(columns.map((column) => column.key))}
+				columnWidths={columnWidths}
+				getResizeHandler={getResizeHandler}
+				sort={{
+					key: sort?.key ?? null,
+					direction: sort?.direction ?? "asc",
+					onSortChange: (next) =>
+						setSort((current) => ({
+							key: next as ApiKeyColumnKey,
+							direction:
+								current?.key === next && current.direction === "asc"
+									? "desc"
+									: "asc",
+						})),
+				}}
+				headerRowClassName="bg-secondary [&>th]:h-8 [&>th]:after:bg-muted"
+				rowClassName={() => "relative h-14 border-muted"}
+				// The list shows its own empty state in place of the table.
+				emptyState={{ title: "No API keys on this page.", description: "" }}
+			/>
+		</div>
 	);
-}
-
-function createColumns({
-	renderActions,
-	renderActiveCell,
-}: {
-	renderActions?: (apiKey: ApiKey) => ReactNode;
-	renderActiveCell?: (apiKey: ApiKey) => ReactNode;
-}): ColumnDef<ApiKey>[] {
-	const columns: ColumnDef<ApiKey>[] = [
-		{
-			accessorKey: "name",
-			header: ({ column }) => <SortableHeader column={column} label="Name" />,
-			cell: ({ row }) => {
-				const apiKey = row.original;
-				return (
-					<div className="flex items-start gap-2">
-						<KeyRound className="text-muted-foreground mt-0.5 size-4" />
-						<div className="flex flex-col text-sm">
-							<span className="text-foreground font-medium">{apiKey.name}</span>
-							{apiKey.description && (
-								<span className="text-muted-foreground text-xs">
-									{apiKey.description}
-								</span>
-							)}
-						</div>
-					</div>
-				);
-			},
-		},
-		{
-			accessorKey: "lastLogin",
-			header: ({ column }) => (
-				<SortableHeader column={column} label="Last used" />
-			),
-			cell: ({ row }) => (
-				<TextRenderer>{formatLastLogin(row.original.lastLogin)}</TextRenderer>
-			),
-		},
-	];
-
-	if (renderActiveCell) {
-		columns.push({
-			id: "active",
-			enableSorting: false,
-			header: () => <span>Active</span>,
-			cell: ({ row }) => renderActiveCell(row.original),
-		});
-	}
-
-	if (renderActions) {
-		columns.push({
-			id: "actions",
-			enableSorting: false,
-			header: () => <span className="sr-only">Actions</span>,
-			cell: ({ row }) => (
-				<div className="flex justify-end">{renderActions(row.original)}</div>
-			),
-		});
-	}
-
-	return columns;
 }

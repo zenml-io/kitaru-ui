@@ -20,12 +20,11 @@ void). Reads as a design-system spec sheet, not a marketing page.
 - **Hierarchy by weight + color + mono/sans contrast, never size explosion.** The name tops out
   at `text/xl-semibold`; separation comes from the uppercase eyebrow, the muted summary, and the
   monospace import path — not from a giant title.
-- **One accent, spent deliberately.** `brand/primary` (ZenML green) appears in exactly two small
-  places: the tier eyebrow and the Code Connect status dot. No green bars, no green panels, no
+- **One accent, spent deliberately.** `brand/primary` (ZenML green) appears in exactly one small
+  place: the tier eyebrow. No green bars, no green panels, no
   gradients, no shadows. Depth comes from three flat fill layers only:
   page `surface/background` < stage `surface/muted` < card `surface/card`.
-- **Signature element.** The monospace import-path chip + green Code Connect dot. It makes
-  "this design is linked to code" visible, which is the entire premise of the file.
+- **Signature element.** The monospace import-path chip.
 
 ---
 
@@ -33,32 +32,30 @@ void). Reads as a design-system spec sheet, not a marketing page.
 
 ### Color (bind every fill/stroke to a variable — never a raw hex)
 
-| Role | Variable | Applied to |
-|---|---|---|
-| Page canvas | `surface/background` | the page background behind the whole template |
-| Card fill | `surface/card` | header card fill |
-| Stage fill | `surface/muted` | showcase stage fill |
-| Chip fill | `surface/secondary` | import-path chip fill |
-| Primary text | `text/foreground` | component name, import path text |
-| Secondary text | `text/muted-foreground` | eyebrow, summary, meta, description, caption |
-| Hairlines / strokes | `border/border` | card stroke, stage stroke, chip stroke, divider |
-| Accent | `brand/primary` | eyebrow text, Code Connect status dot |
-
-Status dot when NOT code-connected: fill `text/muted-foreground` (not green).
+| Role                | Variable                | Applied to                                      |
+| ------------------- | ----------------------- | ----------------------------------------------- |
+| Page canvas         | `surface/background`    | the page background behind the whole template   |
+| Card fill           | `surface/card`          | header card fill                                |
+| Stage fill          | `surface/muted`         | showcase stage fill                             |
+| Chip fill           | `surface/secondary`     | import-path chip fill                           |
+| Primary text        | `text/foreground`       | component name, import path text                |
+| Secondary text      | `text/muted-foreground` | summary, meta, description, caption             |
+| Hairlines / strokes | `border/border`         | card stroke, stage stroke, chip stroke, divider |
+| Accent              | `brand/primary`         | eyebrow text                                    |
 
 ### Typography (existing text styles only — bind, never set raw font/size)
 
-| Element | Text style | Fill |
-|---|---|---|
-| Tier eyebrow (`PRIMITIVE` / `COMPONENT`) | `label/section` | `brand/primary` |
-| Component name | `text/xl-semibold` | `text/foreground` |
-| One-line summary | `text/base` | `text/muted-foreground` |
-| Import path (in chip) | `mono/xs` | `text/foreground` |
-| Meta cluster ("Code Connect linked · 12 variants") | `text/xs` | `text/muted-foreground` |
-| Divider | — (no text) | — |
-| Description prose | `text/sm` | `text/muted-foreground` |
-| Caption label (`VARIANTS` / `PREVIEW`) | `label/section` | `text/muted-foreground` |
-| Caption axis (`emphasis · size`) | `mono/2xs` | `text/muted-foreground` |
+| Element                                  | Text style         | Fill                    |
+| ---------------------------------------- | ------------------ | ----------------------- |
+| Tier eyebrow (`PRIMITIVE` / `COMPONENT`) | `label/section`    | `brand/primary`         |
+| Component name                           | `text/xl-semibold` | `text/foreground`       |
+| One-line summary                         | `text/base`        | `text/muted-foreground` |
+| Import path (in chip)                    | `mono/xs`          | `text/foreground`       |
+| Meta ("12 variants")                     | `text/xs`          | `text/muted-foreground` |
+| Divider                                  | — (no text)        | —                       |
+| Description prose                        | `text/sm`          | `text/muted-foreground` |
+| Caption label (`VARIANTS` / `PREVIEW`)   | `label/section`    | `text/muted-foreground` |
+| Caption axis (`emphasis · size`)         | `mono/2xs`         | `text/muted-foreground` |
 
 ---
 
@@ -75,7 +72,6 @@ DIVIDER_HEIGHT        = 1
 CHIP_PAD_Y            = 6
 CHIP_PAD_X            = 10
 CHIP_RADIUS           = 6
-META_DOT_SIZE         = 6
 META_ITEM_GAP         = 8
 
 CARD_TO_STAGE_GAP     = 32       (vertical gap, card bottom → stage top)
@@ -123,9 +119,8 @@ Page (fill: surface/background)
 │  │   │     fill surface/secondary · stroke 1 border/border · height HUG
 │  │   │     └─ TEXT importPath   style mono/xs · fill text/foreground          (slot: IMPORT_PATH)
 │  │   └─ FRAME "Meta"        autolayout HORIZONTAL · gap 8 · align CENTER · height HUG
-│  │         ├─ ELLIPSE dot   6×6 · fill brand/primary (or text/muted-foreground if not linked)
 │  │         └─ TEXT  meta    style text/xs · fill text/muted-foreground
-│  │                          text = "Code Connect linked · {N} variants"       (slots: CC_STATUS, VARIANT_COUNT)
+│  │                          text = "{N} variants"                             (slot: VARIANT_COUNT)
 │  │
 │  ├─ LINE/RECT "Divider"   width FILL (576) · height 1 · fill border/border
 │  │
@@ -154,10 +149,12 @@ Page (fill: surface/background)
 Measure the component set's bounding box first: `setW`, `setH`.
 
 **Header card**
+
 - Fixed width 640. Height hugs its content — after creating it, read the rendered height as
   `cardH`.
 
 **Stage size**
+
 ```
 stageInnerW = max(setW, STAGE_MIN_WIDTH − 2·STAGE_PADDING)     // = max(setW, 544)
 stageW      = stageInnerW + 2·STAGE_PADDING                    // = max(setW+96, 640)
@@ -167,12 +164,14 @@ stageH      = STAGE_PADDING + CAPTION_HEIGHT + CAPTION_TO_SET_GAP + showcaseH + 
 ```
 
 **Stage position**
+
 ```
 stageY = originY + cardH + CARD_TO_STAGE_GAP
 stageX = originX
 ```
 
 **Component set position over the stage**
+
 ```
 contentLeft = stageX + STAGE_PADDING                                   // 48 in
 contentTop  = stageY + STAGE_PADDING + CAPTION_HEIGHT + CAPTION_TO_SET_GAP   // 100 in
@@ -189,6 +188,7 @@ else:                              setY = contentTop + (showcaseH − setH) / 2 
 Then bring the COMPONENT_SET to front so it paints above the stage fill.
 
 **Worked examples**
+
 - BrandMarkTile (setW≈120, setH≈52): stageW 640, showcaseH 160, stageH 308. setW<480 → centered
   horizontally; setH<480 → centered vertically. Two tiles sit as a spotlight, not floating in a void.
 - Badge matrix (setW≈1200, setH≈560): stageW 1296, showcaseH 560, stageH 708. setW≥480 → left-aligned
@@ -198,19 +198,16 @@ Then bring the COMPONENT_SET to front so it paints above the stage fill.
 
 ## 5. Content slots (what changes per page)
 
-| Slot | Example | Notes |
-|---|---|---|
-| `TIER` | `PRIMITIVE` | uppercase; `PRIMITIVE` for `.../primitives/*`, `COMPONENT` for `.../components/*` |
-| `NAME` | `Progress` | component name |
-| `SUMMARY` | `Linear determinate progress indicator.` | one line, ≤ ~64 chars |
-| `IMPORT_PATH` | `@zenml/hashi/primitives/progress` | exact code import path |
-| `CC_STATUS` | `Code Connect linked` | if unlinked: text `Code Connect not linked` + dot uses `text/muted-foreground` |
-| `VARIANT_COUNT` | `12 variants` | for a single component: `Single component` |
-| `DESCRIPTION` | 2–4 sentences | anatomy + usage; the text already written per page |
-| `CAPTION_LABEL` | `VARIANTS` | use `PREVIEW` when the node is a single COMPONENT, not a set |
-| `AXIS_LABELS` | `emphasis · size` | the set's variant axes, joined by ` · ` (e.g. `emphasis · radius · size`) |
-
-Meta text is assembled as `"{CC_STATUS} · {VARIANT_COUNT}"` after the green dot.
+| Slot            | Example                                  | Notes                                                                             |
+| --------------- | ---------------------------------------- | --------------------------------------------------------------------------------- |
+| `TIER`          | `PRIMITIVE`                              | uppercase; `PRIMITIVE` for `.../primitives/*`, `COMPONENT` for `.../components/*` |
+| `NAME`          | `Progress`                               | component name                                                                    |
+| `SUMMARY`       | `Linear determinate progress indicator.` | one line, ≤ ~64 chars                                                             |
+| `IMPORT_PATH`   | `@zenml/hashi/primitives/progress`       | exact code import path                                                            |
+| `VARIANT_COUNT` | `12 variants`                            | for a single component: `Single component`                                        |
+| `DESCRIPTION`   | 2–4 sentences                            | anatomy + usage; the text already written per page                                |
+| `CAPTION_LABEL` | `VARIANTS`                               | use `PREVIEW` when the node is a single COMPONENT, not a set                      |
+| `AXIS_LABELS`   | `emphasis · size`                        | the set's variant axes, joined by `·` (e.g. `emphasis · radius · size`)           |
 
 ---
 
@@ -244,8 +241,8 @@ originX
 │ Progress                                                   │  text/xl-semibold · text/foreground
 │ Linear determinate progress indicator for uploads.         │  text/base · text/muted-foreground  (wraps ≤576)
 │                                                            │
-│ ┌───────────────────────────────────┐   ● Code Connect linked · 12 variants │  Meta Row · space-between
-│ │ @zenml/hashi/primitives/progress  │   └dot brand/primary   text/xs muted   │
+│ ┌───────────────────────────────────┐                         12 variants │  Meta Row · space-between
+│ │ @zenml/hashi/primitives/progress  │                      text/xs muted   │
 │ └ surface/secondary · border · r6 ──┘                                        │
 │ ────────────────────────────────────────────────────────  │  Divider · 1px border/border
 │ A track and an indicator fill. Use for determinate         │  text/sm · text/muted-foreground  (wraps ≤576)

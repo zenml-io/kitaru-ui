@@ -1,72 +1,51 @@
-import { Button } from "@zenml/hashi/primitives/button";
-import {
-	Dialog,
-	DialogContent,
-	DialogDescription,
-	DialogHeader,
-	DialogTitle,
-	DialogTrigger,
-} from "@zenml/hashi/primitives/dialog";
-import { UserPlus } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useKitaruContext } from "@zenml/shared-kitaru/contexts";
 import { useState } from "react";
+import { useCreateUser } from "../business-logic/use-create-user";
+import { userQueryKeys } from "../business-logic/user-queries";
 import type { CreateUserDialogSuccess } from "../domain/users";
+import { InviteMemberDialog } from "../ui/InviteMemberDialog";
 import { CreateUserFormContainer } from "./CreateUserFormContainer";
 import { CreateUserSuccessContainer } from "./CreateUserSuccessContainer";
 
-export function CreateUserDialogContainer() {
-	const [open, setOpen] = useState(false);
-	const [successState, setSuccessState] =
-		useState<CreateUserDialogSuccess | null>(null);
-
-	function handleOpenChange(nextOpen: boolean) {
-		setOpen(nextOpen);
-		if (!nextOpen) {
-			setSuccessState(null);
-		}
-	}
-
-	return (
-		<Dialog open={open} onOpenChange={handleOpenChange}>
-			<DialogTrigger render={<Button />}>
-				<UserPlus className="size-4" />
-				Create User
-			</DialogTrigger>
-			<CreateUserDialogContent
-				successState={successState}
-				onSuccess={setSuccessState}
-			/>
-		</Dialog>
-	);
-}
-
-type CreateUserDialogContentProps = {
-	successState: CreateUserDialogSuccess | null;
-	onSuccess: (data: CreateUserDialogSuccess) => void;
+type CreateUserDialogContainerProps = {
+	open: boolean;
+	onOpenChange: (open: boolean) => void;
 };
 
-function CreateUserDialogContent({
-	successState,
-	onSuccess,
-}: CreateUserDialogContentProps) {
+export function CreateUserDialogContainer({
+	open,
+	onOpenChange,
+}: CreateUserDialogContainerProps) {
+	const queryClient = useQueryClient();
+	const { scopeKey } = useKitaruContext();
+	const [invited, setInvited] = useState<CreateUserDialogSuccess | null>(null);
+	const { createUserAsync } = useCreateUser({
+		onSuccess: () =>
+			queryClient.invalidateQueries({ queryKey: userQueryKeys.all(scopeKey) }),
+	});
+
 	return (
-		<DialogContent>
-			<DialogHeader>
-				<DialogTitle className="text-lg font-semibold">
-					Invite a new member
-				</DialogTitle>
-				<DialogDescription>
-					Send an invitation to join Kitaru.
-				</DialogDescription>
-			</DialogHeader>
-			{successState ? (
+		<InviteMemberDialog
+			open={open}
+			onOpenChange={onOpenChange}
+			onClosed={() => setInvited(null)}
+			invitedName={invited?.username}
+		>
+			{invited ? (
 				<CreateUserSuccessContainer
-					username={successState.username}
-					userId={successState.userId}
-					activationToken={successState.activationToken}
+					userId={invited.userId}
+					activationToken={invited.activationToken}
+					onDone={() => onOpenChange(false)}
 				/>
 			) : (
-				<CreateUserFormContainer onSuccess={onSuccess} />
+				<CreateUserFormContainer
+					onInvite={async ({ username, email }) =>
+						setInvited(await createUserAsync({ name: username, email }))
+					}
+					onCancel={() => onOpenChange(false)}
+				/>
 			)}
-		</DialogContent>
+		</InviteMemberDialog>
 	);
 }

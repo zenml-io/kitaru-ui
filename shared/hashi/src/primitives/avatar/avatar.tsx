@@ -2,13 +2,15 @@ import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
 import { cva } from "class-variance-authority";
 import * as React from "react";
 
+import { getMemberTintClass } from "../../lib/state-styles";
 import { cn } from "../../lib/utils";
 
 const avatarVariants = cva(
-	"group/avatar relative flex shrink-0 select-none after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-black/10 after:mix-blend-multiply dark:after:border-white/10 dark:after:mix-blend-screen",
+	"group/avatar relative flex shrink-0 select-none after:absolute after:inset-0 after:rounded-[inherit] after:border after:border-(--avatar-border) after:mix-blend-multiply dark:after:mix-blend-screen",
 	{
 		variants: {
 			size: {
+				xs: "size-5",
 				sm: "size-6",
 				default: "size-8",
 				lg: "size-10",
@@ -21,7 +23,11 @@ const avatarVariants = cva(
 			},
 		},
 		compoundVariants: [
-			{ size: ["sm", "default"], shape: "square", className: "rounded-sm" },
+			{
+				size: ["xs", "sm", "default"],
+				shape: "square",
+				className: "rounded-sm",
+			},
 			{ size: ["lg", "xl"], shape: "square", className: "rounded-md" },
 			{ size: "2xl", shape: "square", className: "rounded-lg" },
 		],
@@ -38,7 +44,7 @@ function Avatar({
 	children,
 	...props
 }: AvatarPrimitive.Root.Props & {
-	size?: "default" | "sm" | "lg" | "xl" | "2xl";
+	size?: "default" | "xs" | "sm" | "lg" | "xl" | "2xl";
 	shape?: "circle" | "square";
 }) {
 	return (
@@ -69,13 +75,19 @@ function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {
 
 function AvatarFallback({
 	className,
+	tint,
 	...props
-}: AvatarPrimitive.Fallback.Props) {
+}: AvatarPrimitive.Fallback.Props & {
+	/** A member tint slot, so one person keeps one color everywhere. */
+	tint?: 0 | 1 | 2 | 3 | 4 | 5;
+}) {
 	return (
 		<AvatarPrimitive.Fallback
 			data-slot="avatar-fallback"
+			data-tint={tint}
 			className={cn(
-				"bg-muted text-muted-foreground flex size-full items-center justify-center overflow-hidden rounded-[inherit] text-sm group-data-[size=2xl]/avatar:text-2xl group-data-[size=sm]/avatar:text-xs group-data-[size=xl]/avatar:text-base",
+				"bg-muted text-muted-foreground flex size-full items-center justify-center overflow-hidden rounded-[inherit] text-(length:--avatar-text)/(--avatar-leading) font-(weight:--avatar-weight) group-data-[size=2xl]/avatar:text-2xl group-data-[size=sm]/avatar:text-(length:--avatar-text-sm)/(--avatar-leading-sm) group-data-[size=xl]/avatar:text-base group-data-[size=xs]/avatar:text-(length:--avatar-text-xs)/(--avatar-leading-xs)",
+				tint !== undefined && getMemberTintClass(tint),
 				className
 			)}
 			{...props}
@@ -89,6 +101,7 @@ function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
 			data-slot="avatar-badge"
 			className={cn(
 				"bg-primary text-primary-foreground ring-background absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full ring-2 select-none",
+				"group-data-[size=xs]/avatar:size-2 group-data-[size=xs]/avatar:[&>svg]:hidden",
 				"group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden",
 				"group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2",
 				"group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2",
@@ -126,7 +139,7 @@ function AvatarGroupCount({
 			data-slot="avatar-group-count"
 			data-shape={shape}
 			className={cn(
-				"bg-muted text-muted-foreground ring-background relative flex size-8 shrink-0 items-center justify-center text-sm ring-2 group-has-data-[size=2xl]/avatar-group:!size-20 group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 group-has-data-[size=xl]/avatar-group:size-12 data-[shape=circle]:rounded-full [&>svg]:size-4 group-has-data-[size=2xl]/avatar-group:[&>svg]:!size-8 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3 group-has-data-[size=xl]/avatar-group:[&>svg]:size-6",
+				"bg-muted text-muted-foreground ring-background relative flex size-8 shrink-0 items-center justify-center text-sm ring-2 group-has-data-[size=2xl]/avatar-group:!size-20 group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 group-has-data-[size=xl]/avatar-group:size-12 group-has-data-[size=xs]/avatar-group:size-5 data-[shape=circle]:rounded-full [&>svg]:size-4 group-has-data-[size=2xl]/avatar-group:[&>svg]:!size-8 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3 group-has-data-[size=xl]/avatar-group:[&>svg]:size-6 group-has-data-[size=xs]/avatar-group:[&>svg]:size-3",
 				AVATAR_GROUP_COUNT_SQUARE_RADII,
 				className
 			)}

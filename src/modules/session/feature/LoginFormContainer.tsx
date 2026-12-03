@@ -2,8 +2,14 @@ import {
 	loginSchema,
 	type LoginPayload,
 } from "@/modules/session/domain/login-schema";
+import { Spinner } from "@zenml/hashi/components/Spinner";
 import { Button } from "@zenml/hashi/primitives/button";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@zenml/shared-kitaru/ui/field";
+import {
+	Field,
+	FieldError,
+	FieldGroup,
+	FieldLabel,
+} from "@zenml/shared-kitaru/ui/field";
 import { Input } from "@zenml/hashi/primitives/input";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter, useSearch } from "@tanstack/react-router";
@@ -24,12 +30,14 @@ export function LoginFormContainer() {
 
 	const { mutate, isPending: isMutationPending } = useLoginUser({
 		onSuccess: async () => {
-			router.navigate({ to: next ?? "/" });
+			router.navigate({ to: next ?? "/agents" });
 		},
 		onError: (error) => {
 			toast.error(error.message);
 		},
 	});
+
+	const isSigningIn = form.formState.isSubmitting || isMutationPending;
 
 	function onSubmit(data: LoginPayload) {
 		mutate(data);
@@ -47,6 +55,7 @@ export function LoginFormContainer() {
 							<Input
 								{...field}
 								id="username"
+								autoFocus
 								placeholder="you@company.com"
 								aria-invalid={fieldState.invalid}
 								onKeyDown={(e) => {
@@ -78,9 +87,12 @@ export function LoginFormContainer() {
 					)}
 				/>
 				<Button
-					disabled={form.formState.isSubmitting || isMutationPending}
+					disabled={isSigningIn}
+					aria-busy={isSigningIn || undefined}
 					type="submit"
+					className="gap-2"
 				>
+					{isSigningIn && <Spinner size={16} />}
 					Sign in
 				</Button>
 			</FieldGroup>

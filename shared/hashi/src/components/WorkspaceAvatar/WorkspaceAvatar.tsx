@@ -27,9 +27,8 @@ interface WorkspaceAvatarProps {
 // stays orange when viewed from a ZenML-themed org page. Values are tuned to
 // the warm/cool palette from Paper artboards 7E1-0 / 743-0.
 //
-// The zenml stops read from tokens because "the ZenML brand colour" is itself
-// brand-dependent: the legacy Pro theme restates them in purple. Kitaru stays
-// literal, since Kitaru marks are never theme-bound.
+// The zenml stops read from tokens because "the ZenML brand colour" may differ
+// per brand. Kitaru stays literal, since Kitaru marks are never theme-bound.
 const GRADIENT_BY_TYPE: Record<WorkspaceType, string> = {
 	zenml:
 		"linear-gradient(135deg, var(--ws-mark-zenml-from) 0%, var(--ws-mark-zenml-mid) 50%, var(--ws-mark-zenml-to) 100%)",

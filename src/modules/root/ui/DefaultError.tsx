@@ -7,6 +7,7 @@ import {
 	EmptyMedia,
 	EmptyTitle,
 } from "@zenml/hashi/primitives/empty";
+import { ErrorSupportActions } from "@zenml/shared-kitaru/ui/ErrorSupportActions";
 import type { ErrorComponentProps } from "@tanstack/react-router";
 import { AlertCircle, RefreshCcw } from "lucide-react";
 
@@ -16,25 +17,25 @@ export function DefaultErrorPage({ error, reset }: ErrorComponentProps) {
 			<EmptyHeader className="max-w-md">
 				<EmptyMedia
 					variant="icon"
-					className="bg-destructive/10 text-destructive ring-destructive/20 size-14 rounded-full ring-1"
+					className="size-14 rounded-full bg-destructive/10 text-destructive ring-1 ring-destructive/20"
 				>
 					<AlertCircle className="size-7" />
 				</EmptyMedia>
 				<EmptyTitle>Something went wrong</EmptyTitle>
 				<EmptyDescription>
-					An unexpected error occurred while processing your request. This has
-					been logged automatically. Try again or contact support if the issue
-					persists.
+					An unexpected error occurred while processing your request. Try again,
+					and tell us about it if it keeps happening.
 				</EmptyDescription>
 			</EmptyHeader>
 			<EmptyContent>
-				<div className="border-border text-muted-foreground bg-muted/30 w-full max-w-lg rounded-lg border px-5 py-4 text-left font-mono text-xs text-pretty">
+				<div className="w-full max-w-lg rounded-lg border border-border bg-muted/30 px-5 py-4 text-left font-mono text-xs text-pretty text-muted-foreground">
 					{error.message}
 				</div>
 				<Button onClick={reset}>
 					<RefreshCcw className="size-4" />
 					Try again
 				</Button>
+				<ErrorSupportActions details={error.message} />
 			</EmptyContent>
 		</Empty>
 	);

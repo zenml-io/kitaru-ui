@@ -22,7 +22,7 @@ export function AppNavbar({
 		<nav
 			className={cn(
 				"bg-card border-border flex h-12 items-center justify-between gap-3 border-b px-5",
-				className,
+				className
 			)}
 		>
 			<div className="flex min-w-0 flex-1 items-center gap-2">{leading}</div>

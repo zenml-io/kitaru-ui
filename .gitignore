@@ -27,10 +27,6 @@ dist-ssr
 !.env.example
 
 
-# Devenv
-.devenv*
-devenv.local.nix
-
 # direnv
 .direnv
 

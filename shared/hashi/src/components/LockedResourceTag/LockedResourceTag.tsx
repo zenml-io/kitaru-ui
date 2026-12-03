@@ -11,10 +11,7 @@ export type LockedResourceTagProps = {
 	className?: string;
 };
 
-export function LockedResourceTag({
-	name,
-	className,
-}: LockedResourceTagProps) {
+export function LockedResourceTag({ name, className }: LockedResourceTagProps) {
 	return (
 		<Tooltip>
 			<TooltipTrigger

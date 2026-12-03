@@ -120,10 +120,10 @@ export const Open: Story = {
 									className="flex items-center justify-between rounded-md border px-3 py-2"
 								>
 									<div className="flex items-center gap-2">
-										<CircleCheck className="text-primary size-4" />
+										<CircleCheck className="size-4 text-primary" />
 										<span className="text-sm font-medium">{step}</span>
 									</div>
-									<span className="text-muted-foreground font-mono text-xs font-medium tabular-nums">
+									<span className="font-mono text-xs font-medium text-muted-foreground tabular-nums">
 										{duration}
 									</span>
 								</div>
@@ -153,15 +153,15 @@ export const WithFooter: Story = {
 				<div className="flex flex-col gap-3 px-4">
 					<div className="flex flex-col gap-1">
 						<span className="text-sm font-medium">Max retries</span>
-						<span className="text-muted-foreground text-sm">3</span>
+						<span className="text-sm text-muted-foreground">3</span>
 					</div>
 					<div className="flex flex-col gap-1">
 						<span className="text-sm font-medium">Timeout</span>
-						<span className="text-muted-foreground text-sm">120s</span>
+						<span className="text-sm text-muted-foreground">120s</span>
 					</div>
 					<div className="flex flex-col gap-1">
 						<span className="text-sm font-medium">Stack</span>
-						<span className="text-muted-foreground text-sm">
+						<span className="text-sm text-muted-foreground">
 							zenml-eu-central
 						</span>
 					</div>
@@ -190,7 +190,7 @@ export const NoCloseButton: Story = {
 					</SheetDescription>
 				</SheetHeader>
 				<div className="px-4">
-					<p className="text-muted-foreground text-sm">
+					<p className="text-sm text-muted-foreground">
 						Close button is suppressed; the consumer supplies its own dismiss
 						control.
 					</p>
@@ -282,7 +282,7 @@ export const PipelineRunDetail: Story = {
 										/>
 										<span className="text-sm font-medium">{name}</span>
 									</div>
-									<span className="text-muted-foreground font-mono text-xs font-medium tabular-nums">
+									<span className="font-mono text-xs font-medium text-muted-foreground tabular-nums">
 										{done ? dur : "—"}
 									</span>
 								</div>
@@ -292,11 +292,11 @@ export const PipelineRunDetail: Story = {
 					<div>
 						<h4 className="text-section-label mb-2">Metadata</h4>
 						<div className="grid grid-cols-2 gap-y-2">
-							<span className="text-muted-foreground text-sm">Stack</span>
+							<span className="text-sm text-muted-foreground">Stack</span>
 							<span className="text-sm font-medium">zenml-eu-central</span>
-							<span className="text-muted-foreground text-sm">Cost</span>
+							<span className="text-sm text-muted-foreground">Cost</span>
 							<span className="text-sm font-medium tabular-nums">$0.0087</span>
-							<span className="text-muted-foreground text-sm">Tokens</span>
+							<span className="text-sm text-muted-foreground">Tokens</span>
 							<span className="text-sm font-medium tabular-nums">1,204</span>
 						</div>
 					</div>
@@ -336,12 +336,12 @@ export const LongContent: Story = {
 								className="flex items-center justify-between rounded-md border px-3 py-2"
 							>
 								<div className="flex items-center gap-2">
-									<CircleCheck className="text-primary size-4" />
+									<CircleCheck className="size-4 text-primary" />
 									<span className="text-sm font-medium">
 										step_{String(i + 1).padStart(2, "0")}
 									</span>
 								</div>
-								<span className="text-muted-foreground font-mono text-xs tabular-nums">
+								<span className="font-mono text-xs text-muted-foreground tabular-nums">
 									{(((i * 7) % 27) / 10 + 0.3).toFixed(1)}s
 								</span>
 							</div>

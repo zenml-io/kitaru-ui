@@ -6,8 +6,13 @@ describe("userQueryKeys", () => {
 		expect(userQueryKeys.all("some-scope")).toEqual(["some-scope", "users"]);
 	});
 
-	it("keeps string scope as first segment in list keys", () => {
-		expect(userQueryKeys.list("some-scope")).toEqual(["some-scope", "users"]);
+	it("carries the page filters in the list key so cursors do not collide", () => {
+		expect(userQueryKeys.list("some-scope", { cursor: "cursor-2" })).toEqual([
+			"some-scope",
+			"users",
+			"list",
+			{ cursor: "cursor-2" },
+		]);
 	});
 
 	it("keeps string scope as first segment in current-user key", () => {

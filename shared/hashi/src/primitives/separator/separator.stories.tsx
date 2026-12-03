@@ -34,9 +34,9 @@ export const Default: Story = {};
 export const Horizontal: Story = {
 	render: () => (
 		<div className="space-y-3">
-			<p className="text-muted-foreground text-sm">Section 1</p>
+			<p className="text-sm text-muted-foreground">Section 1</p>
 			<Separator />
-			<p className="text-muted-foreground text-sm">Section 2</p>
+			<p className="text-sm text-muted-foreground">Section 2</p>
 		</div>
 	),
 };
@@ -44,27 +44,27 @@ export const Horizontal: Story = {
 export const Vertical: Story = {
 	render: () => (
 		<div className="flex items-center gap-3">
-			<p className="text-muted-foreground text-sm">Left</p>
+			<p className="text-sm text-muted-foreground">Left</p>
 			<Separator orientation="vertical" className="h-6" />
-			<p className="text-muted-foreground text-sm">Right</p>
+			<p className="text-sm text-muted-foreground">Right</p>
 		</div>
 	),
 };
 
 export const InMenuContext: Story = {
 	render: () => (
-		<div className="border-border overflow-hidden rounded-lg border">
+		<div className="overflow-hidden rounded-lg border border-border">
 			<div className="p-2">
-				<button className="hover:bg-accent w-full rounded px-2 py-1.5 text-left text-sm">
+				<button className="w-full rounded px-2 py-1.5 text-left text-sm hover:bg-accent">
 					Edit
 				</button>
-				<button className="hover:bg-accent w-full rounded px-2 py-1.5 text-left text-sm">
+				<button className="w-full rounded px-2 py-1.5 text-left text-sm hover:bg-accent">
 					Duplicate
 				</button>
 			</div>
 			<Separator />
 			<div className="p-2">
-				<button className="text-destructive hover:bg-destructive/10 w-full rounded px-2 py-1.5 text-left text-sm">
+				<button className="w-full rounded px-2 py-1.5 text-left text-sm text-destructive hover:bg-destructive/10">
 					Delete
 				</button>
 			</div>
@@ -76,11 +76,11 @@ export const AsAriaRole: Story = {
 	render: () => (
 		<div className="space-y-3">
 			<h3 className="text-sm font-medium">With aria-role separator</h3>
-			<p className="text-muted-foreground text-sm">
+			<p className="text-sm text-muted-foreground">
 				This separator has semantic role for screen readers.
 			</p>
 			<Separator decorative={false} />
-			<p className="text-muted-foreground text-sm">Section below.</p>
+			<p className="text-sm text-muted-foreground">Section below.</p>
 		</div>
 	),
 };

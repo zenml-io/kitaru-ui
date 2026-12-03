@@ -1,5 +1,10 @@
 import { Button } from "@zenml/hashi/primitives/button";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@zenml/shared-kitaru/ui/field";
+import {
+	Field,
+	FieldError,
+	FieldGroup,
+	FieldLabel,
+} from "@zenml/shared-kitaru/ui/field";
 import { Input } from "@zenml/hashi/primitives/input";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate, useSearch } from "@tanstack/react-router";
@@ -13,13 +18,13 @@ import { useActivateUserAndLogin } from "../business-logic/use-activate-user";
 
 export function ActivateUserFormContainer() {
 	const navigate = useNavigate();
-	const { user, token, username } = useSearch({
+	const { user, token } = useSearch({
 		from: "/(public)/_mesh/activate-user",
 	});
 	const { activateUser, isPending: isActivationFlowPending } =
 		useActivateUserAndLogin({
 			onSuccess: () => {
-				navigate({ to: "/flows" });
+				navigate({ to: "/agents" });
 			},
 			onError: (error) => {
 				toast.error(error.message);
@@ -28,7 +33,6 @@ export function ActivateUserFormContainer() {
 	const form = useForm<ActivateUserPayload>({
 		resolver: zodResolver(activateUserSchema),
 		defaultValues: {
-			username: username,
 			password: "",
 			password_confirmation: "",
 		},
@@ -36,34 +40,15 @@ export function ActivateUserFormContainer() {
 
 	function onSubmit(data: ActivateUserPayload) {
 		activateUser({
-			payload: {
-				activation_token: token,
-				name: data.username,
-				password: data.password,
-			},
 			userId: user,
+			activationToken: token,
+			password: data.password,
 		});
 	}
 
 	return (
 		<form onSubmit={form.handleSubmit(onSubmit)}>
 			<FieldGroup className="gap-4">
-				<Controller
-					name="username"
-					control={form.control}
-					render={({ field, fieldState }) => (
-						<Field data-invalid={fieldState.invalid}>
-							<FieldLabel htmlFor="username">Username</FieldLabel>
-							<Input
-								{...field}
-								id="username"
-								placeholder="john"
-								aria-invalid={fieldState.invalid}
-							/>
-							{fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-						</Field>
-					)}
-				/>
 				<Controller
 					name="password"
 					control={form.control}

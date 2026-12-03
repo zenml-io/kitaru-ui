@@ -112,7 +112,7 @@ export const WithLabel: Story = {
 				rows={4}
 				placeholder="Add context for this replay"
 			/>
-			<p className="text-muted-foreground text-xs">
+			<p className="text-xs text-muted-foreground">
 				Shown on the execution timeline. Markdown is supported.
 			</p>
 		</div>
@@ -133,7 +133,7 @@ export const ErrorState: Story = {
 				aria-describedby="override-error"
 				placeholder="Summarize the override"
 			/>
-			<p id="override-error" className="text-destructive text-xs">
+			<p id="override-error" className="text-xs text-destructive">
 				A summary is required before starting the replay.
 			</p>
 		</div>
@@ -167,7 +167,7 @@ export const Composed: Story = {
 						rows={4}
 						defaultValue="Patched the feature-store connector timeout. Confirming the eval step no longer flakes on cold reads."
 					/>
-					<p className="text-muted-foreground text-xs">
+					<p className="text-xs text-muted-foreground">
 						Saved with the run so reviewers can see why it was triggered.
 					</p>
 				</div>

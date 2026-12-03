@@ -33,7 +33,7 @@ function stepContent(step: OnboardingStep): ReactNode {
 	switch (step) {
 		case "project_created":
 			return (
-				<p className="text-muted-foreground text-sm">
+				<p className="text-sm text-muted-foreground">
 					Kitaru projects organize your ML work. Use them to separate
 					initiatives, teams, or experiments while sharing stacks, secrets, and
 					flavors across your workspace.
@@ -41,7 +41,7 @@ function stepContent(step: OnboardingStep): ReactNode {
 			);
 		case "stack_with_remote_artifact_store_created":
 			return (
-				<p className="text-muted-foreground text-sm">
+				<p className="text-sm text-muted-foreground">
 					A stack defines where and how your flows run. This testing stack
 					includes remote storage so you can experience Kitaru&apos;s full
 					capabilities.
@@ -50,18 +50,18 @@ function stepContent(step: OnboardingStep): ReactNode {
 		case "device_verified":
 			return (
 				<div className="flex flex-col gap-2">
-					<p className="text-muted-foreground text-sm">
+					<p className="text-sm text-muted-foreground">
 						Install Kitaru and connect your local setup to the cloud to reach
 						your dashboard.
 					</p>
-					<pre className="bg-muted text-foreground overflow-x-auto rounded-md px-3 py-2 font-mono text-xs">
+					<pre className="overflow-x-auto rounded-md bg-muted px-3 py-2 font-mono text-xs text-foreground">
 						uv pip install "kitaru==1.4.0"
 					</pre>
 				</div>
 			);
 		case "pipeline_run_with_remote_artifact_store":
 			return (
-				<p className="text-muted-foreground text-sm">
+				<p className="text-sm text-muted-foreground">
 					Point Kitaru at your remote stack and run your first flow with the
 					Python SDK to see it end to end.
 				</p>

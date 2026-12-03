@@ -1,8 +1,11 @@
+"use client";
+
 import * as React from "react";
 import { X } from "lucide-react";
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog";
 
 import { cn } from "../../lib/utils";
+import { usePortalContainer } from "../portal-provider/portal-provider";
 
 function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
 	return <SheetPrimitive.Root data-slot="sheet" {...props} />;
@@ -21,9 +24,17 @@ function SheetClose({
 }
 
 function SheetPortal({
+	container,
 	...props
 }: React.ComponentProps<typeof SheetPrimitive.Portal>) {
-	return <SheetPrimitive.Portal data-slot="sheet-portal" {...props} />;
+	const portalContainer = usePortalContainer(container);
+	return (
+		<SheetPrimitive.Portal
+			data-slot="sheet-portal"
+			{...(portalContainer !== undefined && { container: portalContainer })}
+			{...props}
+		/>
+	);
 }
 
 function SheetOverlay({ className, ...props }: React.ComponentProps<"div">) {
@@ -44,13 +55,15 @@ function SheetContent({
 	children,
 	side = "right",
 	showCloseButton = true,
+	container,
 	...props
 }: React.ComponentProps<typeof SheetPrimitive.Popup> & {
 	side?: "top" | "right" | "bottom" | "left";
 	showCloseButton?: boolean;
+	container?: React.ComponentProps<typeof SheetPrimitive.Portal>["container"];
 }) {
 	return (
-		<SheetPortal>
+		<SheetPortal container={container}>
 			<SheetOverlay />
 			<SheetPrimitive.Popup
 				data-slot="sheet-content"
@@ -70,7 +83,7 @@ function SheetContent({
 			>
 				{children}
 				{showCloseButton && (
-					<SheetPrimitive.Close className="ring-offset-background focus:ring-ring data-[open]:bg-secondary absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus:ring-2 focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none">
+					<SheetPrimitive.Close className="absolute top-4 right-4 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-hidden disabled:pointer-events-none data-[open]:bg-secondary">
 						<X className="size-4" />
 						<span className="sr-only">Close</span>
 					</SheetPrimitive.Close>
@@ -132,6 +145,7 @@ export {
 	SheetClose,
 	SheetContent,
 	SheetHeader,
+	SheetPortal,
 	SheetFooter,
 	SheetTitle,
 	SheetDescription,

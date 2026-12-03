@@ -64,7 +64,7 @@ export const Names: Story = {
 
 export const Composed: Story = {
 	render: () => (
-		<div className="border-border w-80 divide-y rounded-lg border text-sm">
+		<div className="w-80 divide-y rounded-lg border border-border text-sm">
 			{[
 				{ name: "daily-batch-scoring", locked: false },
 				{ name: "customer-churn-training", locked: true },
@@ -78,11 +78,11 @@ export const Composed: Story = {
 					{row.locked ? (
 						<LockedResourceTag name={row.name} />
 					) : (
-						<span className="text-foreground truncate font-medium">
+						<span className="truncate font-medium text-foreground">
 							{row.name}
 						</span>
 					)}
-					<span className="text-muted-foreground shrink-0 text-xs">
+					<span className="shrink-0 text-xs text-muted-foreground">
 						{row.locked ? "No access" : "2h ago"}
 					</span>
 				</div>

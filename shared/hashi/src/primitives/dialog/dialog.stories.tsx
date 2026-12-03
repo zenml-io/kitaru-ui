@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { RefreshCcw, Trash2 } from "lucide-react";
+import { RefreshCcw, Trash2, X } from "lucide-react";
 
 import { Button } from "../button/button";
 import { Input } from "../input/input";
@@ -86,6 +86,72 @@ export const Open: Story = {
 	),
 };
 
+// Kaizen's keyboard sheet, open: a wide sheet near the top whose header row
+// holds the title, a filter that takes focus, and a ghost close button. A
+// second always-open story so the Kaizen sheet shell can be checked under
+// `brand:kaizen`. The layout and the 32px, 4px-radius filter
+// with no focus halo are composition, passed through className.
+export const KaizenSheetHeader: Story = {
+	parameters: {
+		docs: {
+			story: {
+				inline: false,
+				iframeHeight: 480,
+			},
+		},
+	},
+	render: () => (
+		<Dialog defaultOpen>
+			<DialogContent
+				showCloseButton={false}
+				className="top-[12vh] flex max-h-[76vh] translate-y-0 flex-col gap-0 overflow-clip p-0 sm:max-w-280"
+			>
+				<DialogHeader className="h-13 shrink-0 flex-row items-center gap-3 border-b border-muted pr-3 pl-5 text-left">
+					<DialogTitle className="min-w-0 flex-1 truncate font-medium">
+						Keyboard shortcuts
+					</DialogTitle>
+					<Input
+						placeholder="Filter"
+						aria-label="Filter"
+						className="h-8 w-50 rounded-sm border-border [--field-ring:transparent]"
+					/>
+					<DialogClose
+						render={
+							<Button
+								variant="ghost"
+								size="icon-sm"
+								aria-label="Close shortcuts"
+							/>
+						}
+					>
+						<X />
+					</DialogClose>
+				</DialogHeader>
+				<section className="flex flex-col px-5 pt-5 pb-4">
+					<h3 className="pb-2 text-xs text-muted-foreground">Go to</h3>
+					<ul className="flex flex-col">
+						{[
+							["Home", "G H"],
+							["Bots", "G B"],
+							["Automations", "G A"],
+						].map(([label, keys]) => (
+							<li
+								key={label}
+								className="flex h-9 items-center justify-between gap-4 text-sm"
+							>
+								<span>{label}</span>
+								<kbd className="font-mono text-xs text-muted-foreground">
+									{keys}
+								</kbd>
+							</li>
+						))}
+					</ul>
+				</section>
+			</DialogContent>
+		</Dialog>
+	),
+};
+
 // With a footer containing action buttons
 export const WithFooter: Story = {
 	render: () => (
@@ -129,7 +195,7 @@ export const FooterCloseButton: Story = {
 						feature_pipeline · run #418 was queued on zenml-eu-central.
 					</DialogDescription>
 				</DialogHeader>
-				<p className="text-muted-foreground text-sm">
+				<p className="text-sm text-muted-foreground">
 					You can track progress from the runs list once it starts executing.
 				</p>
 				<DialogFooter showCloseButton />
@@ -152,7 +218,7 @@ export const NoCloseButton: Story = {
 						Live execution trace for pipeline run #289.
 					</DialogDescription>
 				</DialogHeader>
-				<p className="text-muted-foreground text-sm">
+				<p className="text-sm text-muted-foreground">
 					The corner close button is suppressed; the consumer supplies its own
 					dismiss control.
 				</p>
@@ -275,7 +341,7 @@ export const LongContent: Story = {
 								<span className="font-mono text-sm font-medium">
 									step_{String(i + 1).padStart(2, "0")}
 								</span>
-								<span className="text-muted-foreground font-mono text-xs tabular-nums">
+								<span className="font-mono text-xs text-muted-foreground tabular-nums">
 									{((i % 5) * 0.6 + 0.3).toFixed(1)}s
 								</span>
 							</div>

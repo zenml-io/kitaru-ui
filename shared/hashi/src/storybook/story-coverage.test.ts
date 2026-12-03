@@ -16,7 +16,6 @@ const STORY_DIRS = ["primitives", "components"] as const;
 // Colocated non-component .tsx files that legitimately ship without stories.
 const NON_COMPONENT_SUFFIXES = [
 	".stories.tsx",
-	".figma.tsx",
 	".spec.tsx",
 	".test.tsx",
 	".browser.spec.tsx",

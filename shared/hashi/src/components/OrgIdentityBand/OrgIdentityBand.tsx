@@ -63,10 +63,10 @@ function OrgStat({
 }) {
 	return (
 		<div className="flex flex-col items-end gap-0.5">
-			<span className="text-muted-foreground text-2xs font-semibold tracking-[0.5px] uppercase">
+			<span className="text-2xs font-semibold tracking-[0.5px] text-muted-foreground uppercase">
 				{label}
 			</span>
-			<span className="text-foreground inline-flex items-center gap-1 text-sm font-semibold tabular-nums">
+			<span className="inline-flex items-center gap-1 text-sm font-semibold text-foreground tabular-nums">
 				{icon}
 				{value}
 			</span>

@@ -204,7 +204,8 @@ function Alert({
 					type="button"
 					onClick={onDismiss}
 					aria-label={dismissLabel}
-					className="focus-visible:ring-ring absolute top-3 right-3 cursor-pointer rounded-sm opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:outline-none"
+					data-slot="alert-dismiss"
+					className="absolute top-3 right-3 cursor-pointer rounded-sm opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
 				>
 					<X className="size-4" />
 				</button>

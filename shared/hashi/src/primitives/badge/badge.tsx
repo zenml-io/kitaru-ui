@@ -5,8 +5,11 @@ import { mergeProps } from "@base-ui/react/merge-props";
 
 import { cn } from "../../lib/utils";
 
+// The lead padding reads --badge-pl, which a leading svg sets to
+// --badge-px-icon. It is a pl- class, not a has-[]: padding variant, so a
+// caller's px-/pl- class still replaces it through tailwind-merge.
 const badgeVariants = cva(
-	"inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden border border-transparent px-2 py-0.5 font-medium whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3",
+	"inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden border-(length:--badge-border) border-transparent px-(--badge-px) pl-[var(--badge-pl,var(--badge-px))] py-(--badge-py) has-[>svg:first-child]:[--badge-pl:var(--badge-px-icon)] font-(weight:--badge-weight) whitespace-nowrap transition-[color,box-shadow] focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3",
 	{
 		variants: {
 			variant: {
@@ -23,7 +26,7 @@ const badgeVariants = cva(
 				warning: "bg-warning text-warning-foreground [a&]:hover:bg-warning/90",
 				info: "bg-info text-info-foreground [a&]:hover:bg-info/90",
 				teal: "bg-accent-teal text-accent-teal-foreground",
-				neutral: "bg-muted text-muted-foreground",
+				neutral: "bg-muted text-(color:--badge-neutral-foreground)",
 				// solid fill uses the AA companion: base --status-archived is a mid-gray
 				// (L 0.58) on which no text color can reach 4.5:1
 				archived: "bg-status-archived-text text-white",
@@ -57,17 +60,19 @@ const badgeVariants = cva(
 				variant: "destructive",
 				emphasis: "light",
 				className:
-					"border-0 bg-destructive/15 text-destructive-text dark:bg-destructive/15",
+					"border-0 bg-(color:--badge-destructive-muted) text-destructive-text dark:bg-destructive/15",
 			},
 			{
 				variant: "success",
 				emphasis: "light",
-				className: "border-0 bg-success/15 text-success-text",
+				className:
+					"border-0 bg-(color:--badge-success-muted) text-success-text",
 			},
 			{
 				variant: "warning",
 				emphasis: "light",
-				className: "border-0 bg-warning/15 text-warning-text",
+				className:
+					"border-0 bg-(color:--badge-warning-muted) text-warning-text",
 			},
 			{
 				variant: "info",
@@ -197,7 +202,10 @@ function Badge({
 		"data-slot": "badge",
 		"data-variant": variant,
 		"data-emphasis": emphasis,
-		className: cn(badgeVariants({ variant, emphasis, radius, size }), className),
+		className: cn(
+			badgeVariants({ variant, emphasis, radius, size }),
+			className
+		),
 	} as React.ComponentProps<"span">;
 
 	const element = useRender({

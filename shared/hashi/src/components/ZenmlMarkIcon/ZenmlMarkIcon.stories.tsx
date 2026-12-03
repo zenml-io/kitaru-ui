@@ -26,21 +26,21 @@ export const Sizes: Story = {
 		<div className="flex items-end gap-6">
 			<div className="flex flex-col items-center gap-2">
 				<ZenmlMarkIcon className="size-4" />
-				<span className="text-muted-foreground text-xs">size-4</span>
+				<span className="text-xs text-muted-foreground">size-4</span>
 			</div>
 			<div className="flex flex-col items-center gap-2">
 				<ZenmlMarkIcon className="size-7" />
-				<span className="text-muted-foreground text-xs">
+				<span className="text-xs text-muted-foreground">
 					size-7 (tile canonical)
 				</span>
 			</div>
 			<div className="flex flex-col items-center gap-2">
 				<ZenmlMarkIcon className="size-10" />
-				<span className="text-muted-foreground text-xs">size-10</span>
+				<span className="text-xs text-muted-foreground">size-10</span>
 			</div>
 			<div className="flex flex-col items-center gap-2">
 				<ZenmlMarkIcon className="size-16" />
-				<span className="text-muted-foreground text-xs">size-16</span>
+				<span className="text-xs text-muted-foreground">size-16</span>
 			</div>
 		</div>
 	),
@@ -50,11 +50,11 @@ export const Sizes: Story = {
 export const ColorInheritance: Story = {
 	render: () => (
 		<div className="flex items-center gap-4">
-			<div className="bg-background border-border flex size-16 items-center justify-center rounded-lg border">
-				<ZenmlMarkIcon className="text-foreground size-8" />
+			<div className="flex size-16 items-center justify-center rounded-lg border border-border bg-background">
+				<ZenmlMarkIcon className="size-8 text-foreground" />
 			</div>
-			<div className="bg-primary flex size-16 items-center justify-center rounded-lg">
-				<ZenmlMarkIcon className="text-primary-foreground size-8" />
+			<div className="flex size-16 items-center justify-center rounded-lg bg-primary">
+				<ZenmlMarkIcon className="size-8 text-primary-foreground" />
 			</div>
 			<div className="flex size-16 items-center justify-center rounded-lg bg-green-100 dark:bg-green-950">
 				<ZenmlMarkIcon className="size-8 text-green-800 dark:text-green-200" />
@@ -77,7 +77,7 @@ export const InTileContext: Story = {
 			>
 				<ZenmlMarkIcon className="size-7" />
 			</div>
-			<span className="text-muted-foreground text-xs">
+			<span className="text-xs text-muted-foreground">
 				Driven by <code>--brand-mark-bg</code> / <code>--brand-mark-fg</code>{" "}
 				tokens set by <code>data-app-mark="zenml"</code>
 			</span>

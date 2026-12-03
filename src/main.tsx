@@ -2,7 +2,6 @@ import "@/assets/styles/tailwind.css";
 // Configure the Monaco editor workers once at boot. The shared
 // MonacoJsonSchemaEditor reads the worker setup from self.MonacoEnvironment at
 // runtime; the worker imports are Vite-specific so they stay in the host app.
-import "@/modules/executions/feature/setup-monaco";
 import { RootProviders } from "@/modules/root/feature/RootProviders";
 import { queryClient } from "@/modules/root/query-client";
 import { RouterProvider, createRouter } from "@tanstack/react-router";

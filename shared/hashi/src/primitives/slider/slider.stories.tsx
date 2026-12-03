@@ -111,7 +111,7 @@ export const Ranges: Story = {
 				<div className="flex flex-col gap-2">
 					<div className="flex items-center justify-between text-sm">
 						<span className="font-medium">Temperature</span>
-						<span className="text-muted-foreground font-mono tabular-nums">
+						<span className="font-mono text-muted-foreground tabular-nums">
 							{temperature.toFixed(1)}
 						</span>
 					</div>
@@ -127,7 +127,7 @@ export const Ranges: Story = {
 				<div className="flex flex-col gap-2">
 					<div className="flex items-center justify-between text-sm">
 						<span className="font-medium">Top P</span>
-						<span className="text-muted-foreground font-mono tabular-nums">
+						<span className="font-mono text-muted-foreground tabular-nums">
 							{topP.toFixed(2)}
 						</span>
 					</div>
@@ -143,7 +143,7 @@ export const Ranges: Story = {
 				<div className="flex flex-col gap-2">
 					<div className="flex items-center justify-between text-sm">
 						<span className="font-medium">Max tokens</span>
-						<span className="text-muted-foreground font-mono tabular-nums">
+						<span className="font-mono text-muted-foreground tabular-nums">
 							{maxTokens}
 						</span>
 					</div>
@@ -177,9 +177,9 @@ export const Controlled: Story = {
 					step={0.1}
 					aria-label="Temperature"
 				/>
-				<p className="text-muted-foreground text-sm">
+				<p className="text-sm text-muted-foreground">
 					Temperature:{" "}
-					<span className="text-foreground font-mono font-semibold tabular-nums">
+					<span className="font-mono font-semibold text-foreground tabular-nums">
 						{value.toFixed(1)}
 					</span>
 				</p>
@@ -220,7 +220,7 @@ function ParamField({
 		<div className="flex flex-col gap-2">
 			<div className="flex items-center justify-between">
 				<Label htmlFor={id}>{label}</Label>
-				{overridden && <span className="text-primary text-xs">Overridden</span>}
+				{overridden && <span className="text-xs text-primary">Overridden</span>}
 			</div>
 			<div className="flex items-center gap-3">
 				<Slider

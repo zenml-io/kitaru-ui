@@ -45,7 +45,7 @@ export function ProjectSwitcherPillView({
 				footer={
 					<DropdownMenuItem
 						onClick={onOpenAllProjects}
-						className="text-muted-foreground m-1 flex items-center gap-2.5 py-1.5"
+						className="m-1 flex items-center gap-2.5 py-1.5 text-muted-foreground"
 					>
 						<FolderTree className="size-3.5" aria-hidden />
 						<span className="text-sm">All projects</span>
@@ -70,7 +70,7 @@ export function ProjectSwitcherPillView({
 								active={isActive}
 								onSelect={() => onSelectProject(project.slug)}
 							>
-								<span className="text-foreground min-w-0 flex-1 truncate text-sm">
+								<span className="min-w-0 flex-1 truncate text-sm text-foreground">
 									{project.name}
 								</span>
 							</SwitcherRow>

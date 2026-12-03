@@ -57,7 +57,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItemData[] }) {
 							<BreadcrumbSeparator>
 								<span
 									aria-hidden
-									className="text-border text-base font-light select-none"
+									className="text-base font-light text-border select-none"
 								>
 									/
 								</span>

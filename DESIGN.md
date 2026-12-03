@@ -1,3 +1,5 @@
+> Kitaru screens follow the unified rules in [`shared/hashi/DESIGN.md`](../../shared/hashi/DESIGN.md) (palette, charts, type, motion, panels). Where this file disagrees, that one wins.
+
 ## Icons
 
 - MUST use `lucide-react` for ALL icons — never use heroicons, react-icons, or any other icon package
@@ -10,13 +12,13 @@
 
 - ALL color values MUST use oklch() format — never hex, rgb, or hsl
 - This applies to CSS variables, inline values, and any new tokens
-- Base design tokens are defined in `src/styles/globals.css` using oklch()
+- Design tokens live in Hashi, `shared/hashi/src/styles/globals.css`, scoped by `[data-app="kaizen"]`, which `index.html` sets on `<html>`
 - When adding a new color, convert it to oklch first
 - Use existing theme tokens (e.g., `text-foreground`, `bg-card`) before introducing new values
 
 ## Component Rules
 
-- MUST use shadcn/ui components as the base — never rebuild primitives
+- MUST build on `@zenml/hashi` primitives and components — never rebuild primitives
 - MUST add `aria-label` to icon-only buttons
 - NEVER mix component primitive systems in the same surface
 - NEVER rebuild keyboard or focus behavior by hand
@@ -43,8 +45,8 @@
 - NEVER use gradients unless explicitly requested
 - NEVER use glow effects as primary affordances
 - NEVER use purple or multicolor gradients
-- Use Tailwind default shadow scale — no arbitrary shadow values
-- Limit accent color to one per view
+- Floating cards and popovers use a border, no shadow
+- One accent per view, except charts, which follow the chart layers in the Hashi DESIGN.md
 - Use existing theme/Tailwind color tokens before introducing new hex values
 - `tabular-nums` for all numeric data displays
 - `text-balance` for headings, `text-pretty` for body text
@@ -52,31 +54,26 @@
 
 ## Animation
 
-- NEVER add animation unless explicitly requested
-- Animate only compositor props (`transform`, `opacity`)
-- NEVER animate layout properties (`width`, `height`, `top`, `left`, `margin`, `padding`)
-- Never exceed 200ms for interaction feedback
+- Every state change animates with the Hashi motion vocabulary; values and imports are in [`shared/hashi/MOTION.md`](../../shared/hashi/MOTION.md)
+- Prefer compositor props (`transform`, `opacity`); height folds and panel edge glides use the Hashi primitives
+- No sliding on navigation; a morph is a one-shot FLIP from the press that caused it
 - MUST respect `prefers-reduced-motion`
 
 ## Resizable Panels
 
-- Use CSS-based drag handlers (mousedown → document mousemove/mouseup) — NOT `react-resizable-panels`
-- Each resizable panel needs: min width, max width, collapse threshold, default width constants
-- Store cleanup functions in a ref and call them on unmount to prevent listener leaks
-- Set `document.body.style.cursor = "col-resize"` and `document.body.style.userSelect = "none"` during drag
-- Drag handle: `w-px bg-border hover:bg-primary/50 cursor-col-resize` with `after:` pseudo-element for larger hit area
-- Auto-collapse: when dragged below threshold, set panel open state to false and render width 0
+- Use Hashi `DetailPanelLayout` for detail panels and `PanelResizeHandle` for existing drag edges
 - Conditionally render panel content only when open to avoid layout of hidden elements
+- Follow the shared [screen conventions](../../shared/kitaru/docs/coding-standards/screens.md) for header toggles, natural-height list scrolling, cursor footers and themed popup destinations
 
 ## Tooltips
 
-- `TooltipProvider` wraps the entire app in `src/App.tsx` — do not add additional providers
+- `TooltipProvider` wraps the entire app in `src/modules/root/feature/RootProviders.tsx` — do not add additional providers
 - MUST wrap every icon-only button in a `Tooltip` with a descriptive `TooltipContent`
 - Use `side="bottom"` for toolbar buttons, `side="top"` for bottom-positioned actions
 
-## shadcn Component Usage
+## Component Variants
 
-- NEVER override shadcn component styles with inline className when a variant or size prop exists
+- NEVER override Hashi component styles with inline className when a variant or size prop exists
 - Use standard `variant` and `size` props: `<Button variant="outline" size="sm">` — not `className="text-[12px] gap-1.5"`
 - `TabsTrigger` and `ToggleGroupItem` should use default styles — override only `data-[state=on]` or `data-[state=active]` when needed
 - When multiple toggle/filter elements share a toolbar, use consistent active state styling across all of them

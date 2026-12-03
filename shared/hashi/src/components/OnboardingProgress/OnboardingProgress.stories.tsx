@@ -56,7 +56,7 @@ export const BarValues: Story = {
 			{[0, 25, 50, 75, 100].map((value) => (
 				<div key={value} className="flex items-center gap-3">
 					<OnboardingProgressBar value={value} className="flex-1" />
-					<span className="text-muted-foreground w-10 shrink-0 text-right text-xs tabular-nums">
+					<span className="w-10 shrink-0 text-right text-xs text-muted-foreground tabular-nums">
 						{value}%
 					</span>
 				</div>
@@ -73,11 +73,11 @@ export const BarClamping: Story = {
 	render: () => (
 		<div className="flex w-72 flex-col gap-4">
 			<div className="flex flex-col gap-1">
-				<span className="text-muted-foreground text-xs">value={-20} → 0%</span>
+				<span className="text-xs text-muted-foreground">value={-20} → 0%</span>
 				<OnboardingProgressBar value={-20} label="Under-counted progress" />
 			</div>
 			<div className="flex flex-col gap-1">
-				<span className="text-muted-foreground text-xs">
+				<span className="text-xs text-muted-foreground">
 					value={120} → 100%
 				</span>
 				<OnboardingProgressBar value={120} label="Over-counted progress" />
@@ -100,7 +100,7 @@ export const RingSizes: Story = {
 						size={size}
 						strokeWidth={size / 12}
 					/>
-					<span className="text-muted-foreground text-xs tabular-nums">
+					<span className="text-xs text-muted-foreground tabular-nums">
 						{size}px
 					</span>
 				</div>
@@ -119,7 +119,7 @@ export const RingValues: Story = {
 			{[0, 33, 66, 100].map((value) => (
 				<div key={value} className="flex flex-col items-center gap-2">
 					<OnboardingProgressRing value={value} size={48} strokeWidth={4} />
-					<span className="text-muted-foreground text-xs tabular-nums">
+					<span className="text-xs text-muted-foreground tabular-nums">
 						{value}%
 					</span>
 				</div>
@@ -135,12 +135,12 @@ export const RingValues: Story = {
 
 export const RingDecorative: Story = {
 	render: () => (
-		<span className="bg-card flex items-center gap-2.5 rounded-full border py-2 pr-4 pl-2.5">
+		<span className="flex items-center gap-2.5 rounded-full border bg-card py-2 pr-4 pl-2.5">
 			<OnboardingProgressRing value={40} decorative />
-			<span className="text-primary text-xs font-semibold tabular-nums">
+			<span className="text-xs font-semibold text-primary tabular-nums">
 				2 of 5
 			</span>
-			<span className="text-foreground text-sm font-medium">
+			<span className="text-sm font-medium text-foreground">
 				Finish setting up
 			</span>
 		</span>
@@ -153,11 +153,11 @@ export const RingDecorative: Story = {
 
 export const ComposedChecklistHeader: Story = {
 	render: () => (
-		<div className="border-border bg-card flex w-96 flex-col gap-1 rounded-lg border p-6">
-			<h2 className="text-foreground text-lg font-semibold">
+		<div className="flex w-96 flex-col gap-1 rounded-lg border border-border bg-card p-6">
+			<h2 className="text-lg font-semibold text-foreground">
 				Get your first flow running
 			</h2>
-			<p className="text-muted-foreground text-sm">
+			<p className="text-sm text-muted-foreground">
 				A few steps to a reproducible flow on a managed stack.
 			</p>
 			<div className="flex items-center gap-3 pt-2.5">
@@ -166,7 +166,7 @@ export const ComposedChecklistHeader: Story = {
 					label="Onboarding progress"
 					className="flex-1"
 				/>
-				<span className="text-muted-foreground shrink-0 text-xs font-medium tabular-nums">
+				<span className="shrink-0 text-xs font-medium text-muted-foreground tabular-nums">
 					3 of 5 complete
 				</span>
 			</div>

@@ -50,10 +50,10 @@ function OnboardingStepCircle({
 	if (isCompleted) {
 		return (
 			<span
-				className="bg-primary flex size-5.5 shrink-0 items-center justify-center rounded-full"
+				className="flex size-5.5 shrink-0 items-center justify-center rounded-full bg-primary"
 				aria-hidden="true"
 			>
-				<Check className="text-primary-foreground size-3" strokeWidth={3} />
+				<Check className="size-3 text-primary-foreground" strokeWidth={3} />
 			</span>
 		);
 	}
@@ -109,12 +109,12 @@ export function OnboardingChecklist({
 			<div className="flex flex-col gap-1">
 				<h2
 					id={headingId}
-					className="text-foreground text-lg font-semibold text-balance"
+					className="text-lg font-semibold text-balance text-foreground"
 				>
 					{title}
 				</h2>
 				{subtitle ? (
-					<p className="text-muted-foreground text-sm text-pretty">
+					<p className="text-sm text-pretty text-muted-foreground">
 						{subtitle}
 					</p>
 				) : null}
@@ -124,7 +124,7 @@ export function OnboardingChecklist({
 						label={progressLabel}
 						className="flex-1"
 					/>
-					<span className="text-muted-foreground shrink-0 text-xs font-medium tabular-nums">
+					<span className="shrink-0 text-xs font-medium text-muted-foreground tabular-nums">
 						{safeDone} of {safeTotal} complete
 					</span>
 				</div>
@@ -182,11 +182,11 @@ export function OnboardingChecklistItem({
 		</span>
 	);
 	const trailingElement = isSkipped ? (
-		<span className="text-muted-foreground text-xs font-medium">Skipped</span>
+		<span className="text-xs font-medium text-muted-foreground">Skipped</span>
 	) : isCurrent ? (
-		<span className="text-primary text-xs font-semibold">Now</span>
+		<span className="text-xs font-semibold text-primary">Now</span>
 	) : meta ? (
-		<span className="text-muted-foreground text-xs">{meta}</span>
+		<span className="text-xs text-muted-foreground">{meta}</span>
 	) : null;
 	const leadingElement = (
 		<span className="flex items-center gap-3">

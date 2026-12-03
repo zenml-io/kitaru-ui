@@ -8,6 +8,9 @@ import { GrainGradientBg } from "./GrainGradientBg";
 
 // ─── Meta ─────────────────────────────────────────────────────────────────────
 
+// Frozen under test: animating shaders on CI's software WebGL starve a story past its timeout
+const animate = import.meta.env.MODE !== "test";
+
 /**
  * A WebGL grain-gradient backdrop for onboarding and auth surfaces. Two
  * discriminators pick the look: `palette` (`sage` for ZenML, `orange` for
@@ -24,13 +27,13 @@ const meta: Meta<typeof GrainGradientBg> = {
 	args: {
 		palette: "sage",
 		theme: "light",
-		animate: true,
+		animate,
 		position: "absolute",
 	},
 	argTypes: {
 		palette: {
 			control: "inline-radio",
-			options: ["sage", "orange"],
+			options: ["sage", "orange", "kaizen"],
 		},
 		theme: {
 			control: "inline-radio",
@@ -56,7 +59,7 @@ const framed = (Story: () => React.ReactNode) => (
 export const Default: Story = { decorators: [framed] };
 
 // ─── Palette × theme matrix ───────────────────────────────────────────────────
-// The four combinations that ship: sage (ZenML) and orange (Kitaru), each in
+// The combinations that ship: sage (ZenML), orange (Kitaru) and kaizen, each in
 // its light and dark palette. `theme` is a prop, independent of the Storybook
 // mode toolbar.
 
@@ -69,16 +72,19 @@ export const Themes: Story = {
 					{ palette: "sage", theme: "dark", label: "sage / dark" },
 					{ palette: "orange", theme: "light", label: "orange / light" },
 					{ palette: "orange", theme: "dark", label: "orange / dark" },
+					{ palette: "kaizen", theme: "light", label: "kaizen / light" },
+					{ palette: "kaizen", theme: "dark", label: "kaizen / dark" },
 				] as const
 			).map(({ palette, theme, label }) => (
 				<div key={label} className="flex flex-col gap-1.5">
-					<span className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+					<span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
 						{label}
 					</span>
 					<div className="relative h-40 w-56 overflow-hidden rounded-lg border">
 						<GrainGradientBg
 							palette={palette}
 							theme={theme}
+							animate={animate}
 							position="absolute"
 						/>
 					</div>
@@ -109,10 +115,10 @@ export const Composed: Story = {
 			<GrainGradientBg palette="orange" theme="light" position="absolute" />
 			<Card className="relative z-10 flex w-full max-w-xs flex-col gap-4 p-6 shadow-lg">
 				<div className="flex flex-col gap-1 text-center">
-					<h2 className="text-foreground text-lg font-semibold">
+					<h2 className="text-lg font-semibold text-foreground">
 						Sign in to Kitaru
 					</h2>
-					<p className="text-muted-foreground text-sm">
+					<p className="text-sm text-muted-foreground">
 						Continue to your workspace.
 					</p>
 				</div>

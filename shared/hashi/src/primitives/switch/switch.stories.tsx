@@ -52,19 +52,19 @@ export const States: Story = {
 		<div className="flex flex-col gap-3">
 			<div className="flex items-center gap-2">
 				<Switch aria-label="Unchecked" />
-				<span className="text-muted-foreground text-sm">Unchecked</span>
+				<span className="text-sm text-muted-foreground">Unchecked</span>
 			</div>
 			<div className="flex items-center gap-2">
 				<Switch defaultChecked aria-label="Checked" />
-				<span className="text-muted-foreground text-sm">Checked</span>
+				<span className="text-sm text-muted-foreground">Checked</span>
 			</div>
 			<div className="flex items-center gap-2">
 				<Switch disabled aria-label="Disabled, unchecked" />
-				<span className="text-muted-foreground text-sm">Disabled</span>
+				<span className="text-sm text-muted-foreground">Disabled</span>
 			</div>
 			<div className="flex items-center gap-2">
 				<Switch disabled defaultChecked aria-label="Disabled, checked" />
-				<span className="text-muted-foreground text-sm">
+				<span className="text-sm text-muted-foreground">
 					Disabled + checked
 				</span>
 			</div>
@@ -78,15 +78,15 @@ export const SmallStates: Story = {
 		<div className="flex flex-col gap-3">
 			<div className="flex items-center gap-2">
 				<Switch size="sm" aria-label="Small, unchecked" />
-				<span className="text-muted-foreground text-xs">Unchecked</span>
+				<span className="text-xs text-muted-foreground">Unchecked</span>
 			</div>
 			<div className="flex items-center gap-2">
 				<Switch size="sm" defaultChecked aria-label="Small, checked" />
-				<span className="text-muted-foreground text-xs">Checked</span>
+				<span className="text-xs text-muted-foreground">Checked</span>
 			</div>
 			<div className="flex items-center gap-2">
 				<Switch size="sm" disabled aria-label="Small, disabled" />
-				<span className="text-muted-foreground text-xs">Disabled</span>
+				<span className="text-xs text-muted-foreground">Disabled</span>
 			</div>
 			<div className="flex items-center gap-2">
 				<Switch
@@ -95,7 +95,7 @@ export const SmallStates: Story = {
 					defaultChecked
 					aria-label="Small, disabled + checked"
 				/>
-				<span className="text-muted-foreground text-xs">
+				<span className="text-xs text-muted-foreground">
 					Disabled + checked
 				</span>
 			</div>
@@ -159,7 +159,7 @@ export const LabelLeft: Story = {
 		];
 
 		return (
-			<div className="divide-border flex w-80 flex-col divide-y">
+			<div className="flex w-80 flex-col divide-y divide-border">
 				{rows.map((row) => (
 					<label
 						key={row.id}
@@ -167,7 +167,7 @@ export const LabelLeft: Story = {
 					>
 						<div className="flex flex-col gap-0.5">
 							<span className="text-sm font-medium">{row.label}</span>
-							<span className="text-muted-foreground text-xs text-pretty">
+							<span className="text-xs text-pretty text-muted-foreground">
 								{row.description}
 							</span>
 						</div>
@@ -201,7 +201,7 @@ export const InlineWithStatus: Story = {
 					/>
 					<span className="text-foreground">Exclusive</span>
 				</span>
-				<span className="text-muted-foreground font-mono text-[10px] tracking-wider uppercase">
+				<span className="font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
 					{exclusive ? "one deployment" : "shareable"}
 				</span>
 			</label>
@@ -233,7 +233,7 @@ export const Controlled: Story = {
 				<button
 					type="button"
 					onClick={() => setChecked((prev) => !prev)}
-					className="text-muted-foreground text-xs underline underline-offset-2"
+					className="text-xs text-muted-foreground underline underline-offset-2"
 				>
 					Toggle externally
 				</button>

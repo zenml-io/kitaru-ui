@@ -73,7 +73,7 @@ function VariantRow({
 	const [value, setValue] = React.useState("b");
 	return (
 		<div className="flex flex-col gap-1.5">
-			<span className="text-muted-foreground text-xs font-medium">{label}</span>
+			<span className="text-xs font-medium text-muted-foreground">{label}</span>
 			<ToggleGroup
 				variant={variant}
 				spacing={spacing}
@@ -112,7 +112,7 @@ function SizeRow({
 	const [value, setValue] = React.useState("grid");
 	return (
 		<div className="flex flex-col gap-1.5">
-			<span className="text-muted-foreground text-xs font-medium">{label}</span>
+			<span className="text-xs font-medium text-muted-foreground">{label}</span>
 			<ToggleGroup
 				variant="outline"
 				size={size}
@@ -144,7 +144,7 @@ function SpacingDemo({ spacing, label }: { spacing: number; label: string }) {
 	const [value, setValue] = React.useState("all");
 	return (
 		<div className="flex flex-col gap-1.5">
-			<span className="text-muted-foreground text-xs font-medium">{label}</span>
+			<span className="text-xs font-medium text-muted-foreground">{label}</span>
 			<ToggleGroup
 				variant="outline"
 				size="sm"
@@ -233,7 +233,7 @@ export const States: Story = {
 	render: () => (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-col gap-1.5">
-				<span className="text-muted-foreground text-xs font-medium">
+				<span className="text-xs font-medium text-muted-foreground">
 					No selection
 				</span>
 				<ToggleGroup
@@ -248,7 +248,7 @@ export const States: Story = {
 			</div>
 
 			<div className="flex flex-col gap-1.5">
-				<span className="text-muted-foreground text-xs font-medium">
+				<span className="text-xs font-medium text-muted-foreground">
 					One item selected
 				</span>
 				<ToggleGroup
@@ -263,7 +263,7 @@ export const States: Story = {
 			</div>
 
 			<div className="flex flex-col gap-1.5">
-				<span className="text-muted-foreground text-xs font-medium">
+				<span className="text-xs font-medium text-muted-foreground">
 					One item disabled
 				</span>
 				<ToggleGroup
@@ -280,7 +280,7 @@ export const States: Story = {
 			</div>
 
 			<div className="flex flex-col gap-1.5">
-				<span className="text-muted-foreground text-xs font-medium">
+				<span className="text-xs font-medium text-muted-foreground">
 					All items disabled
 				</span>
 				<ToggleGroup
@@ -350,9 +350,9 @@ function ComposedToolbarDemo() {
 	const [inputMode, setInputMode] = React.useState("form");
 
 	return (
-		<div className="border-border flex w-full items-center gap-3 rounded-lg border px-4 py-2.5">
+		<div className="flex w-full items-center gap-3 rounded-lg border border-border px-4 py-2.5">
 			{/* Trace view switcher */}
-			<span className="text-muted-foreground text-xs">View</span>
+			<span className="text-xs text-muted-foreground">View</span>
 			<ToggleGroup
 				variant="outline"
 				size="sm"
@@ -368,11 +368,11 @@ function ComposedToolbarDemo() {
 			<div
 				role="separator"
 				aria-orientation="vertical"
-				className="bg-border h-5 w-px shrink-0"
+				className="h-5 w-px shrink-0 bg-border"
 			/>
 
 			{/* Input mode switcher with icons */}
-			<span className="text-muted-foreground text-xs">Input</span>
+			<span className="text-xs text-muted-foreground">Input</span>
 			<ToggleGroup
 				variant="outline"
 				size="sm"
@@ -393,7 +393,7 @@ function ComposedToolbarDemo() {
 			</ToggleGroup>
 
 			<div className="ml-auto">
-				<span className="text-muted-foreground text-xs tabular-nums">
+				<span className="text-xs text-muted-foreground tabular-nums">
 					248 spans · 1m 42s
 				</span>
 			</div>

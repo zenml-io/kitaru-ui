@@ -85,7 +85,7 @@ function EmphasisMatrix({ surface }: { surface?: string }) {
 		<>
 			{(["light", "bold"] as const).map((emphasis) => (
 				<div key={emphasis} className="flex flex-col gap-2">
-					<span className="text-muted-foreground text-xs">{emphasis}</span>
+					<span className="text-xs text-muted-foreground">{emphasis}</span>
 					<div className="flex flex-col gap-2">
 						{intents.map((variant) => (
 							<Alert key={variant} variant={variant} emphasis={emphasis}>
@@ -123,7 +123,7 @@ export const Emphasis: Story = {
  */
 export const DarkMode: Story = {
 	render: () => (
-		<div className="dark bg-background flex flex-col gap-3 rounded-lg p-6">
+		<div className="dark flex flex-col gap-3 rounded-lg bg-background p-6">
 			<EmphasisMatrix surface="dark" />
 		</div>
 	),
@@ -230,7 +230,7 @@ export const WithAction: Story = {
 export const Banner: Story = {
 	render: () => (
 		<div className="flex flex-col gap-6">
-			<div className="bg-muted flex flex-col gap-4 p-0">
+			<div className="flex flex-col gap-4 bg-muted p-0">
 				<Alert
 					variant="neutral"
 					emphasis="bold"
@@ -253,9 +253,9 @@ export const Banner: Story = {
 					</AlertDescription>
 				</Alert>
 				<div className="flex flex-col gap-2 p-4">
-					<div className="bg-card h-4 w-1/3 rounded" />
-					<div className="bg-card h-4 w-2/3 rounded" />
-					<div className="bg-card h-4 w-1/2 rounded" />
+					<div className="h-4 w-1/3 rounded bg-card" />
+					<div className="h-4 w-2/3 rounded bg-card" />
+					<div className="h-4 w-1/2 rounded bg-card" />
 				</div>
 			</div>
 			<Alert

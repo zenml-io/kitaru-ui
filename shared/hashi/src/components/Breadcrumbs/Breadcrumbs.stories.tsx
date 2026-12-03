@@ -47,7 +47,7 @@ const withTrailingCrumbs: BreadcrumbItemData[] = [
 		label: "checkout-pipeline",
 		labelRender: <a href="#" />,
 		trailing: (
-			<span className="bg-accent/40 text-foreground ml-1 inline-flex h-5 items-center rounded-md px-1.5 text-xs">
+			<span className="ml-1 inline-flex h-5 items-center rounded-md bg-accent/40 px-1.5 text-xs text-foreground">
 				v1.2.3
 			</span>
 		),
@@ -104,35 +104,35 @@ export const States: Story = {
 	render: () => (
 		<div className="flex flex-col gap-6">
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
+				<p className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					Standard (last crumb is current page)
 				</p>
 				<Breadcrumbs items={pipelineDetailCrumbs} />
 			</div>
 
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
+				<p className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					Execution detail
 				</p>
 				<Breadcrumbs items={executionDetailCrumbs} />
 			</div>
 
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
+				<p className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					Disabled mid-crumb (isDisabled)
 				</p>
 				<Breadcrumbs items={withDisabledCrumbs} />
 			</div>
 
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
+				<p className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					Text-only mid-crumb (no labelRender)
 				</p>
 				<Breadcrumbs items={textOnlyMidCrumbs} />
 			</div>
 
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
+				<p className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					Single item (no separator rendered)
 				</p>
 				<Breadcrumbs items={singleCrumb} />
@@ -149,7 +149,7 @@ export const WithTrailingSlot: Story = {
 	name: "With Trailing Slot",
 	render: () => (
 		<div className="flex flex-col gap-3">
-			<p className="text-muted-foreground text-xs">
+			<p className="text-xs text-muted-foreground">
 				The <code>trailing</code> prop renders inside the BreadcrumbItem after
 				the label, before the next separator. Use it for version switcher pills
 				or inline action menus attached to a specific crumb.
@@ -167,7 +167,7 @@ export const LongLabels: Story = {
 	name: "Long Labels",
 	render: () => (
 		<div className="flex flex-col gap-3">
-			<p className="text-muted-foreground text-xs">
+			<p className="text-xs text-muted-foreground">
 				Labels overflow naturally; the consumer is responsible for clamping or
 				truncating. This story shows unconstrained overflow so consumers can
 				decide on a max-width policy.
@@ -184,7 +184,7 @@ export const LongLabels: Story = {
 export const Composed: Story = {
 	name: "Composed — Navbar Context",
 	render: () => (
-		<div className="bg-card border-border flex h-12 items-center gap-2 rounded-lg border px-4">
+		<div className="flex h-12 items-center gap-2 rounded-lg border border-border bg-card px-4">
 			<nav className="flex min-w-0 flex-1 items-center">
 				<Breadcrumbs
 					items={[

@@ -81,10 +81,10 @@ function RowList({
 
 	return (
 		<div className="w-[880px] max-w-full">
-			<p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
+			<p className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 				{label}
 			</p>
-			<div className="border-border bg-background overflow-hidden rounded-lg border">
+			<div className="overflow-hidden rounded-lg border border-border bg-background">
 				{rows.map(({ node, depth }) => (
 					<TimelineRow
 						key={node.id}
@@ -270,7 +270,7 @@ export const NameCellSlots: Story = {
 						<Badge
 							aria-hidden
 							variant="secondary"
-							className="text-2xs bg-primary/10 text-primary px-1.5 py-0.5 leading-none"
+							className="bg-primary/10 px-1.5 py-0.5 text-2xs leading-none text-primary"
 						>
 							Edited
 						</Badge>
@@ -286,7 +286,7 @@ export const NameCellSlots: Story = {
 					tooltip: (
 						<TooltipContent side="top">
 							<div className="text-xs font-semibold">evaluate_model</div>
-							<div className="text-background/70 text-xs">
+							<div className="text-xs text-background/70">
 								Waiting on GPU queue for 34s
 							</div>
 						</TooltipContent>

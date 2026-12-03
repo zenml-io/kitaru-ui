@@ -4,57 +4,54 @@ Hashi — the shared design system for ZenML frontend apps.
 
 Currently exposes:
 
-- `@zenml/hashi/globals.css`, the canonical stylesheet with generic ZenML at `:root`/`.dark` and Kitaru under `[data-app="kitaru"]`.
-- `@zenml/hashi/zenml-pro-legacy.css`, the opt-in legacy ZenML Pro brand under `[data-app="zenml-pro"]`. Import it after `globals.css`; only the Pro app needs it.
+- `@zenml/hashi/globals.css`, the canonical stylesheet with generic ZenML at `:root`/`.dark`, Kitaru under `[data-app="kitaru"]` and Kaizen under `[data-app="kaizen"]`.
 - `@zenml/hashi/primitives/*` — shadcn-style primitives (Button, Input, DropdownMenu, …).
 - `@zenml/hashi/components/*` — higher-level composed components (identity bands, switcher pills, brand marks, …).
 - `@zenml/hashi/lib/*` — pure helpers (`cn`, `state-styles`).
 
 ## Consumers
 
-- `apps/kitaru-ui` (OSS) — consumes `@zenml/hashi/globals.css` (Kitaru theme via `<html data-app="kitaru">`).
+- `apps/kitaru-ui` (OSS) — consumes `@zenml/hashi/globals.css` (Kaizen theme via `<html data-app="kaizen">`, with next-themes dark mode).
 - Other internal ZenML apps — consume primitives, components, and lib helpers.
+
+### Opting an app into Kaizen
+
+Import `@zenml/hashi/globals.css` and set `data-app="kaizen"` on `<html>`. That is the whole switch: Rethink Sans comes with `globals.css` (via `@fontsource/rethink-sans`), so the app adds no font import of its own. The body and selection rules only apply when the attribute is on `<html>`; token overrides also work on a wrapper. Kaizen has a dark palette: add the `.dark` class to `<html>` (kitaru-ui does this through next-themes). Apps that skip the attribute render exactly as before.
+
+Kaizen screens use a few additive props. Callers that omit them render as before:
+
+- `TooltipContent` takes `keys` (one key or a chord, drawn as keycaps) and `note` (a quieter phrase after the label). `IconButton` forwards `keys`.
+- `TabsList` takes `size` (`default`, `sm`) and `tone` (`primary` for page tabs, `foreground` for panel and drawer tabs). `TabsIndicator` draws one underline that follows the open tab in place of each trigger's own.
+- `Button` has an `outline-destructive` variant. `Avatar` has an `xs` (20 px) size and `AvatarFallback` a `tint` (0 to 5).
+- `@zenml/hashi/components/StatusMark` draws the run and step status glyph (`status`, `size` 12, 14 or 16).
+
+For motion, mount `MotionProvider` once around a Kaizen screen so reduced motion applies. `MOTION.md` lists the motion components, their imports and values.
+
+The token values Kaizen sets are listed in `CONTRIBUTING.md`.
 
 ## Brand themes
 
 ZenML is the default brand at `:root`, with light and dark modes. Kitaru
-overrides the shared semantic tokens under `[data-app="kitaru"]`.
-
-The temporary third brand, `[data-app="zenml-pro"]`, reproduces the legacy
-ZenML Pro purple shell and supports light mode only. It ships as its own entry
-rather than inside `globals.css`, so it never reaches consumers that will not
-use it. Import it after `globals.css`, since its blocks rely on source order to
-outrank the `:root` ZenML tokens:
-
-```css
-@import "@zenml/hashi/globals.css";
-@import "@zenml/hashi/zenml-pro-legacy.css";
-```
-
-Its tokens alias the live variables from
-`apps/zenml-pro-ui/src/styles/globals.css`, with frozen fallback values so
-standalone Hashi surfaces render without the app stylesheet. At rebrand, delete
-`src/styles/zenml-pro-legacy.css`, its export entry, the imports, and every
-`data-app="zenml-pro"` attribute. Those surfaces then fall through to the
-default `:root` ZenML brand.
+overrides the shared semantic tokens under `[data-app="kitaru"]`. Kaizen does
+the same under `[data-app="kaizen"]`: warm stone and sage, Rethink Sans, light
+mode only until its dark palette lands. Its tokens are generated from the
+prototype's hex values, which stay in comments next to each oklch.
 
 ## Conventions
 
 ### File layout
 
 Every component lives in its own folder, named after the component, with its
-source, stories, and Figma Code Connect file colocated inside:
+source and stories colocated inside:
 
 ```
 src/primitives/dropdown-menu/
 ├── dropdown-menu.tsx
-├── dropdown-menu.stories.tsx
-└── dropdown-menu.figma.tsx
+└── dropdown-menu.stories.tsx
 
 src/components/WorkspaceIdentityBand/
 ├── WorkspaceIdentityBand.tsx
-├── WorkspaceIdentityBand.stories.tsx
-└── WorkspaceIdentityBand.figma.tsx
+└── WorkspaceIdentityBand.stories.tsx
 
 ```
 

@@ -96,19 +96,19 @@ export const States: Story = {
 				<Toggle variant="outline" aria-label="Idle">
 					Idle
 				</Toggle>
-				<span className="text-muted-foreground text-xs">Default (idle)</span>
+				<span className="text-xs text-muted-foreground">Default (idle)</span>
 			</div>
 			<div className="flex items-center gap-3">
 				<Toggle variant="outline" defaultPressed aria-label="Pressed">
 					Pressed
 				</Toggle>
-				<span className="text-muted-foreground text-xs">Pressed</span>
+				<span className="text-xs text-muted-foreground">Pressed</span>
 			</div>
 			<div className="flex items-center gap-3">
 				<Toggle variant="outline" disabled aria-label="Disabled">
 					Disabled
 				</Toggle>
-				<span className="text-muted-foreground text-xs">Disabled (idle)</span>
+				<span className="text-xs text-muted-foreground">Disabled (idle)</span>
 			</div>
 			<div className="flex items-center gap-3">
 				<Toggle
@@ -119,7 +119,7 @@ export const States: Story = {
 				>
 					Disabled pressed
 				</Toggle>
-				<span className="text-muted-foreground text-xs">
+				<span className="text-xs text-muted-foreground">
 					Disabled + pressed
 				</span>
 			</div>
@@ -227,7 +227,7 @@ export const Controlled: Story = {
 					{pressed ? <EyeOff /> : <Eye />}
 					{pressed ? "Sidebar hidden" : "Sidebar visible"}
 				</Toggle>
-				<span className="text-muted-foreground text-xs">
+				<span className="text-xs text-muted-foreground">
 					State:{" "}
 					<span className="font-mono font-semibold">
 						{pressed ? "pressed" : "idle"}
@@ -254,7 +254,7 @@ export const ToolbarComposed: Story = {
 		);
 
 		return (
-			<div className="border-border bg-background inline-flex items-center gap-1 rounded-md border px-2 py-1.5">
+			<div className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2 py-1.5">
 				<Toggle
 					variant="outline"
 					size="sm"
@@ -272,7 +272,7 @@ export const ToolbarComposed: Story = {
 					Cost
 				</Toggle>
 				<div
-					className="bg-border mx-1 h-4 w-px"
+					className="mx-1 h-4 w-px bg-border"
 					role="separator"
 					aria-orientation="vertical"
 				/>

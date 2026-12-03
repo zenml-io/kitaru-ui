@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useEffect } from "react";
 import { toast } from "sonner";
 
 import { Button } from "../button/button";
@@ -48,6 +49,44 @@ export const Default: Story = {
 			<Button onClick={() => toast("Pipeline run started")}>Show toast</Button>
 		</div>
 	),
+};
+
+// ---------------------------------------------------------------------------
+// KaizenToast — Kaizen's copy confirmation, open on mount. It goes through
+// the meta Toaster (a second one would render the toast twice), at the
+// bottom-left where Kaizen mounts it, and never times out so a capture
+// cannot race the dismiss. A fixed id keeps a remount from stacking a second.
+// ---------------------------------------------------------------------------
+
+function KaizenToastDemo() {
+	useEffect(() => {
+		toast("Copied 8f3a2c1e", {
+			id: "kaizen-toast",
+			position: "bottom-left",
+			duration: Number.POSITIVE_INFINITY,
+		});
+		return () => {
+			toast.dismiss("kaizen-toast");
+		};
+	}, []);
+	return (
+		<Button
+			variant="outline"
+			onClick={() =>
+				toast("Copied 8f3a2c1e", {
+					id: "kaizen-toast",
+					position: "bottom-left",
+					duration: Number.POSITIVE_INFINITY,
+				})
+			}
+		>
+			Copy run ID
+		</Button>
+	);
+}
+
+export const KaizenToast: Story = {
+	render: () => <KaizenToastDemo />,
 };
 
 // ---------------------------------------------------------------------------
@@ -244,7 +283,7 @@ export const Composed: Story = {
 	name: "Composed — delete secret flow",
 	render: () => (
 		<div className="flex flex-col items-start gap-4">
-			<p className="text-muted-foreground text-sm">
+			<p className="text-sm text-muted-foreground">
 				Simulate the optimistic delete + error recovery pattern used across the
 				app.
 			</p>
@@ -276,5 +315,64 @@ export const Composed: Story = {
 				</Button>
 			</div>
 		</div>
+	),
+};
+
+// ---------------------------------------------------------------------------
+// Kaizen motion: replayable toasts at Kaizen's mount (bottom-left, 6 s, paused
+// while hovered). They go through the meta Toaster, so each press shows one
+// toast with Sonner's own enter, dwell and exit.
+// ---------------------------------------------------------------------------
+
+const kaizenToast = { position: "bottom-left", duration: 6000 } as const;
+
+/** Copy as Markdown: the toast rises in, stays 6 s and leaves. Replays the `toast` trace. */
+export const KaizenReplay: Story = {
+	render: () => (
+		<Button onClick={() => toast("Copied as Markdown", kaizenToast)}>
+			Copy as Markdown
+		</Button>
+	),
+};
+
+/** Dismissing a toast plays Sonner's exit at once instead of waiting out the 6 s. */
+export const KaizenDismiss: Story = {
+	render: () => (
+		<div className="flex gap-2">
+			<Button
+				onClick={() =>
+					toast("Copied as Markdown", { ...kaizenToast, id: "dismiss" })
+				}
+			>
+				Copy as Markdown
+			</Button>
+			<Button variant="secondary" onClick={() => toast.dismiss("dismiss")}>
+				Dismiss
+			</Button>
+		</div>
+	),
+};
+
+/** Three toasts in a row stack, and each leaves 6 s after its own arrival. */
+export const KaizenQueue: Story = {
+	render: () => (
+		<Button
+			onClick={() => {
+				toast("Copied as Markdown", kaizenToast);
+				setTimeout(() => toast("Saved Hulk", kaizenToast), 400);
+				setTimeout(() => toast("Created Ledger", kaizenToast), 800);
+			}}
+		>
+			Show three
+		</Button>
+	),
+};
+
+/** Hovering the toast pauses its 6 s timer; leaving resumes it. */
+export const KaizenPauseOnHover: Story = {
+	render: () => (
+		<Button onClick={() => toast("Hover to keep me open", kaizenToast)}>
+			Show toast
+		</Button>
 	),
 };

@@ -1,29 +1,25 @@
 import { expectData } from "@zenml/shared-kitaru/api/utils/unwrap-api-result";
 import type { KitaruApiClientContext } from "@zenml/shared-kitaru/api";
 
-import { apiKeyFromApiToDomain } from "./api-key";
+import { apiKeyFromApiToDomain, type ApiKey } from "./api-key";
 
 export type CreateApiKeyPayload = {
-	serviceAccountId: string;
 	name: string;
-	description?: string;
+};
+
+/** The plaintext key is returned by create only, so it is never part of {@link ApiKey}. */
+export type IssuedApiKey = {
+	apiKey: ApiKey;
+	plaintextKey: string;
 };
 
 export async function createApiKeyRequest(
 	payload: CreateApiKeyPayload,
 	{ kitaruApiClient }: KitaruApiClientContext
-) {
-	const response = await kitaruApiClient.POST(
-		"/api/v1/service_accounts/{service_account_id}/api_keys",
-		{
-			params: {
-				path: { service_account_id: payload.serviceAccountId },
-			},
-			body: {
-				name: payload.name,
-				description: payload.description,
-			},
-		}
-	);
-	return apiKeyFromApiToDomain(expectData(response));
+): Promise<IssuedApiKey> {
+	const response = await kitaruApiClient.POST("/api/v1/api-keys", {
+		body: { name: payload.name },
+	});
+	const data = expectData(response);
+	return { apiKey: apiKeyFromApiToDomain(data), plaintextKey: data.key };
 }

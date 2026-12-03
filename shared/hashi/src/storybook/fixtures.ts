@@ -2,6 +2,93 @@ import type { OnboardingConfig } from "@zenml/hashi/lib/onboarding";
 import type { WorkspaceType } from "@zenml/hashi/lib/state-styles";
 import type { TimelineNode } from "@zenml/hashi/lib/timeline/types";
 
+/** The six visible runs in the Kaizen ZenML runs-list reference. */
+export const KAIZEN_TABLE_RUNS = [
+	{
+		run: "#57",
+		pipeline: "demand_forecast_eval",
+		status: "Running",
+		stack: "gcp-prod",
+		created: "Oct 8, 09:12",
+	},
+	{
+		run: "#215",
+		pipeline: "orders_forecast_training",
+		status: "Running",
+		stack: "gcp-prod",
+		created: "Oct 8, 08:12",
+	},
+	{
+		run: "#88",
+		pipeline: "churn_scoring",
+		status: "Failed",
+		stack: "gcp-prod",
+		created: "Oct 7, 06:00",
+	},
+	{
+		run: "#214",
+		pipeline: "orders_forecast_training",
+		status: "Completed",
+		stack: "gcp-prod",
+		created: "Oct 7, 02:00",
+	},
+	{
+		run: "#402",
+		pipeline: "store_inventory_sync",
+		status: "Completed",
+		stack: "gcp-prod",
+		created: "Oct 6, 17:40",
+	},
+	{
+		run: "#213",
+		pipeline: "orders_forecast_training",
+		status: "Completed",
+		stack: "gcp-prod",
+		created: "Oct 6, 02:00",
+	},
+];
+
+/** New Bot form copy shared by the Kaizen form component stories. */
+export const BOT_FORM = {
+	title: "New Bot",
+	editTitle: "Edit Bot",
+	subtitle: "Give your Bot a role, context, and an environment to work in.",
+	close: "Close",
+	create: "Create Bot",
+	cancel: "Cancel",
+	sections: {
+		details: {
+			title: "Details",
+			help: "How the Bot is named, and when it gets picked automatically.",
+		},
+		instructions: {
+			title: "Instructions",
+			help: "Read at the start of every chat with this Bot.",
+		},
+		skills: {
+			title: "Skills",
+			help: "Extra know-how the Bot can load. Pull from a git repo, or write one here.",
+		},
+	},
+	name: { label: "Name", placeholder: "Atlas" },
+	identifier: {
+		label: "Identifier",
+		placeholder: "atlas",
+		help: "Lowercase letters, numbers, hyphens and underscores.",
+	},
+	description: {
+		label: "Description",
+		placeholder: "Reads traces, runs experiments, and opens PRs.",
+		help: "What this Bot is for. Used to pick a Bot when a chat starts without one.",
+	},
+	instructions: {
+		label: "Instructions",
+		placeholder:
+			"How this Bot should work, what it may touch, and how it reports.",
+	},
+	noGitSkills: "No git skills yet.",
+};
+
 /**
  * Shared Storybook fixtures.
  *
@@ -474,3 +561,50 @@ export const ONBOARDING_STEP_TITLES: Record<OnboardingStep, string> = {
 	device_verified: "Get set up locally",
 	pipeline_run_with_remote_artifact_store: "Run your first pipeline",
 };
+
+/** Settings navigation copy from the Kaizen General workspace screen. */
+export const SETTINGS_NAV_GROUPS = [
+	{
+		heading: "Organization",
+		scope: "acme",
+		items: [
+			"General",
+			"Members",
+			"Teams",
+			"Roles",
+			"Service accounts",
+			"Workspaces",
+			"Trusted domains",
+			"Announcements",
+			"Navigation",
+			"Billing",
+		],
+	},
+	{
+		heading: "Workspace",
+		scope: "prod",
+		items: [
+			"General",
+			"Members",
+			"Teams",
+			"Roles",
+			"Service accounts",
+			"Notifications",
+			"Codespaces",
+			"Resource pools",
+			"MCP",
+		],
+	},
+	{
+		heading: "Project",
+		scope: "forecasting",
+		items: ["General", "Members", "Teams", "Roles", "Code repositories"],
+	},
+	{ heading: "Account", items: ["Profile", "Access tokens"] },
+].map((group) => ({
+	...group,
+	items: group.items.map((label) => ({
+		label,
+		current: group.heading === "Workspace" && label === "General",
+	})),
+}));

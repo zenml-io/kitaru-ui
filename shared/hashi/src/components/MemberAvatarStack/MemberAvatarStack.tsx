@@ -38,8 +38,8 @@ export function MemberAvatarStack({
 			<AvatarGroup className={cn("-space-x-1", className)}>
 				{visible.map((m) => (
 					<Tooltip key={m.id}>
-						<TooltipTrigger>
-							<Avatar size={size} className="ring-background ring-2">
+						<TooltipTrigger aria-label={m.name}>
+							<Avatar size={size} className="ring-2 ring-background">
 								<AvatarImage src={m.avatarUrl} alt={m.name} />
 								<AvatarFallback
 									className={cn(
@@ -53,13 +53,17 @@ export function MemberAvatarStack({
 						</TooltipTrigger>
 						<TooltipContent side="bottom">
 							<div className="text-xs font-semibold">{m.name}</div>
-							<div className="text-background/70 text-xs">{m.email}</div>
+							<div className="text-xs text-background/70">{m.email}</div>
 						</TooltipContent>
 					</Tooltip>
 				))}
 				{overflow.length > 0 ? (
 					<Tooltip>
-						<TooltipTrigger>
+						<TooltipTrigger
+							aria-label={`${overflow.length} more ${
+								overflow.length === 1 ? "member" : "members"
+							}`}
+						>
 							<AvatarGroupCount className="text-2xs">
 								+{overflow.length}
 							</AvatarGroupCount>
@@ -83,7 +87,7 @@ export function MemberAvatarStack({
 											<div className="truncate text-xs font-semibold">
 												{m.name}
 											</div>
-											<div className="text-background/70 truncate text-xs">
+											<div className="truncate text-xs text-background/70">
 												{m.email}
 											</div>
 										</div>

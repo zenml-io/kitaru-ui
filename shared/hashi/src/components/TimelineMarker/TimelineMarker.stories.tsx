@@ -73,10 +73,10 @@ function MarkerScene({
 	};
 
 	return (
-		<div className="border-border bg-background w-[900px] max-w-full overflow-hidden rounded-lg border">
-			<div className="border-border flex items-stretch border-b">
+		<div className="w-[900px] max-w-full overflow-hidden rounded-lg border border-border bg-background">
+			<div className="flex items-stretch border-b border-border">
 				<div
-					className="border-border text-muted-foreground flex shrink-0 items-center border-r px-4 text-xs font-medium"
+					className="flex shrink-0 items-center border-r border-border px-4 text-xs font-medium text-muted-foreground"
 					style={{ width: NAME_COL_WIDTH }}
 				>
 					Checkpoint
@@ -119,7 +119,7 @@ function MarkerScene({
 				/>
 			</div>
 
-			<div className="text-muted-foreground border-border border-t px-4 py-2 text-xs">
+			<div className="border-t border-border px-4 py-2 text-xs text-muted-foreground">
 				Drag the handle, or focus it and use the arrow keys, to set where the
 				replay starts.
 			</div>

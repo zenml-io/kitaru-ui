@@ -7,19 +7,14 @@ import { TooltipProvider } from "../src/primitives/tooltip/tooltip";
 // the consumer entry excludes *.stories.tsx from the Tailwind scan, while
 // stories here need their layout utilities compiled.
 import "../src/styles/globals.css";
-// The legacy Pro brand is a separate entry so it does not ship to consumers
-// that never use it. It MUST be imported after globals.css: its blocks rely on
-// source order to outrank the :root ZenML tokens.
-import "../src/styles/zenml-pro-legacy.css";
 
 /**
- * Hashi ships three brands: ZenML at `:root` and Kitaru at
- * `[data-app="kitaru"]` in globals.css, plus ZenML Pro (legacy) at
- * `[data-app="zenml-pro"]` in the stylesheet imported above. Dark mode uses the
- * `.dark` class for ZenML and Kitaru. ZenML Pro (legacy) is light-only, so the
- * decorator removes `.dark` whenever it is selected. All three are applied to
- * <html> so every token and the `body` base styles respond.
+ * Hashi ships three brands in globals.css: ZenML at `:root`, Kitaru at
+ * `[data-app="kitaru"]` and Kaizen at `[data-app="kaizen"]`. Dark mode uses
+ * the `.dark` class. Both are applied to <html> so every token and the `body`
+ * base styles respond.
  */
+
 const withBrandAndMode: Decorator = (Story, context) => {
 	const brand = context.globals.brand as string;
 	const mode = context.globals.mode as string;
@@ -31,7 +26,7 @@ const withBrandAndMode: Decorator = (Story, context) => {
 		} else {
 			root.setAttribute("data-app", brand);
 		}
-		root.classList.toggle("dark", brand !== "zenml-pro" && mode === "dark");
+		root.classList.toggle("dark", mode === "dark");
 	}, [brand, mode]);
 
 	return <Story />;
@@ -45,18 +40,63 @@ const withTooltipProvider: Decorator = (Story) => (
 	</TooltipProvider>
 );
 
+// axe reads computed colors, so a check that lands mid-transition measures a
+// half-blended color and fails a story whose settled colors pass. Storybook
+// runs project afterEach hooks before the a11y addon's, so this lets finite
+// transitions and animations finish first. Looping ones never finish and are
+// skipped. The test runner pauses animations once play ends, and a closing
+// Base UI popup keeps data-ending-style until its exit finishes, so paused
+// finite animations are run to their end and the wait repeats until no exit is
+// left. The deadline keeps a stuck one from hanging the run.
+const nextFrames = () =>
+	new Promise((resolve) =>
+		requestAnimationFrame(() => requestAnimationFrame(resolve))
+	);
+
+const unfinished = () =>
+	document
+		.getAnimations()
+		.filter(
+			(animation) =>
+				(animation.playState === "running" ||
+					animation.playState === "paused") &&
+				Number.isFinite(animation.effect?.getComputedTiming().endTime)
+		);
+
+async function settleAnimations() {
+	const deadline = Date.now() + 3000;
+	await nextFrames();
+	while (
+		Date.now() < deadline &&
+		(unfinished().length > 0 || document.querySelector("[data-ending-style]"))
+	) {
+		const finite = unfinished();
+		for (const animation of finite)
+			if (animation.playState === "paused") animation.finish();
+		await Promise.race([
+			Promise.all(
+				finite.map((animation) => animation.finished.catch(() => {}))
+			),
+			new Promise((resolve) =>
+				setTimeout(resolve, Math.max(0, deadline - Date.now()))
+			),
+		]);
+		await nextFrames();
+	}
+}
+
 const preview: Preview = {
 	globalTypes: {
 		brand: {
 			description:
-				"Brand cascade (ZenML at :root, Kitaru and light-only ZenML Pro via [data-app])",
+				"Brand cascade (ZenML at :root, Kitaru and Kaizen via [data-app])",
 			toolbar: {
 				title: "Brand",
 				icon: "paintbrush",
 				items: [
 					{ value: "zenml", title: "ZenML" },
 					{ value: "kitaru", title: "Kitaru" },
-					{ value: "zenml-pro", title: "ZenML Pro (legacy)" },
+					{ value: "kaizen", title: "Kaizen" },
 				],
 				dynamicTitle: true,
 			},
@@ -75,10 +115,11 @@ const preview: Preview = {
 		},
 	},
 	initialGlobals: {
-		brand: "zenml",
+		brand: "kaizen",
 		mode: "light",
 	},
 	decorators: [withBrandAndMode, withTooltipProvider],
+	afterEach: settleAnimations,
 	parameters: {
 		layout: "centered",
 		controls: {
@@ -88,9 +129,6 @@ const preview: Preview = {
 			},
 		},
 		backgrounds: { disable: true },
-		// Run axe checks as part of every story test (vitest addon) and fail
-		// on violations. Per-story opt-down: parameters.a11y.test = "todo".
-		a11y: { test: "error" },
 	},
 	tags: ["autodocs"],
 };

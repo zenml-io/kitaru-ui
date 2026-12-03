@@ -12,6 +12,9 @@ export default defineConfig({
 		trace: "retain-on-failure",
 		screenshot: "only-on-failure",
 		permissions: ["clipboard-read", "clipboard-write"],
+		// Freezes the WebGL backdrop shader. Animated, it renders in software on
+		// every frame and starves parallel browsers until clicks time out.
+		contextOptions: { reducedMotion: "reduce" },
 	},
 	projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
 	webServer: {

@@ -68,7 +68,7 @@ function mergeMocks(a: Mocks, b: Mocks): Mocks {
 	}
 	for (const [path, methods] of Object.entries(b)) {
 		out[path] = {
-			...(out[path] ?? {}),
+			...out[path],
 			...(methods as Record<string, unknown>),
 		};
 	}

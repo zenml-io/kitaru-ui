@@ -25,19 +25,19 @@ export const Shapes: Story = {
 	render: () => (
 		<div className="flex flex-wrap items-end gap-4">
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs font-semibold">
+				<p className="mb-2 text-xs font-semibold text-muted-foreground">
 					Circle
 				</p>
 				<Skeleton className="h-12 w-12 rounded-full" />
 			</div>
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs font-semibold">
+				<p className="mb-2 text-xs font-semibold text-muted-foreground">
 					Square
 				</p>
 				<Skeleton className="h-12 w-12 rounded-md" />
 			</div>
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs font-semibold">
+				<p className="mb-2 text-xs font-semibold text-muted-foreground">
 					Rectangle
 				</p>
 				<Skeleton className="h-8 w-32 rounded-md" />
@@ -50,19 +50,19 @@ export const Sizes: Story = {
 	render: () => (
 		<div className="flex flex-wrap items-end gap-4">
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs font-semibold">
+				<p className="mb-2 text-xs font-semibold text-muted-foreground">
 					Small
 				</p>
 				<Skeleton className="h-4 w-20 rounded-md" />
 			</div>
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs font-semibold">
+				<p className="mb-2 text-xs font-semibold text-muted-foreground">
 					Default
 				</p>
 				<Skeleton className="h-8 w-32 rounded-md" />
 			</div>
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs font-semibold">
+				<p className="mb-2 text-xs font-semibold text-muted-foreground">
 					Large
 				</p>
 				<Skeleton className="h-12 w-48 rounded-md" />
@@ -73,7 +73,7 @@ export const Sizes: Story = {
 
 export const LoadingCard: Story = {
 	render: () => (
-		<div className="border-border bg-card w-full max-w-sm space-y-4 rounded-lg border p-4">
+		<div className="w-full max-w-sm space-y-4 rounded-lg border border-border bg-card p-4">
 			<Skeleton className="h-4 w-3/4 rounded-md" />
 			<div className="space-y-2">
 				<Skeleton className="h-3 w-full rounded-md" />
@@ -94,7 +94,7 @@ export const LoadingList: Story = {
 			{Array.from({ length: 3 }).map((_, i) => (
 				<div
 					key={i}
-					className="border-border bg-card flex gap-3 rounded-lg border p-3"
+					className="flex gap-3 rounded-lg border border-border bg-card p-3"
 				>
 					<Skeleton className="h-10 w-10 flex-shrink-0 rounded-md" />
 					<div className="flex-1 space-y-2">
@@ -110,7 +110,7 @@ export const LoadingList: Story = {
 export const LoadingTable: Story = {
 	render: () => (
 		<div className="w-full max-w-2xl space-y-3">
-			<div className="border-border bg-card grid grid-cols-4 gap-4 rounded-lg border p-4">
+			<div className="grid grid-cols-4 gap-4 rounded-lg border border-border bg-card p-4">
 				<Skeleton className="h-4 w-full rounded-md" />
 				<Skeleton className="h-4 w-full rounded-md" />
 				<Skeleton className="h-4 w-full rounded-md" />
@@ -119,7 +119,7 @@ export const LoadingTable: Story = {
 			{Array.from({ length: 3 }).map((_, i) => (
 				<div
 					key={i}
-					className="border-border bg-card grid grid-cols-4 gap-4 rounded-lg border p-4"
+					className="grid grid-cols-4 gap-4 rounded-lg border border-border bg-card p-4"
 				>
 					<Skeleton className="h-4 w-full rounded-md" />
 					<Skeleton className="h-4 w-full rounded-md" />

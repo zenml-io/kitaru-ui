@@ -5,6 +5,7 @@ import {
 	Download,
 	Ellipsis,
 	Maximize2,
+	MessageSquare,
 	PanelLeft,
 	Plus,
 	Search,
@@ -205,13 +206,13 @@ export const Dismiss: Story = {
  */
 export const PanelToolbar: Story = {
 	render: () => (
-		<div className="border-border flex w-fit items-center gap-1.5 rounded-lg border px-3 py-2">
+		<div className="flex w-fit items-center gap-1.5 rounded-lg border border-border px-3 py-2">
 			<IconButton
 				icon={<PanelLeft className="size-4" />}
 				label="Toggle sidebar"
 				size="icon-sm"
 			/>
-			<div className="bg-border h-4 w-px" />
+			<div className="h-4 w-px bg-border" />
 			<IconButton
 				icon={<Copy className="size-4" />}
 				label="Copy logs"
@@ -224,7 +225,7 @@ export const PanelToolbar: Story = {
 				variant="outline"
 				size="icon-sm"
 			/>
-			<div className="bg-border h-4 w-px" />
+			<div className="h-4 w-px bg-border" />
 			<IconButton
 				icon={<Maximize2 className="size-4" />}
 				label="Open full logs view"
@@ -244,8 +245,8 @@ export const PanelToolbar: Story = {
 export const OverflowTrigger: Story = {
 	render: () => (
 		<div className="flex items-center gap-4">
-			<div className="border-border flex w-64 items-center justify-between rounded-lg border px-4 py-2.5">
-				<span className="text-foreground text-sm">zenml-eu-central</span>
+			<div className="flex w-64 items-center justify-between rounded-lg border border-border px-4 py-2.5">
+				<span className="text-sm text-foreground">zenml-eu-central</span>
 				<IconButton
 					icon={<Ellipsis className="size-4" />}
 					label="More actions"
@@ -253,8 +254,8 @@ export const OverflowTrigger: Story = {
 					size="icon"
 				/>
 			</div>
-			<div className="border-border flex w-64 items-center justify-between rounded-lg border px-4 py-2.5">
-				<span className="text-foreground text-sm">production-traces</span>
+			<div className="flex w-64 items-center justify-between rounded-lg border border-border px-4 py-2.5">
+				<span className="text-sm text-foreground">production-traces</span>
 				<IconButton
 					icon={<Ellipsis className="size-4" />}
 					label="More actions"
@@ -263,5 +264,22 @@ export const OverflowTrigger: Story = {
 				/>
 			</div>
 		</div>
+	),
+};
+
+// ─── With shortcut ───────────────────────────────────────────────────────────
+
+/**
+ * `keys` shows the shortcut as keycaps in the tooltip; `tooltipSideOffset`
+ * sets the gap to the button. Hover to see it.
+ */
+export const WithShortcut: Story = {
+	render: () => (
+		<IconButton
+			icon={<MessageSquare />}
+			label="Show Ask"
+			keys="⌘J"
+			tooltipSideOffset={6}
+		/>
 	),
 };

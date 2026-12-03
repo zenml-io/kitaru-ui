@@ -66,15 +66,13 @@ export const Default: Story = {};
 // ─── Type variants ────────────────────────────────────────────────────────────
 // ZenML workspaces use the ZenML brand gradient; Kitaru workspaces use an
 // orange/terracotta gradient. The color is type-anchored, it tracks the
-// workspace's own type rather than the page's brand theme. The one exception is
-// the ZenML gradient itself, which restates in purple under the legacy
-// zenml-pro brand because that is what the ZenML brand color was there.
+// workspace's own type rather than the page's brand theme.
 
 export const TypeVariants: Story = {
 	render: () => (
 		<div className="flex flex-col gap-6">
 			<div>
-				<p className="text-muted-foreground mb-3 text-xs font-medium tracking-wider uppercase">
+				<p className="mb-3 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					ZenML type — brand gradient
 				</p>
 				<div className="flex flex-wrap items-center gap-4">
@@ -82,7 +80,7 @@ export const TypeVariants: Story = {
 				</div>
 			</div>
 			<div>
-				<p className="text-muted-foreground mb-3 text-xs font-medium tracking-wider uppercase">
+				<p className="mb-3 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					Kitaru type — orange gradient
 				</p>
 				<div className="flex flex-wrap items-center gap-4">
@@ -99,14 +97,14 @@ export const Sizes: Story = {
 	render: () => (
 		<div className="flex flex-col gap-6">
 			<div>
-				<p className="text-muted-foreground mb-3 text-xs font-medium tracking-wider uppercase">
+				<p className="mb-3 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					ZenML workspace — all sizes
 				</p>
 				<div className="flex flex-wrap items-end gap-5">
 					{(["default", "lg", "xl", "2xl"] as const).map((size) => (
 						<div key={size} className="flex flex-col items-center gap-2">
 							<WorkspaceAvatar workspace={SAMPLE_ZENML} size={size} />
-							<span className="text-muted-foreground font-mono text-xs">
+							<span className="font-mono text-xs text-muted-foreground">
 								{size}
 							</span>
 						</div>
@@ -114,14 +112,14 @@ export const Sizes: Story = {
 				</div>
 			</div>
 			<div>
-				<p className="text-muted-foreground mb-3 text-xs font-medium tracking-wider uppercase">
+				<p className="mb-3 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					Kitaru workspace — all sizes
 				</p>
 				<div className="flex flex-wrap items-end gap-5">
 					{(["default", "lg", "xl", "2xl"] as const).map((size) => (
 						<div key={size} className="flex flex-col items-center gap-2">
 							<WorkspaceAvatar workspace={SAMPLE_KITARU} size={size} />
-							<span className="text-muted-foreground font-mono text-xs">
+							<span className="font-mono text-xs text-muted-foreground">
 								{size}
 							</span>
 						</div>
@@ -140,14 +138,14 @@ export const SlugHueRotation: Story = {
 	render: () => (
 		<div className="flex flex-col gap-6">
 			<div>
-				<p className="text-muted-foreground mb-3 text-xs font-medium tracking-wider uppercase">
+				<p className="mb-3 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					ZenML workspaces — unique hue per slug
 				</p>
 				<div className="flex flex-wrap items-center gap-4">
 					{ZENML_WORKSPACES.map((w) => (
 						<div key={w.slug} className="flex flex-col items-center gap-2">
 							<WorkspaceAvatar workspace={w} size="xl" />
-							<span className="text-muted-foreground max-w-20 truncate font-mono text-xs">
+							<span className="max-w-20 truncate font-mono text-xs text-muted-foreground">
 								{w.slug}
 							</span>
 						</div>
@@ -155,14 +153,14 @@ export const SlugHueRotation: Story = {
 				</div>
 			</div>
 			<div>
-				<p className="text-muted-foreground mb-3 text-xs font-medium tracking-wider uppercase">
+				<p className="mb-3 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					Kitaru workspaces — unique hue per slug
 				</p>
 				<div className="flex flex-wrap items-center gap-4">
 					{KITARU_WORKSPACES.map((w) => (
 						<div key={w.slug} className="flex flex-col items-center gap-2">
 							<WorkspaceAvatar workspace={w} size="xl" />
-							<span className="text-muted-foreground max-w-20 truncate font-mono text-xs">
+							<span className="max-w-20 truncate font-mono text-xs text-muted-foreground">
 								{w.slug}
 							</span>
 						</div>
@@ -186,7 +184,7 @@ export const WithImage: Story = {
 					size="2xl"
 					imageUrl="https://i.pravatar.cc/150?u=workspace-zenml"
 				/>
-				<span className="text-muted-foreground font-mono text-xs">
+				<span className="font-mono text-xs text-muted-foreground">
 					image loaded
 				</span>
 			</div>
@@ -196,13 +194,13 @@ export const WithImage: Story = {
 					size="2xl"
 					imageUrl="/this-image-does-not-exist.png"
 				/>
-				<span className="text-muted-foreground font-mono text-xs">
+				<span className="font-mono text-xs text-muted-foreground">
 					image error → gradient
 				</span>
 			</div>
 			<div className="flex flex-col items-center gap-2">
 				<WorkspaceAvatar workspace={SAMPLE_ZENML} size="2xl" />
-				<span className="text-muted-foreground font-mono text-xs">
+				<span className="font-mono text-xs text-muted-foreground">
 					no image → gradient
 				</span>
 			</div>
@@ -216,20 +214,20 @@ export const WithImage: Story = {
 
 export const ComposedWorkspaceCard: Story = {
 	render: () => (
-		<div className="border-border bg-card flex w-72 flex-col gap-3 rounded-lg border p-4">
+		<div className="flex w-72 flex-col gap-3 rounded-lg border border-border bg-card p-4">
 			{[...ZENML_WORKSPACES.slice(0, 2), ...KITARU_WORKSPACES.slice(0, 2)].map(
 				(w) => (
 					<div key={w.slug} className="flex items-center gap-3">
 						<WorkspaceAvatar workspace={w} size="lg" />
 						<div className="min-w-0 flex-1">
-							<p className="text-foreground truncate text-sm font-medium">
+							<p className="truncate text-sm font-medium text-foreground">
 								{w.name}
 							</p>
-							<p className="text-muted-foreground truncate font-mono text-xs">
+							<p className="truncate font-mono text-xs text-muted-foreground">
 								{w.slug}
 							</p>
 						</div>
-						<span className="text-muted-foreground text-xs capitalize">
+						<span className="text-xs text-muted-foreground capitalize">
 							{w.type}
 						</span>
 					</div>
@@ -262,7 +260,7 @@ export const SlugEdgeCases: Story = {
 			].map((w) => (
 				<div key={w.slug} className="flex flex-col items-center gap-2">
 					<WorkspaceAvatar workspace={w} size="xl" />
-					<span className="text-muted-foreground max-w-24 truncate font-mono text-xs">
+					<span className="max-w-24 truncate font-mono text-xs text-muted-foreground">
 						{w.slug}
 					</span>
 				</div>

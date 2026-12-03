@@ -43,11 +43,11 @@ function Slider({
 			)}
 		>
 			<SliderPrimitive.Control className="flex w-full items-center py-1.5">
-				<SliderPrimitive.Track className="bg-muted relative h-1.5 w-full grow rounded-full">
-					<SliderPrimitive.Indicator className="bg-primary absolute rounded-full" />
+				<SliderPrimitive.Track className="relative h-1.5 w-full grow rounded-full bg-muted">
+					<SliderPrimitive.Indicator className="absolute rounded-full bg-primary" />
 					<SliderPrimitive.Thumb
 						aria-label={ariaLabel}
-						className="border-primary focus-visible:ring-ring/50 block size-4 rounded-full border-2 bg-white outline-none focus-visible:ring-3"
+						className="block size-4 rounded-full border-2 border-primary bg-white outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 					/>
 				</SliderPrimitive.Track>
 			</SliderPrimitive.Control>

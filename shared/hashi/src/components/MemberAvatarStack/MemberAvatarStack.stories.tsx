@@ -53,13 +53,13 @@ export const NoOverflow: Story = {
 	render: () => (
 		<div className="flex flex-col gap-4">
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
+				<p className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					3 members, max 4 — no overflow chip
 				</p>
 				<MemberAvatarStack members={MEMBERS_SMALL} max={4} />
 			</div>
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
+				<p className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					6 members, max 8 — all visible
 				</p>
 				<MemberAvatarStack members={MEMBERS_MEDIUM} max={8} />
@@ -76,19 +76,19 @@ export const WithOverflow: Story = {
 	render: () => (
 		<div className="flex flex-col gap-4">
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
+				<p className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					6 members, max 4 — shows +2 chip
 				</p>
 				<MemberAvatarStack members={MEMBERS_MEDIUM} max={4} />
 			</div>
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
+				<p className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					18 members, max 4 — shows +14 chip
 				</p>
 				<MemberAvatarStack members={MEMBERS_LARGE} max={4} />
 			</div>
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
+				<p className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					18 members, max 1 — shows +17 chip
 				</p>
 				<MemberAvatarStack members={MEMBERS_LARGE} max={1} />
@@ -105,13 +105,13 @@ export const Sizes: Story = {
 	render: () => (
 		<div className="flex flex-col gap-5">
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
+				<p className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					size sm (24px) — production-traces workspace
 				</p>
 				<MemberAvatarStack members={MEMBERS_MEDIUM} max={4} size="sm" />
 			</div>
 			<div>
-				<p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
+				<p className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					size default (32px) — production-traces workspace
 				</p>
 				<MemberAvatarStack members={MEMBERS_MEDIUM} max={4} size="default" />
@@ -127,7 +127,7 @@ export const Sizes: Story = {
 export const TintRotation: Story = {
 	render: () => (
 		<div className="space-y-3">
-			<p className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+			<p className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
 				6 members — one per tint slot (0–5)
 			</p>
 			<MemberAvatarStack members={MEMBERS_MEDIUM} max={6} size="default" />
@@ -150,12 +150,12 @@ export const SingleMember: Story = {
 
 export const Empty: Story = {
 	render: () => (
-		<div className="border-border rounded-lg border px-4 py-3">
-			<p className="text-muted-foreground mb-3 text-xs">
+		<div className="rounded-lg border border-border px-4 py-3">
+			<p className="mb-3 text-xs text-muted-foreground">
 				MemberAvatarStack with 0 members renders nothing (null):
 			</p>
 			<MemberAvatarStack members={[]} max={4} />
-			<p className="text-muted-foreground mt-3 font-mono text-xs">
+			<p className="mt-3 font-mono text-xs text-muted-foreground">
 				[empty — intentional]
 			</p>
 		</div>
@@ -168,12 +168,12 @@ export const Empty: Story = {
 
 export const ComposedPipelineHeader: Story = {
 	render: () => (
-		<div className="border-border bg-card flex w-96 items-center gap-3 rounded-lg border p-4">
+		<div className="flex w-96 items-center gap-3 rounded-lg border border-border bg-card p-4">
 			<div className="min-w-0 flex-1">
-				<p className="text-foreground truncate text-sm font-semibold">
+				<p className="truncate text-sm font-semibold text-foreground">
 					production-traces
 				</p>
-				<p className="text-muted-foreground truncate text-xs">
+				<p className="truncate text-xs text-muted-foreground">
 					zenml-eu-central workspace
 				</p>
 			</div>
@@ -187,14 +187,14 @@ export const ComposedPipelineHeader: Story = {
 
 export const ComposedWorkspaceList: Story = {
 	render: () => (
-		<div className="border-border divide-border w-96 divide-y rounded-lg border">
+		<div className="w-96 divide-y divide-border rounded-lg border border-border">
 			{[
 				{ name: "production-traces", members: MEMBERS_LARGE, max: 4 },
 				{ name: "staging-pipeline", members: MEMBERS_MEDIUM, max: 4 },
 				{ name: "research-lab", members: MEMBERS_SMALL, max: 4 },
 			].map((row) => (
 				<div key={row.name} className="flex items-center gap-3 px-4 py-3">
-					<p className="text-foreground flex-1 truncate text-sm font-medium">
+					<p className="flex-1 truncate text-sm font-medium text-foreground">
 						{row.name}
 					</p>
 					<MemberAvatarStack members={row.members} max={row.max} size="sm" />

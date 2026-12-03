@@ -51,6 +51,8 @@ interface WorkspaceIdentityBandProps {
 	onCopyUuid: () => void;
 	onCopyUrl?: () => void;
 	manageMembersRender: ReactElement;
+	/** Passed through to `PageIdentityHeader` — see its `width` prop. */
+	width?: "contained" | "full";
 }
 
 export function WorkspaceIdentityBand({
@@ -64,11 +66,13 @@ export function WorkspaceIdentityBand({
 	onCopyUuid,
 	onCopyUrl,
 	manageMembersRender,
+	width,
 }: WorkspaceIdentityBandProps) {
 	const loginCommand = `kitaru login ${workspace.loginUrl}`;
 
 	return (
 		<PageIdentityHeader
+			width={width}
 			avatar={<WorkspaceAvatar workspace={workspace} size="xl" />}
 			pretitle="Workspace"
 			title={workspace.name}
@@ -78,16 +82,16 @@ export function WorkspaceIdentityBand({
 						type={workspace.type}
 						version={workspace.version}
 					/>
-					<span className="text-muted-foreground inline-flex items-center gap-1.5 text-xs">
+					<span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
 						<WorkspaceStatusDot status={workspace.status} />
 						{getWorkspaceStatusLabel(workspace.status)}
 					</span>
-					<span className="text-muted-foreground inline-flex items-center gap-1 text-xs tabular-nums">
+					<span className="inline-flex items-center gap-1 text-xs text-muted-foreground tabular-nums">
 						<Users className="size-3" aria-hidden />
 						{memberCount} members
 					</span>
 					{workspace.upgradeAvailable ? (
-						<span className="text-primary inline-flex items-center gap-1 font-mono text-xs tabular-nums">
+						<span className="inline-flex items-center gap-1 font-mono text-xs text-primary tabular-nums">
 							↑ v{workspace.upgradeAvailable}
 						</span>
 					) : null}
@@ -116,7 +120,7 @@ export function WorkspaceIdentityBand({
 								<DropdownMenuSeparator />
 								<DropdownMenuItem closeOnClick={false} onClick={onCopyUuid}>
 									{uuidCopied ? (
-										<Check className="text-success size-4" aria-hidden />
+										<Check className="size-4 text-success" aria-hidden />
 									) : (
 										<Copy className="size-4" aria-hidden />
 									)}
@@ -126,12 +130,12 @@ export function WorkspaceIdentityBand({
 						</DropdownMenu>
 					</div>
 					<div className="flex flex-wrap items-center gap-2">
-						<div className="bg-muted text-foreground inline-flex h-8 items-center gap-1.5 rounded-md pr-1 pl-2.5 font-mono text-xs">
+						<div className="inline-flex h-8 items-center gap-1.5 rounded-md bg-muted pr-1 pl-2.5 font-mono text-xs text-foreground">
 							<span className="max-w-3xs truncate">{loginCommand}</span>
 							<IconButton
 								icon={
 									cmdCopied ? (
-										<Check className="text-success size-3.5" />
+										<Check className="size-3.5 text-success" />
 									) : (
 										<Copy className="size-3.5" />
 									)
@@ -145,7 +149,7 @@ export function WorkspaceIdentityBand({
 						{workspace.loginUrl ? (
 							<Button variant="outline" size="sm" onClick={onCopyUrl}>
 								{urlCopied ? (
-									<Check className="text-success size-3.5" />
+									<Check className="size-3.5 text-success" />
 								) : (
 									<Copy className="size-3.5" />
 								)}

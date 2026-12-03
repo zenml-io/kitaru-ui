@@ -43,22 +43,22 @@ export function TimelineGapStripe({ gap, className }: TimelineGapStripeProps) {
 			{gap.tooltip ?? (
 				<TooltipContent
 					side="top"
-					className="text-background block max-w-64 overflow-hidden p-0"
+					className="block max-w-64 overflow-hidden p-0 text-background"
 				>
-					<div className="border-background/20 flex items-center gap-2 border-b px-3 py-2">
+					<div className="flex items-center gap-2 border-b border-background/20 px-3 py-2">
 						<ColorDot size="sm" className={tone.dot} />
-						<span className="text-2xs truncate font-mono font-semibold">
+						<span className="truncate font-mono text-2xs font-semibold">
 							{title}
 						</span>
 					</div>
-					<div className="text-2xs grid grid-cols-2 gap-x-4 gap-y-1 px-3 py-2">
+					<div className="grid grid-cols-2 gap-x-4 gap-y-1 px-3 py-2 text-2xs">
 						<span className="opacity-70">Duration</span>
 						<span className="text-right font-mono tabular-nums">
 							{formatDurationShort(gap.durationMs)}
 						</span>
 					</div>
 					{gap.description && (
-						<div className="text-2xs border-background/20 border-t px-3 py-2 text-pretty opacity-80">
+						<div className="border-t border-background/20 px-3 py-2 text-2xs text-pretty opacity-80">
 							{gap.description}
 						</div>
 					)}

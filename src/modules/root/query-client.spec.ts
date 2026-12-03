@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { FetchError } from "@zenml/shared-kitaru/api/domain";
 import { queryClient } from "./query-client";
@@ -23,6 +24,14 @@ function mockWindowLocation({
 			assign,
 		},
 	} as unknown as MockWindow);
+
+	// The 401 handler clears the stored bearer token before redirecting; the
+	// window stub above replaces jsdom's localStorage, so provide a fake one.
+	vi.stubGlobal("localStorage", {
+		getItem: () => null,
+		setItem: () => undefined,
+		removeItem: () => undefined,
+	});
 
 	return assign;
 }

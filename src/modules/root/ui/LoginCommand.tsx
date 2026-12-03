@@ -6,7 +6,7 @@ export function LoginCommand({ url }: { url: string }) {
 	return (
 		<CopyCommand
 			code={command}
-			className="border-border text-muted-foreground bg-muted/30 hidden w-full max-w-3xs items-center gap-1 rounded-lg border px-3 py-1.5 !text-xs sm:flex"
+			className="hidden w-full max-w-3xs items-center gap-1 rounded-lg border border-border bg-muted/30 px-3 py-1.5 !text-xs text-muted-foreground sm:flex"
 		/>
 	);
 }

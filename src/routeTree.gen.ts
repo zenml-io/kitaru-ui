@@ -11,33 +11,58 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as PrivateRouteRouteImport } from './routes/_private/route'
 import { Route as PrivateIndexRouteImport } from './routes/_private/index'
+import { Route as PrivateSurveyRouteImport } from './routes/_private/survey'
 import { Route as PrivateNavbarRouteRouteImport } from './routes/_private/_navbar/route'
+import { Route as PrivateMeshRouteRouteImport } from './routes/_private/_mesh/route'
 import { Route as publicMeshRouteRouteImport } from './routes/(public)/_mesh/route'
-import { Route as PrivateDevicesVerifyRouteImport } from './routes/_private/devices/verify'
 import { Route as publicMeshLoginRouteImport } from './routes/(public)/_mesh/login'
 import { Route as publicMeshActivateUserRouteImport } from './routes/(public)/_mesh/activate-user'
-import { Route as publicMeshActivateServerRouteImport } from './routes/(public)/_mesh/activate-server'
+import { Route as PrivateNavbarWorkersRouteRouteImport } from './routes/_private/_navbar/workers/route'
 import { Route as PrivateNavbarSettingsRouteRouteImport } from './routes/_private/_navbar/settings/route'
-import { Route as PrivateNavbarFlowsRouteRouteImport } from './routes/_private/_navbar/flows/route'
+import { Route as PrivateNavbarSessionsRouteRouteImport } from './routes/_private/_navbar/sessions/route'
+import { Route as PrivateNavbarExperimentsRouteRouteImport } from './routes/_private/_navbar/experiments/route'
+import { Route as PrivateNavbarEvaluatorsRouteRouteImport } from './routes/_private/_navbar/evaluators/route'
+import { Route as PrivateNavbarAgentsRouteRouteImport } from './routes/_private/_navbar/agents/route'
+import { Route as PrivateNavbarWorkersIndexRouteImport } from './routes/_private/_navbar/workers/index'
 import { Route as PrivateNavbarSettingsIndexRouteImport } from './routes/_private/_navbar/settings/index'
-import { Route as PrivateNavbarFlowsIndexRouteImport } from './routes/_private/_navbar/flows/index'
-import { Route as PrivateNavbarExecutionsIndexRouteImport } from './routes/_private/_navbar/executions/index'
+import { Route as PrivateNavbarSessionsIndexRouteImport } from './routes/_private/_navbar/sessions/index'
+import { Route as PrivateNavbarJobsIndexRouteImport } from './routes/_private/_navbar/jobs/index'
+import { Route as PrivateNavbarExperimentsIndexRouteImport } from './routes/_private/_navbar/experiments/index'
+import { Route as PrivateNavbarEvaluatorsIndexRouteImport } from './routes/_private/_navbar/evaluators/index'
+import { Route as PrivateNavbarAgentsIndexRouteImport } from './routes/_private/_navbar/agents/index'
+import { Route as PrivateNavbarWorkersWorkerIdRouteImport } from './routes/_private/_navbar/workers/$workerId'
 import { Route as PrivateNavbarSettingsSecretsRouteImport } from './routes/_private/_navbar/settings/secrets'
 import { Route as PrivateNavbarSettingsProfileRouteImport } from './routes/_private/_navbar/settings/profile'
 import { Route as PrivateNavbarSettingsMembersRouteImport } from './routes/_private/_navbar/settings/members'
 import { Route as PrivateNavbarSettingsApiKeysRouteImport } from './routes/_private/_navbar/settings/api-keys'
-import { Route as PrivateNavbarFlowsFlowIdRouteRouteImport } from './routes/_private/_navbar/flows/$flowId/route'
+import { Route as PrivateNavbarSessionsCompareRouteImport } from './routes/_private/_navbar/sessions/compare'
+import { Route as PrivateNavbarSessionsSessionIdRouteImport } from './routes/_private/_navbar/sessions/$sessionId'
+import { Route as PrivateNavbarJobsJobIdRouteImport } from './routes/_private/_navbar/jobs/$jobId'
+import { Route as PrivateNavbarEvaluatorsEvaluatorIdRouteImport } from './routes/_private/_navbar/evaluators/$evaluatorId'
+import { Route as PrivateMeshDevicesVerifyRouteImport } from './routes/_private/_mesh/devices/verify'
+import { Route as PrivateNavbarExperimentsExperimentIdRouteRouteImport } from './routes/_private/_navbar/experiments/$experimentId/route'
+import { Route as PrivateNavbarAgentsAgentIdRouteRouteImport } from './routes/_private/_navbar/agents/$agentId/route'
 import { Route as PrivateNavbarSettingsSecretsIndexRouteImport } from './routes/_private/_navbar/settings/secrets/index'
-import { Route as PrivateNavbarFlowsFlowIdIndexRouteImport } from './routes/_private/_navbar/flows/$flowId/index'
+import { Route as PrivateNavbarExperimentsExperimentIdIndexRouteImport } from './routes/_private/_navbar/experiments/$experimentId/index'
+import { Route as PrivateNavbarAgentsAgentIdIndexRouteImport } from './routes/_private/_navbar/agents/$agentId/index'
 import { Route as PrivateNavbarSettingsSecretsSecretIdRouteImport } from './routes/_private/_navbar/settings/secrets/$secretId'
-import { Route as PrivateNavbarFlowsFlowIdVVersionRouteRouteImport } from './routes/_private/_navbar/flows/$flowId/v/$version/route'
-import { Route as PrivateNavbarFlowsFlowIdExecutionsExecutionIdRouteRouteImport } from './routes/_private/_navbar/flows/$flowId/executions/$executionId/route'
-import { Route as PrivateNavbarFlowsFlowIdVVersionIndexRouteImport } from './routes/_private/_navbar/flows/$flowId/v/$version/index'
-import { Route as PrivateNavbarFlowsFlowIdVVersionCompareRouteImport } from './routes/_private/_navbar/flows/$flowId/v/$version/compare'
-import { Route as PrivateNavbarFlowsFlowIdVVersionTabsRouteRouteImport } from './routes/_private/_navbar/flows/$flowId/v/$version/_tabs/route'
-import { Route as PrivateNavbarFlowsFlowIdVVersionTabsTabRouteImport } from './routes/_private/_navbar/flows/$flowId/v/$version/_tabs/$tab'
-import { Route as PrivateNavbarFlowsFlowIdVVersionExecutionsExecutionIdRouteRouteImport } from './routes/_private/_navbar/flows/$flowId/v/$version/executions/$executionId/route'
-import { Route as PrivateNavbarFlowsFlowIdVVersionExecutionsExecutionIdReplayRouteRouteImport } from './routes/_private/_navbar/flows/$flowId/v/$version/executions/$executionId_/replay/route'
+import { Route as PrivateNavbarExperimentsExperimentIdRunRouteImport } from './routes/_private/_navbar/experiments/$experimentId/run'
+import { Route as PrivateNavbarExperimentsExperimentIdCompareRouteImport } from './routes/_private/_navbar/experiments/$experimentId/compare'
+import { Route as PrivateNavbarAgentsAgentIdSessionsRouteImport } from './routes/_private/_navbar/agents/$agentId/sessions'
+import { Route as PrivateNavbarAgentsAgentIdInvestigationsIndexRouteImport } from './routes/_private/_navbar/agents/$agentId/investigations/index'
+import { Route as PrivateNavbarAgentsAgentIdInsightsIndexRouteImport } from './routes/_private/_navbar/agents/$agentId/insights/index'
+import { Route as PrivateNavbarAgentsAgentIdExperimentsIndexRouteImport } from './routes/_private/_navbar/agents/$agentId/experiments/index'
+import { Route as PrivateNavbarAgentsAgentIdCohortsIndexRouteImport } from './routes/_private/_navbar/agents/$agentId/cohorts/index'
+import { Route as PrivateNavbarAgentsAgentIdExperimentsNewRouteImport } from './routes/_private/_navbar/agents/$agentId/experiments/new'
+import { Route as PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRouteImport } from './routes/_private/_navbar/agents/$agentId/investigations/$investigationId/route'
+import { Route as PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRouteImport } from './routes/_private/_navbar/agents/$agentId/insights/$insightId/route'
+import { Route as PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRouteImport } from './routes/_private/_navbar/agents/$agentId/cohorts/$cohortId/route'
+import { Route as PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdIndexRouteImport } from './routes/_private/_navbar/agents/$agentId/investigations/$investigationId/index'
+import { Route as PrivateNavbarAgentsAgentIdInsightsInsightIdIndexRouteImport } from './routes/_private/_navbar/agents/$agentId/insights/$insightId/index'
+import { Route as PrivateNavbarAgentsAgentIdCohortsCohortIdIndexRouteImport } from './routes/_private/_navbar/agents/$agentId/cohorts/$cohortId/index'
+import { Route as PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdSummaryRouteImport } from './routes/_private/_navbar/agents/$agentId/investigations/$investigationId/summary'
+import { Route as PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdReviewRouteImport } from './routes/_private/_navbar/agents/$agentId/investigations/$investigationId/review'
+import { Route as PrivateNavbarAgentsAgentIdCohortsCohortIdTabRouteImport } from './routes/_private/_navbar/agents/$agentId/cohorts/$cohortId/$tab'
 
 const PrivateRouteRoute = PrivateRouteRouteImport.update({
   id: '/_private',
@@ -48,18 +73,22 @@ const PrivateIndexRoute = PrivateIndexRouteImport.update({
   path: '/',
   getParentRoute: () => PrivateRouteRoute,
 } as any)
+const PrivateSurveyRoute = PrivateSurveyRouteImport.update({
+  id: '/survey',
+  path: '/survey',
+  getParentRoute: () => PrivateRouteRoute,
+} as any)
 const PrivateNavbarRouteRoute = PrivateNavbarRouteRouteImport.update({
   id: '/_navbar',
+  getParentRoute: () => PrivateRouteRoute,
+} as any)
+const PrivateMeshRouteRoute = PrivateMeshRouteRouteImport.update({
+  id: '/_mesh',
   getParentRoute: () => PrivateRouteRoute,
 } as any)
 const publicMeshRouteRoute = publicMeshRouteRouteImport.update({
   id: '/(public)/_mesh',
   getParentRoute: () => rootRouteImport,
-} as any)
-const PrivateDevicesVerifyRoute = PrivateDevicesVerifyRouteImport.update({
-  id: '/devices/verify',
-  path: '/devices/verify',
-  getParentRoute: () => PrivateRouteRoute,
 } as any)
 const publicMeshLoginRoute = publicMeshLoginRouteImport.update({
   id: '/login',
@@ -71,11 +100,11 @@ const publicMeshActivateUserRoute = publicMeshActivateUserRouteImport.update({
   path: '/activate-user',
   getParentRoute: () => publicMeshRouteRoute,
 } as any)
-const publicMeshActivateServerRoute =
-  publicMeshActivateServerRouteImport.update({
-    id: '/activate-server',
-    path: '/activate-server',
-    getParentRoute: () => publicMeshRouteRoute,
+const PrivateNavbarWorkersRouteRoute =
+  PrivateNavbarWorkersRouteRouteImport.update({
+    id: '/workers',
+    path: '/workers',
+    getParentRoute: () => PrivateNavbarRouteRoute,
   } as any)
 const PrivateNavbarSettingsRouteRoute =
   PrivateNavbarSettingsRouteRouteImport.update({
@@ -83,27 +112,76 @@ const PrivateNavbarSettingsRouteRoute =
     path: '/settings',
     getParentRoute: () => PrivateNavbarRouteRoute,
   } as any)
-const PrivateNavbarFlowsRouteRoute = PrivateNavbarFlowsRouteRouteImport.update({
-  id: '/flows',
-  path: '/flows',
-  getParentRoute: () => PrivateNavbarRouteRoute,
-} as any)
+const PrivateNavbarSessionsRouteRoute =
+  PrivateNavbarSessionsRouteRouteImport.update({
+    id: '/sessions',
+    path: '/sessions',
+    getParentRoute: () => PrivateNavbarRouteRoute,
+  } as any)
+const PrivateNavbarExperimentsRouteRoute =
+  PrivateNavbarExperimentsRouteRouteImport.update({
+    id: '/experiments',
+    path: '/experiments',
+    getParentRoute: () => PrivateNavbarRouteRoute,
+  } as any)
+const PrivateNavbarEvaluatorsRouteRoute =
+  PrivateNavbarEvaluatorsRouteRouteImport.update({
+    id: '/evaluators',
+    path: '/evaluators',
+    getParentRoute: () => PrivateNavbarRouteRoute,
+  } as any)
+const PrivateNavbarAgentsRouteRoute =
+  PrivateNavbarAgentsRouteRouteImport.update({
+    id: '/agents',
+    path: '/agents',
+    getParentRoute: () => PrivateNavbarRouteRoute,
+  } as any)
+const PrivateNavbarWorkersIndexRoute =
+  PrivateNavbarWorkersIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => PrivateNavbarWorkersRouteRoute,
+  } as any)
 const PrivateNavbarSettingsIndexRoute =
   PrivateNavbarSettingsIndexRouteImport.update({
     id: '/',
     path: '/',
     getParentRoute: () => PrivateNavbarSettingsRouteRoute,
   } as any)
-const PrivateNavbarFlowsIndexRoute = PrivateNavbarFlowsIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => PrivateNavbarFlowsRouteRoute,
+const PrivateNavbarSessionsIndexRoute =
+  PrivateNavbarSessionsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => PrivateNavbarSessionsRouteRoute,
+  } as any)
+const PrivateNavbarJobsIndexRoute = PrivateNavbarJobsIndexRouteImport.update({
+  id: '/jobs/',
+  path: '/jobs/',
+  getParentRoute: () => PrivateNavbarRouteRoute,
 } as any)
-const PrivateNavbarExecutionsIndexRoute =
-  PrivateNavbarExecutionsIndexRouteImport.update({
-    id: '/executions/',
-    path: '/executions/',
-    getParentRoute: () => PrivateNavbarRouteRoute,
+const PrivateNavbarExperimentsIndexRoute =
+  PrivateNavbarExperimentsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => PrivateNavbarExperimentsRouteRoute,
+  } as any)
+const PrivateNavbarEvaluatorsIndexRoute =
+  PrivateNavbarEvaluatorsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => PrivateNavbarEvaluatorsRouteRoute,
+  } as any)
+const PrivateNavbarAgentsIndexRoute =
+  PrivateNavbarAgentsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => PrivateNavbarAgentsRouteRoute,
+  } as any)
+const PrivateNavbarWorkersWorkerIdRoute =
+  PrivateNavbarWorkersWorkerIdRouteImport.update({
+    id: '/$workerId',
+    path: '/$workerId',
+    getParentRoute: () => PrivateNavbarWorkersRouteRoute,
   } as any)
 const PrivateNavbarSettingsSecretsRoute =
   PrivateNavbarSettingsSecretsRouteImport.update({
@@ -129,11 +207,46 @@ const PrivateNavbarSettingsApiKeysRoute =
     path: '/api-keys',
     getParentRoute: () => PrivateNavbarSettingsRouteRoute,
   } as any)
-const PrivateNavbarFlowsFlowIdRouteRoute =
-  PrivateNavbarFlowsFlowIdRouteRouteImport.update({
-    id: '/$flowId',
-    path: '/$flowId',
-    getParentRoute: () => PrivateNavbarFlowsRouteRoute,
+const PrivateNavbarSessionsCompareRoute =
+  PrivateNavbarSessionsCompareRouteImport.update({
+    id: '/compare',
+    path: '/compare',
+    getParentRoute: () => PrivateNavbarSessionsRouteRoute,
+  } as any)
+const PrivateNavbarSessionsSessionIdRoute =
+  PrivateNavbarSessionsSessionIdRouteImport.update({
+    id: '/$sessionId',
+    path: '/$sessionId',
+    getParentRoute: () => PrivateNavbarSessionsRouteRoute,
+  } as any)
+const PrivateNavbarJobsJobIdRoute = PrivateNavbarJobsJobIdRouteImport.update({
+  id: '/jobs/$jobId',
+  path: '/jobs/$jobId',
+  getParentRoute: () => PrivateNavbarRouteRoute,
+} as any)
+const PrivateNavbarEvaluatorsEvaluatorIdRoute =
+  PrivateNavbarEvaluatorsEvaluatorIdRouteImport.update({
+    id: '/$evaluatorId',
+    path: '/$evaluatorId',
+    getParentRoute: () => PrivateNavbarEvaluatorsRouteRoute,
+  } as any)
+const PrivateMeshDevicesVerifyRoute =
+  PrivateMeshDevicesVerifyRouteImport.update({
+    id: '/devices/verify',
+    path: '/devices/verify',
+    getParentRoute: () => PrivateMeshRouteRoute,
+  } as any)
+const PrivateNavbarExperimentsExperimentIdRouteRoute =
+  PrivateNavbarExperimentsExperimentIdRouteRouteImport.update({
+    id: '/$experimentId',
+    path: '/$experimentId',
+    getParentRoute: () => PrivateNavbarExperimentsRouteRoute,
+  } as any)
+const PrivateNavbarAgentsAgentIdRouteRoute =
+  PrivateNavbarAgentsAgentIdRouteRouteImport.update({
+    id: '/$agentId',
+    path: '/$agentId',
+    getParentRoute: () => PrivateNavbarAgentsRouteRoute,
   } as any)
 const PrivateNavbarSettingsSecretsIndexRoute =
   PrivateNavbarSettingsSecretsIndexRouteImport.update({
@@ -141,11 +254,17 @@ const PrivateNavbarSettingsSecretsIndexRoute =
     path: '/',
     getParentRoute: () => PrivateNavbarSettingsSecretsRoute,
   } as any)
-const PrivateNavbarFlowsFlowIdIndexRoute =
-  PrivateNavbarFlowsFlowIdIndexRouteImport.update({
+const PrivateNavbarExperimentsExperimentIdIndexRoute =
+  PrivateNavbarExperimentsExperimentIdIndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => PrivateNavbarFlowsFlowIdRouteRoute,
+    getParentRoute: () => PrivateNavbarExperimentsExperimentIdRouteRoute,
+  } as any)
+const PrivateNavbarAgentsAgentIdIndexRoute =
+  PrivateNavbarAgentsAgentIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
   } as any)
 const PrivateNavbarSettingsSecretsSecretIdRoute =
   PrivateNavbarSettingsSecretsSecretIdRouteImport.update({
@@ -153,218 +272,418 @@ const PrivateNavbarSettingsSecretsSecretIdRoute =
     path: '/$secretId',
     getParentRoute: () => PrivateNavbarSettingsSecretsRoute,
   } as any)
-const PrivateNavbarFlowsFlowIdVVersionRouteRoute =
-  PrivateNavbarFlowsFlowIdVVersionRouteRouteImport.update({
-    id: '/v/$version',
-    path: '/v/$version',
-    getParentRoute: () => PrivateNavbarFlowsFlowIdRouteRoute,
+const PrivateNavbarExperimentsExperimentIdRunRoute =
+  PrivateNavbarExperimentsExperimentIdRunRouteImport.update({
+    id: '/run',
+    path: '/run',
+    getParentRoute: () => PrivateNavbarExperimentsExperimentIdRouteRoute,
   } as any)
-const PrivateNavbarFlowsFlowIdExecutionsExecutionIdRouteRoute =
-  PrivateNavbarFlowsFlowIdExecutionsExecutionIdRouteRouteImport.update({
-    id: '/executions/$executionId',
-    path: '/executions/$executionId',
-    getParentRoute: () => PrivateNavbarFlowsFlowIdRouteRoute,
-  } as any)
-const PrivateNavbarFlowsFlowIdVVersionIndexRoute =
-  PrivateNavbarFlowsFlowIdVVersionIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => PrivateNavbarFlowsFlowIdVVersionRouteRoute,
-  } as any)
-const PrivateNavbarFlowsFlowIdVVersionCompareRoute =
-  PrivateNavbarFlowsFlowIdVVersionCompareRouteImport.update({
+const PrivateNavbarExperimentsExperimentIdCompareRoute =
+  PrivateNavbarExperimentsExperimentIdCompareRouteImport.update({
     id: '/compare',
     path: '/compare',
-    getParentRoute: () => PrivateNavbarFlowsFlowIdVVersionRouteRoute,
+    getParentRoute: () => PrivateNavbarExperimentsExperimentIdRouteRoute,
   } as any)
-const PrivateNavbarFlowsFlowIdVVersionTabsRouteRoute =
-  PrivateNavbarFlowsFlowIdVVersionTabsRouteRouteImport.update({
-    id: '/_tabs',
-    getParentRoute: () => PrivateNavbarFlowsFlowIdVVersionRouteRoute,
+const PrivateNavbarAgentsAgentIdSessionsRoute =
+  PrivateNavbarAgentsAgentIdSessionsRouteImport.update({
+    id: '/sessions',
+    path: '/sessions',
+    getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
   } as any)
-const PrivateNavbarFlowsFlowIdVVersionTabsTabRoute =
-  PrivateNavbarFlowsFlowIdVVersionTabsTabRouteImport.update({
-    id: '/$tab',
-    path: '/$tab',
-    getParentRoute: () => PrivateNavbarFlowsFlowIdVVersionTabsRouteRoute,
+const PrivateNavbarAgentsAgentIdInvestigationsIndexRoute =
+  PrivateNavbarAgentsAgentIdInvestigationsIndexRouteImport.update({
+    id: '/investigations/',
+    path: '/investigations/',
+    getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
   } as any)
-const PrivateNavbarFlowsFlowIdVVersionExecutionsExecutionIdRouteRoute =
-  PrivateNavbarFlowsFlowIdVVersionExecutionsExecutionIdRouteRouteImport.update({
-    id: '/executions/$executionId',
-    path: '/executions/$executionId',
-    getParentRoute: () => PrivateNavbarFlowsFlowIdVVersionRouteRoute,
+const PrivateNavbarAgentsAgentIdInsightsIndexRoute =
+  PrivateNavbarAgentsAgentIdInsightsIndexRouteImport.update({
+    id: '/insights/',
+    path: '/insights/',
+    getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
   } as any)
-const PrivateNavbarFlowsFlowIdVVersionExecutionsExecutionIdReplayRouteRoute =
-  PrivateNavbarFlowsFlowIdVVersionExecutionsExecutionIdReplayRouteRouteImport.update(
+const PrivateNavbarAgentsAgentIdExperimentsIndexRoute =
+  PrivateNavbarAgentsAgentIdExperimentsIndexRouteImport.update({
+    id: '/experiments/',
+    path: '/experiments/',
+    getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
+  } as any)
+const PrivateNavbarAgentsAgentIdCohortsIndexRoute =
+  PrivateNavbarAgentsAgentIdCohortsIndexRouteImport.update({
+    id: '/cohorts/',
+    path: '/cohorts/',
+    getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
+  } as any)
+const PrivateNavbarAgentsAgentIdExperimentsNewRoute =
+  PrivateNavbarAgentsAgentIdExperimentsNewRouteImport.update({
+    id: '/experiments/new',
+    path: '/experiments/new',
+    getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
+  } as any)
+const PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRoute =
+  PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRouteImport.update(
     {
-      id: '/executions/$executionId_/replay',
-      path: '/executions/$executionId/replay',
-      getParentRoute: () => PrivateNavbarFlowsFlowIdVVersionRouteRoute,
+      id: '/investigations/$investigationId',
+      path: '/investigations/$investigationId',
+      getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
     } as any,
   )
+const PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRoute =
+  PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRouteImport.update({
+    id: '/insights/$insightId',
+    path: '/insights/$insightId',
+    getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
+  } as any)
+const PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRoute =
+  PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRouteImport.update({
+    id: '/cohorts/$cohortId',
+    path: '/cohorts/$cohortId',
+    getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
+  } as any)
+const PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdIndexRoute =
+  PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdIndexRouteImport.update(
+    {
+      id: '/',
+      path: '/',
+      getParentRoute: () =>
+        PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRoute,
+    } as any,
+  )
+const PrivateNavbarAgentsAgentIdInsightsInsightIdIndexRoute =
+  PrivateNavbarAgentsAgentIdInsightsInsightIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRoute,
+  } as any)
+const PrivateNavbarAgentsAgentIdCohortsCohortIdIndexRoute =
+  PrivateNavbarAgentsAgentIdCohortsCohortIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRoute,
+  } as any)
+const PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdSummaryRoute =
+  PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdSummaryRouteImport.update(
+    {
+      id: '/summary',
+      path: '/summary',
+      getParentRoute: () =>
+        PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRoute,
+    } as any,
+  )
+const PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdReviewRoute =
+  PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdReviewRouteImport.update(
+    {
+      id: '/review',
+      path: '/review',
+      getParentRoute: () =>
+        PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRoute,
+    } as any,
+  )
+const PrivateNavbarAgentsAgentIdCohortsCohortIdTabRoute =
+  PrivateNavbarAgentsAgentIdCohortsCohortIdTabRouteImport.update({
+    id: '/$tab',
+    path: '/$tab',
+    getParentRoute: () => PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof PrivateIndexRoute
-  '/flows': typeof PrivateNavbarFlowsRouteRouteWithChildren
+  '/survey': typeof PrivateSurveyRoute
+  '/agents': typeof PrivateNavbarAgentsRouteRouteWithChildren
+  '/evaluators': typeof PrivateNavbarEvaluatorsRouteRouteWithChildren
+  '/experiments': typeof PrivateNavbarExperimentsRouteRouteWithChildren
+  '/sessions': typeof PrivateNavbarSessionsRouteRouteWithChildren
   '/settings': typeof PrivateNavbarSettingsRouteRouteWithChildren
-  '/activate-server': typeof publicMeshActivateServerRoute
+  '/workers': typeof PrivateNavbarWorkersRouteRouteWithChildren
   '/activate-user': typeof publicMeshActivateUserRoute
   '/login': typeof publicMeshLoginRoute
-  '/devices/verify': typeof PrivateDevicesVerifyRoute
-  '/flows/$flowId': typeof PrivateNavbarFlowsFlowIdRouteRouteWithChildren
+  '/agents/$agentId': typeof PrivateNavbarAgentsAgentIdRouteRouteWithChildren
+  '/experiments/$experimentId': typeof PrivateNavbarExperimentsExperimentIdRouteRouteWithChildren
+  '/devices/verify': typeof PrivateMeshDevicesVerifyRoute
+  '/evaluators/$evaluatorId': typeof PrivateNavbarEvaluatorsEvaluatorIdRoute
+  '/jobs/$jobId': typeof PrivateNavbarJobsJobIdRoute
+  '/sessions/$sessionId': typeof PrivateNavbarSessionsSessionIdRoute
+  '/sessions/compare': typeof PrivateNavbarSessionsCompareRoute
   '/settings/api-keys': typeof PrivateNavbarSettingsApiKeysRoute
   '/settings/members': typeof PrivateNavbarSettingsMembersRoute
   '/settings/profile': typeof PrivateNavbarSettingsProfileRoute
   '/settings/secrets': typeof PrivateNavbarSettingsSecretsRouteWithChildren
-  '/executions/': typeof PrivateNavbarExecutionsIndexRoute
-  '/flows/': typeof PrivateNavbarFlowsIndexRoute
+  '/workers/$workerId': typeof PrivateNavbarWorkersWorkerIdRoute
+  '/agents/': typeof PrivateNavbarAgentsIndexRoute
+  '/evaluators/': typeof PrivateNavbarEvaluatorsIndexRoute
+  '/experiments/': typeof PrivateNavbarExperimentsIndexRoute
+  '/jobs/': typeof PrivateNavbarJobsIndexRoute
+  '/sessions/': typeof PrivateNavbarSessionsIndexRoute
   '/settings/': typeof PrivateNavbarSettingsIndexRoute
+  '/workers/': typeof PrivateNavbarWorkersIndexRoute
+  '/agents/$agentId/sessions': typeof PrivateNavbarAgentsAgentIdSessionsRoute
+  '/experiments/$experimentId/compare': typeof PrivateNavbarExperimentsExperimentIdCompareRoute
+  '/experiments/$experimentId/run': typeof PrivateNavbarExperimentsExperimentIdRunRoute
   '/settings/secrets/$secretId': typeof PrivateNavbarSettingsSecretsSecretIdRoute
-  '/flows/$flowId/': typeof PrivateNavbarFlowsFlowIdIndexRoute
+  '/agents/$agentId/': typeof PrivateNavbarAgentsAgentIdIndexRoute
+  '/experiments/$experimentId/': typeof PrivateNavbarExperimentsExperimentIdIndexRoute
   '/settings/secrets/': typeof PrivateNavbarSettingsSecretsIndexRoute
-  '/flows/$flowId/executions/$executionId': typeof PrivateNavbarFlowsFlowIdExecutionsExecutionIdRouteRoute
-  '/flows/$flowId/v/$version': typeof PrivateNavbarFlowsFlowIdVVersionTabsRouteRouteWithChildren
-  '/flows/$flowId/v/$version/compare': typeof PrivateNavbarFlowsFlowIdVVersionCompareRoute
-  '/flows/$flowId/v/$version/': typeof PrivateNavbarFlowsFlowIdVVersionIndexRoute
-  '/flows/$flowId/v/$version/executions/$executionId': typeof PrivateNavbarFlowsFlowIdVVersionExecutionsExecutionIdRouteRoute
-  '/flows/$flowId/v/$version/$tab': typeof PrivateNavbarFlowsFlowIdVVersionTabsTabRoute
-  '/flows/$flowId/v/$version/executions/$executionId/replay': typeof PrivateNavbarFlowsFlowIdVVersionExecutionsExecutionIdReplayRouteRoute
+  '/agents/$agentId/cohorts/$cohortId': typeof PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRouteWithChildren
+  '/agents/$agentId/insights/$insightId': typeof PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRouteWithChildren
+  '/agents/$agentId/investigations/$investigationId': typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRouteWithChildren
+  '/agents/$agentId/experiments/new': typeof PrivateNavbarAgentsAgentIdExperimentsNewRoute
+  '/agents/$agentId/cohorts/': typeof PrivateNavbarAgentsAgentIdCohortsIndexRoute
+  '/agents/$agentId/experiments/': typeof PrivateNavbarAgentsAgentIdExperimentsIndexRoute
+  '/agents/$agentId/insights/': typeof PrivateNavbarAgentsAgentIdInsightsIndexRoute
+  '/agents/$agentId/investigations/': typeof PrivateNavbarAgentsAgentIdInvestigationsIndexRoute
+  '/agents/$agentId/cohorts/$cohortId/$tab': typeof PrivateNavbarAgentsAgentIdCohortsCohortIdTabRoute
+  '/agents/$agentId/investigations/$investigationId/review': typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdReviewRoute
+  '/agents/$agentId/investigations/$investigationId/summary': typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdSummaryRoute
+  '/agents/$agentId/cohorts/$cohortId/': typeof PrivateNavbarAgentsAgentIdCohortsCohortIdIndexRoute
+  '/agents/$agentId/insights/$insightId/': typeof PrivateNavbarAgentsAgentIdInsightsInsightIdIndexRoute
+  '/agents/$agentId/investigations/$investigationId/': typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof PrivateIndexRoute
-  '/activate-server': typeof publicMeshActivateServerRoute
+  '/survey': typeof PrivateSurveyRoute
   '/activate-user': typeof publicMeshActivateUserRoute
   '/login': typeof publicMeshLoginRoute
-  '/devices/verify': typeof PrivateDevicesVerifyRoute
+  '/devices/verify': typeof PrivateMeshDevicesVerifyRoute
+  '/evaluators/$evaluatorId': typeof PrivateNavbarEvaluatorsEvaluatorIdRoute
+  '/jobs/$jobId': typeof PrivateNavbarJobsJobIdRoute
+  '/sessions/$sessionId': typeof PrivateNavbarSessionsSessionIdRoute
+  '/sessions/compare': typeof PrivateNavbarSessionsCompareRoute
   '/settings/api-keys': typeof PrivateNavbarSettingsApiKeysRoute
   '/settings/members': typeof PrivateNavbarSettingsMembersRoute
   '/settings/profile': typeof PrivateNavbarSettingsProfileRoute
-  '/executions': typeof PrivateNavbarExecutionsIndexRoute
-  '/flows': typeof PrivateNavbarFlowsIndexRoute
+  '/workers/$workerId': typeof PrivateNavbarWorkersWorkerIdRoute
+  '/agents': typeof PrivateNavbarAgentsIndexRoute
+  '/evaluators': typeof PrivateNavbarEvaluatorsIndexRoute
+  '/experiments': typeof PrivateNavbarExperimentsIndexRoute
+  '/jobs': typeof PrivateNavbarJobsIndexRoute
+  '/sessions': typeof PrivateNavbarSessionsIndexRoute
   '/settings': typeof PrivateNavbarSettingsIndexRoute
+  '/workers': typeof PrivateNavbarWorkersIndexRoute
+  '/agents/$agentId/sessions': typeof PrivateNavbarAgentsAgentIdSessionsRoute
+  '/experiments/$experimentId/compare': typeof PrivateNavbarExperimentsExperimentIdCompareRoute
+  '/experiments/$experimentId/run': typeof PrivateNavbarExperimentsExperimentIdRunRoute
   '/settings/secrets/$secretId': typeof PrivateNavbarSettingsSecretsSecretIdRoute
-  '/flows/$flowId': typeof PrivateNavbarFlowsFlowIdIndexRoute
+  '/agents/$agentId': typeof PrivateNavbarAgentsAgentIdIndexRoute
+  '/experiments/$experimentId': typeof PrivateNavbarExperimentsExperimentIdIndexRoute
   '/settings/secrets': typeof PrivateNavbarSettingsSecretsIndexRoute
-  '/flows/$flowId/executions/$executionId': typeof PrivateNavbarFlowsFlowIdExecutionsExecutionIdRouteRoute
-  '/flows/$flowId/v/$version': typeof PrivateNavbarFlowsFlowIdVVersionIndexRoute
-  '/flows/$flowId/v/$version/compare': typeof PrivateNavbarFlowsFlowIdVVersionCompareRoute
-  '/flows/$flowId/v/$version/executions/$executionId': typeof PrivateNavbarFlowsFlowIdVVersionExecutionsExecutionIdRouteRoute
-  '/flows/$flowId/v/$version/$tab': typeof PrivateNavbarFlowsFlowIdVVersionTabsTabRoute
-  '/flows/$flowId/v/$version/executions/$executionId/replay': typeof PrivateNavbarFlowsFlowIdVVersionExecutionsExecutionIdReplayRouteRoute
+  '/agents/$agentId/experiments/new': typeof PrivateNavbarAgentsAgentIdExperimentsNewRoute
+  '/agents/$agentId/cohorts': typeof PrivateNavbarAgentsAgentIdCohortsIndexRoute
+  '/agents/$agentId/experiments': typeof PrivateNavbarAgentsAgentIdExperimentsIndexRoute
+  '/agents/$agentId/insights': typeof PrivateNavbarAgentsAgentIdInsightsIndexRoute
+  '/agents/$agentId/investigations': typeof PrivateNavbarAgentsAgentIdInvestigationsIndexRoute
+  '/agents/$agentId/cohorts/$cohortId/$tab': typeof PrivateNavbarAgentsAgentIdCohortsCohortIdTabRoute
+  '/agents/$agentId/investigations/$investigationId/review': typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdReviewRoute
+  '/agents/$agentId/investigations/$investigationId/summary': typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdSummaryRoute
+  '/agents/$agentId/cohorts/$cohortId': typeof PrivateNavbarAgentsAgentIdCohortsCohortIdIndexRoute
+  '/agents/$agentId/insights/$insightId': typeof PrivateNavbarAgentsAgentIdInsightsInsightIdIndexRoute
+  '/agents/$agentId/investigations/$investigationId': typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_private': typeof PrivateRouteRouteWithChildren
   '/(public)/_mesh': typeof publicMeshRouteRouteWithChildren
+  '/_private/_mesh': typeof PrivateMeshRouteRouteWithChildren
   '/_private/_navbar': typeof PrivateNavbarRouteRouteWithChildren
+  '/_private/survey': typeof PrivateSurveyRoute
   '/_private/': typeof PrivateIndexRoute
-  '/_private/_navbar/flows': typeof PrivateNavbarFlowsRouteRouteWithChildren
+  '/_private/_navbar/agents': typeof PrivateNavbarAgentsRouteRouteWithChildren
+  '/_private/_navbar/evaluators': typeof PrivateNavbarEvaluatorsRouteRouteWithChildren
+  '/_private/_navbar/experiments': typeof PrivateNavbarExperimentsRouteRouteWithChildren
+  '/_private/_navbar/sessions': typeof PrivateNavbarSessionsRouteRouteWithChildren
   '/_private/_navbar/settings': typeof PrivateNavbarSettingsRouteRouteWithChildren
-  '/(public)/_mesh/activate-server': typeof publicMeshActivateServerRoute
+  '/_private/_navbar/workers': typeof PrivateNavbarWorkersRouteRouteWithChildren
   '/(public)/_mesh/activate-user': typeof publicMeshActivateUserRoute
   '/(public)/_mesh/login': typeof publicMeshLoginRoute
-  '/_private/devices/verify': typeof PrivateDevicesVerifyRoute
-  '/_private/_navbar/flows/$flowId': typeof PrivateNavbarFlowsFlowIdRouteRouteWithChildren
+  '/_private/_navbar/agents/$agentId': typeof PrivateNavbarAgentsAgentIdRouteRouteWithChildren
+  '/_private/_navbar/experiments/$experimentId': typeof PrivateNavbarExperimentsExperimentIdRouteRouteWithChildren
+  '/_private/_mesh/devices/verify': typeof PrivateMeshDevicesVerifyRoute
+  '/_private/_navbar/evaluators/$evaluatorId': typeof PrivateNavbarEvaluatorsEvaluatorIdRoute
+  '/_private/_navbar/jobs/$jobId': typeof PrivateNavbarJobsJobIdRoute
+  '/_private/_navbar/sessions/$sessionId': typeof PrivateNavbarSessionsSessionIdRoute
+  '/_private/_navbar/sessions/compare': typeof PrivateNavbarSessionsCompareRoute
   '/_private/_navbar/settings/api-keys': typeof PrivateNavbarSettingsApiKeysRoute
   '/_private/_navbar/settings/members': typeof PrivateNavbarSettingsMembersRoute
   '/_private/_navbar/settings/profile': typeof PrivateNavbarSettingsProfileRoute
   '/_private/_navbar/settings/secrets': typeof PrivateNavbarSettingsSecretsRouteWithChildren
-  '/_private/_navbar/executions/': typeof PrivateNavbarExecutionsIndexRoute
-  '/_private/_navbar/flows/': typeof PrivateNavbarFlowsIndexRoute
+  '/_private/_navbar/workers/$workerId': typeof PrivateNavbarWorkersWorkerIdRoute
+  '/_private/_navbar/agents/': typeof PrivateNavbarAgentsIndexRoute
+  '/_private/_navbar/evaluators/': typeof PrivateNavbarEvaluatorsIndexRoute
+  '/_private/_navbar/experiments/': typeof PrivateNavbarExperimentsIndexRoute
+  '/_private/_navbar/jobs/': typeof PrivateNavbarJobsIndexRoute
+  '/_private/_navbar/sessions/': typeof PrivateNavbarSessionsIndexRoute
   '/_private/_navbar/settings/': typeof PrivateNavbarSettingsIndexRoute
+  '/_private/_navbar/workers/': typeof PrivateNavbarWorkersIndexRoute
+  '/_private/_navbar/agents/$agentId/sessions': typeof PrivateNavbarAgentsAgentIdSessionsRoute
+  '/_private/_navbar/experiments/$experimentId/compare': typeof PrivateNavbarExperimentsExperimentIdCompareRoute
+  '/_private/_navbar/experiments/$experimentId/run': typeof PrivateNavbarExperimentsExperimentIdRunRoute
   '/_private/_navbar/settings/secrets/$secretId': typeof PrivateNavbarSettingsSecretsSecretIdRoute
-  '/_private/_navbar/flows/$flowId/': typeof PrivateNavbarFlowsFlowIdIndexRoute
+  '/_private/_navbar/agents/$agentId/': typeof PrivateNavbarAgentsAgentIdIndexRoute
+  '/_private/_navbar/experiments/$experimentId/': typeof PrivateNavbarExperimentsExperimentIdIndexRoute
   '/_private/_navbar/settings/secrets/': typeof PrivateNavbarSettingsSecretsIndexRoute
-  '/_private/_navbar/flows/$flowId/executions/$executionId': typeof PrivateNavbarFlowsFlowIdExecutionsExecutionIdRouteRoute
-  '/_private/_navbar/flows/$flowId/v/$version': typeof PrivateNavbarFlowsFlowIdVVersionRouteRouteWithChildren
-  '/_private/_navbar/flows/$flowId/v/$version/_tabs': typeof PrivateNavbarFlowsFlowIdVVersionTabsRouteRouteWithChildren
-  '/_private/_navbar/flows/$flowId/v/$version/compare': typeof PrivateNavbarFlowsFlowIdVVersionCompareRoute
-  '/_private/_navbar/flows/$flowId/v/$version/': typeof PrivateNavbarFlowsFlowIdVVersionIndexRoute
-  '/_private/_navbar/flows/$flowId/v/$version/executions/$executionId': typeof PrivateNavbarFlowsFlowIdVVersionExecutionsExecutionIdRouteRoute
-  '/_private/_navbar/flows/$flowId/v/$version/_tabs/$tab': typeof PrivateNavbarFlowsFlowIdVVersionTabsTabRoute
-  '/_private/_navbar/flows/$flowId/v/$version/executions/$executionId_/replay': typeof PrivateNavbarFlowsFlowIdVVersionExecutionsExecutionIdReplayRouteRoute
+  '/_private/_navbar/agents/$agentId/cohorts/$cohortId': typeof PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRouteWithChildren
+  '/_private/_navbar/agents/$agentId/insights/$insightId': typeof PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRouteWithChildren
+  '/_private/_navbar/agents/$agentId/investigations/$investigationId': typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRouteWithChildren
+  '/_private/_navbar/agents/$agentId/experiments/new': typeof PrivateNavbarAgentsAgentIdExperimentsNewRoute
+  '/_private/_navbar/agents/$agentId/cohorts/': typeof PrivateNavbarAgentsAgentIdCohortsIndexRoute
+  '/_private/_navbar/agents/$agentId/experiments/': typeof PrivateNavbarAgentsAgentIdExperimentsIndexRoute
+  '/_private/_navbar/agents/$agentId/insights/': typeof PrivateNavbarAgentsAgentIdInsightsIndexRoute
+  '/_private/_navbar/agents/$agentId/investigations/': typeof PrivateNavbarAgentsAgentIdInvestigationsIndexRoute
+  '/_private/_navbar/agents/$agentId/cohorts/$cohortId/$tab': typeof PrivateNavbarAgentsAgentIdCohortsCohortIdTabRoute
+  '/_private/_navbar/agents/$agentId/investigations/$investigationId/review': typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdReviewRoute
+  '/_private/_navbar/agents/$agentId/investigations/$investigationId/summary': typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdSummaryRoute
+  '/_private/_navbar/agents/$agentId/cohorts/$cohortId/': typeof PrivateNavbarAgentsAgentIdCohortsCohortIdIndexRoute
+  '/_private/_navbar/agents/$agentId/insights/$insightId/': typeof PrivateNavbarAgentsAgentIdInsightsInsightIdIndexRoute
+  '/_private/_navbar/agents/$agentId/investigations/$investigationId/': typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/flows'
+    | '/survey'
+    | '/agents'
+    | '/evaluators'
+    | '/experiments'
+    | '/sessions'
     | '/settings'
-    | '/activate-server'
+    | '/workers'
     | '/activate-user'
     | '/login'
+    | '/agents/$agentId'
+    | '/experiments/$experimentId'
     | '/devices/verify'
-    | '/flows/$flowId'
+    | '/evaluators/$evaluatorId'
+    | '/jobs/$jobId'
+    | '/sessions/$sessionId'
+    | '/sessions/compare'
     | '/settings/api-keys'
     | '/settings/members'
     | '/settings/profile'
     | '/settings/secrets'
-    | '/executions/'
-    | '/flows/'
+    | '/workers/$workerId'
+    | '/agents/'
+    | '/evaluators/'
+    | '/experiments/'
+    | '/jobs/'
+    | '/sessions/'
     | '/settings/'
+    | '/workers/'
+    | '/agents/$agentId/sessions'
+    | '/experiments/$experimentId/compare'
+    | '/experiments/$experimentId/run'
     | '/settings/secrets/$secretId'
-    | '/flows/$flowId/'
+    | '/agents/$agentId/'
+    | '/experiments/$experimentId/'
     | '/settings/secrets/'
-    | '/flows/$flowId/executions/$executionId'
-    | '/flows/$flowId/v/$version'
-    | '/flows/$flowId/v/$version/compare'
-    | '/flows/$flowId/v/$version/'
-    | '/flows/$flowId/v/$version/executions/$executionId'
-    | '/flows/$flowId/v/$version/$tab'
-    | '/flows/$flowId/v/$version/executions/$executionId/replay'
+    | '/agents/$agentId/cohorts/$cohortId'
+    | '/agents/$agentId/insights/$insightId'
+    | '/agents/$agentId/investigations/$investigationId'
+    | '/agents/$agentId/experiments/new'
+    | '/agents/$agentId/cohorts/'
+    | '/agents/$agentId/experiments/'
+    | '/agents/$agentId/insights/'
+    | '/agents/$agentId/investigations/'
+    | '/agents/$agentId/cohorts/$cohortId/$tab'
+    | '/agents/$agentId/investigations/$investigationId/review'
+    | '/agents/$agentId/investigations/$investigationId/summary'
+    | '/agents/$agentId/cohorts/$cohortId/'
+    | '/agents/$agentId/insights/$insightId/'
+    | '/agents/$agentId/investigations/$investigationId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/activate-server'
+    | '/survey'
     | '/activate-user'
     | '/login'
     | '/devices/verify'
+    | '/evaluators/$evaluatorId'
+    | '/jobs/$jobId'
+    | '/sessions/$sessionId'
+    | '/sessions/compare'
     | '/settings/api-keys'
     | '/settings/members'
     | '/settings/profile'
-    | '/executions'
-    | '/flows'
+    | '/workers/$workerId'
+    | '/agents'
+    | '/evaluators'
+    | '/experiments'
+    | '/jobs'
+    | '/sessions'
     | '/settings'
+    | '/workers'
+    | '/agents/$agentId/sessions'
+    | '/experiments/$experimentId/compare'
+    | '/experiments/$experimentId/run'
     | '/settings/secrets/$secretId'
-    | '/flows/$flowId'
+    | '/agents/$agentId'
+    | '/experiments/$experimentId'
     | '/settings/secrets'
-    | '/flows/$flowId/executions/$executionId'
-    | '/flows/$flowId/v/$version'
-    | '/flows/$flowId/v/$version/compare'
-    | '/flows/$flowId/v/$version/executions/$executionId'
-    | '/flows/$flowId/v/$version/$tab'
-    | '/flows/$flowId/v/$version/executions/$executionId/replay'
+    | '/agents/$agentId/experiments/new'
+    | '/agents/$agentId/cohorts'
+    | '/agents/$agentId/experiments'
+    | '/agents/$agentId/insights'
+    | '/agents/$agentId/investigations'
+    | '/agents/$agentId/cohorts/$cohortId/$tab'
+    | '/agents/$agentId/investigations/$investigationId/review'
+    | '/agents/$agentId/investigations/$investigationId/summary'
+    | '/agents/$agentId/cohorts/$cohortId'
+    | '/agents/$agentId/insights/$insightId'
+    | '/agents/$agentId/investigations/$investigationId'
   id:
     | '__root__'
     | '/_private'
     | '/(public)/_mesh'
+    | '/_private/_mesh'
     | '/_private/_navbar'
+    | '/_private/survey'
     | '/_private/'
-    | '/_private/_navbar/flows'
+    | '/_private/_navbar/agents'
+    | '/_private/_navbar/evaluators'
+    | '/_private/_navbar/experiments'
+    | '/_private/_navbar/sessions'
     | '/_private/_navbar/settings'
-    | '/(public)/_mesh/activate-server'
+    | '/_private/_navbar/workers'
     | '/(public)/_mesh/activate-user'
     | '/(public)/_mesh/login'
-    | '/_private/devices/verify'
-    | '/_private/_navbar/flows/$flowId'
+    | '/_private/_navbar/agents/$agentId'
+    | '/_private/_navbar/experiments/$experimentId'
+    | '/_private/_mesh/devices/verify'
+    | '/_private/_navbar/evaluators/$evaluatorId'
+    | '/_private/_navbar/jobs/$jobId'
+    | '/_private/_navbar/sessions/$sessionId'
+    | '/_private/_navbar/sessions/compare'
     | '/_private/_navbar/settings/api-keys'
     | '/_private/_navbar/settings/members'
     | '/_private/_navbar/settings/profile'
     | '/_private/_navbar/settings/secrets'
-    | '/_private/_navbar/executions/'
-    | '/_private/_navbar/flows/'
+    | '/_private/_navbar/workers/$workerId'
+    | '/_private/_navbar/agents/'
+    | '/_private/_navbar/evaluators/'
+    | '/_private/_navbar/experiments/'
+    | '/_private/_navbar/jobs/'
+    | '/_private/_navbar/sessions/'
     | '/_private/_navbar/settings/'
+    | '/_private/_navbar/workers/'
+    | '/_private/_navbar/agents/$agentId/sessions'
+    | '/_private/_navbar/experiments/$experimentId/compare'
+    | '/_private/_navbar/experiments/$experimentId/run'
     | '/_private/_navbar/settings/secrets/$secretId'
-    | '/_private/_navbar/flows/$flowId/'
+    | '/_private/_navbar/agents/$agentId/'
+    | '/_private/_navbar/experiments/$experimentId/'
     | '/_private/_navbar/settings/secrets/'
-    | '/_private/_navbar/flows/$flowId/executions/$executionId'
-    | '/_private/_navbar/flows/$flowId/v/$version'
-    | '/_private/_navbar/flows/$flowId/v/$version/_tabs'
-    | '/_private/_navbar/flows/$flowId/v/$version/compare'
-    | '/_private/_navbar/flows/$flowId/v/$version/'
-    | '/_private/_navbar/flows/$flowId/v/$version/executions/$executionId'
-    | '/_private/_navbar/flows/$flowId/v/$version/_tabs/$tab'
-    | '/_private/_navbar/flows/$flowId/v/$version/executions/$executionId_/replay'
+    | '/_private/_navbar/agents/$agentId/cohorts/$cohortId'
+    | '/_private/_navbar/agents/$agentId/insights/$insightId'
+    | '/_private/_navbar/agents/$agentId/investigations/$investigationId'
+    | '/_private/_navbar/agents/$agentId/experiments/new'
+    | '/_private/_navbar/agents/$agentId/cohorts/'
+    | '/_private/_navbar/agents/$agentId/experiments/'
+    | '/_private/_navbar/agents/$agentId/insights/'
+    | '/_private/_navbar/agents/$agentId/investigations/'
+    | '/_private/_navbar/agents/$agentId/cohorts/$cohortId/$tab'
+    | '/_private/_navbar/agents/$agentId/investigations/$investigationId/review'
+    | '/_private/_navbar/agents/$agentId/investigations/$investigationId/summary'
+    | '/_private/_navbar/agents/$agentId/cohorts/$cohortId/'
+    | '/_private/_navbar/agents/$agentId/insights/$insightId/'
+    | '/_private/_navbar/agents/$agentId/investigations/$investigationId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -388,11 +707,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateIndexRouteImport
       parentRoute: typeof PrivateRouteRoute
     }
+    '/_private/survey': {
+      id: '/_private/survey'
+      path: '/survey'
+      fullPath: '/survey'
+      preLoaderRoute: typeof PrivateSurveyRouteImport
+      parentRoute: typeof PrivateRouteRoute
+    }
     '/_private/_navbar': {
       id: '/_private/_navbar'
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof PrivateNavbarRouteRouteImport
+      parentRoute: typeof PrivateRouteRoute
+    }
+    '/_private/_mesh': {
+      id: '/_private/_mesh'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof PrivateMeshRouteRouteImport
       parentRoute: typeof PrivateRouteRoute
     }
     '/(public)/_mesh': {
@@ -401,13 +734,6 @@ declare module '@tanstack/react-router' {
       fullPath: ''
       preLoaderRoute: typeof publicMeshRouteRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/_private/devices/verify': {
-      id: '/_private/devices/verify'
-      path: '/devices/verify'
-      fullPath: '/devices/verify'
-      preLoaderRoute: typeof PrivateDevicesVerifyRouteImport
-      parentRoute: typeof PrivateRouteRoute
     }
     '/(public)/_mesh/login': {
       id: '/(public)/_mesh/login'
@@ -423,12 +749,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof publicMeshActivateUserRouteImport
       parentRoute: typeof publicMeshRouteRoute
     }
-    '/(public)/_mesh/activate-server': {
-      id: '/(public)/_mesh/activate-server'
-      path: '/activate-server'
-      fullPath: '/activate-server'
-      preLoaderRoute: typeof publicMeshActivateServerRouteImport
-      parentRoute: typeof publicMeshRouteRoute
+    '/_private/_navbar/workers': {
+      id: '/_private/_navbar/workers'
+      path: '/workers'
+      fullPath: '/workers'
+      preLoaderRoute: typeof PrivateNavbarWorkersRouteRouteImport
+      parentRoute: typeof PrivateNavbarRouteRoute
     }
     '/_private/_navbar/settings': {
       id: '/_private/_navbar/settings'
@@ -437,12 +763,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateNavbarSettingsRouteRouteImport
       parentRoute: typeof PrivateNavbarRouteRoute
     }
-    '/_private/_navbar/flows': {
-      id: '/_private/_navbar/flows'
-      path: '/flows'
-      fullPath: '/flows'
-      preLoaderRoute: typeof PrivateNavbarFlowsRouteRouteImport
+    '/_private/_navbar/sessions': {
+      id: '/_private/_navbar/sessions'
+      path: '/sessions'
+      fullPath: '/sessions'
+      preLoaderRoute: typeof PrivateNavbarSessionsRouteRouteImport
       parentRoute: typeof PrivateNavbarRouteRoute
+    }
+    '/_private/_navbar/experiments': {
+      id: '/_private/_navbar/experiments'
+      path: '/experiments'
+      fullPath: '/experiments'
+      preLoaderRoute: typeof PrivateNavbarExperimentsRouteRouteImport
+      parentRoute: typeof PrivateNavbarRouteRoute
+    }
+    '/_private/_navbar/evaluators': {
+      id: '/_private/_navbar/evaluators'
+      path: '/evaluators'
+      fullPath: '/evaluators'
+      preLoaderRoute: typeof PrivateNavbarEvaluatorsRouteRouteImport
+      parentRoute: typeof PrivateNavbarRouteRoute
+    }
+    '/_private/_navbar/agents': {
+      id: '/_private/_navbar/agents'
+      path: '/agents'
+      fullPath: '/agents'
+      preLoaderRoute: typeof PrivateNavbarAgentsRouteRouteImport
+      parentRoute: typeof PrivateNavbarRouteRoute
+    }
+    '/_private/_navbar/workers/': {
+      id: '/_private/_navbar/workers/'
+      path: '/'
+      fullPath: '/workers/'
+      preLoaderRoute: typeof PrivateNavbarWorkersIndexRouteImport
+      parentRoute: typeof PrivateNavbarWorkersRouteRoute
     }
     '/_private/_navbar/settings/': {
       id: '/_private/_navbar/settings/'
@@ -451,19 +805,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateNavbarSettingsIndexRouteImport
       parentRoute: typeof PrivateNavbarSettingsRouteRoute
     }
-    '/_private/_navbar/flows/': {
-      id: '/_private/_navbar/flows/'
+    '/_private/_navbar/sessions/': {
+      id: '/_private/_navbar/sessions/'
       path: '/'
-      fullPath: '/flows/'
-      preLoaderRoute: typeof PrivateNavbarFlowsIndexRouteImport
-      parentRoute: typeof PrivateNavbarFlowsRouteRoute
+      fullPath: '/sessions/'
+      preLoaderRoute: typeof PrivateNavbarSessionsIndexRouteImport
+      parentRoute: typeof PrivateNavbarSessionsRouteRoute
     }
-    '/_private/_navbar/executions/': {
-      id: '/_private/_navbar/executions/'
-      path: '/executions'
-      fullPath: '/executions/'
-      preLoaderRoute: typeof PrivateNavbarExecutionsIndexRouteImport
+    '/_private/_navbar/jobs/': {
+      id: '/_private/_navbar/jobs/'
+      path: '/jobs'
+      fullPath: '/jobs/'
+      preLoaderRoute: typeof PrivateNavbarJobsIndexRouteImport
       parentRoute: typeof PrivateNavbarRouteRoute
+    }
+    '/_private/_navbar/experiments/': {
+      id: '/_private/_navbar/experiments/'
+      path: '/'
+      fullPath: '/experiments/'
+      preLoaderRoute: typeof PrivateNavbarExperimentsIndexRouteImport
+      parentRoute: typeof PrivateNavbarExperimentsRouteRoute
+    }
+    '/_private/_navbar/evaluators/': {
+      id: '/_private/_navbar/evaluators/'
+      path: '/'
+      fullPath: '/evaluators/'
+      preLoaderRoute: typeof PrivateNavbarEvaluatorsIndexRouteImport
+      parentRoute: typeof PrivateNavbarEvaluatorsRouteRoute
+    }
+    '/_private/_navbar/agents/': {
+      id: '/_private/_navbar/agents/'
+      path: '/'
+      fullPath: '/agents/'
+      preLoaderRoute: typeof PrivateNavbarAgentsIndexRouteImport
+      parentRoute: typeof PrivateNavbarAgentsRouteRoute
+    }
+    '/_private/_navbar/workers/$workerId': {
+      id: '/_private/_navbar/workers/$workerId'
+      path: '/$workerId'
+      fullPath: '/workers/$workerId'
+      preLoaderRoute: typeof PrivateNavbarWorkersWorkerIdRouteImport
+      parentRoute: typeof PrivateNavbarWorkersRouteRoute
     }
     '/_private/_navbar/settings/secrets': {
       id: '/_private/_navbar/settings/secrets'
@@ -493,12 +875,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateNavbarSettingsApiKeysRouteImport
       parentRoute: typeof PrivateNavbarSettingsRouteRoute
     }
-    '/_private/_navbar/flows/$flowId': {
-      id: '/_private/_navbar/flows/$flowId'
-      path: '/$flowId'
-      fullPath: '/flows/$flowId'
-      preLoaderRoute: typeof PrivateNavbarFlowsFlowIdRouteRouteImport
-      parentRoute: typeof PrivateNavbarFlowsRouteRoute
+    '/_private/_navbar/sessions/compare': {
+      id: '/_private/_navbar/sessions/compare'
+      path: '/compare'
+      fullPath: '/sessions/compare'
+      preLoaderRoute: typeof PrivateNavbarSessionsCompareRouteImport
+      parentRoute: typeof PrivateNavbarSessionsRouteRoute
+    }
+    '/_private/_navbar/sessions/$sessionId': {
+      id: '/_private/_navbar/sessions/$sessionId'
+      path: '/$sessionId'
+      fullPath: '/sessions/$sessionId'
+      preLoaderRoute: typeof PrivateNavbarSessionsSessionIdRouteImport
+      parentRoute: typeof PrivateNavbarSessionsRouteRoute
+    }
+    '/_private/_navbar/jobs/$jobId': {
+      id: '/_private/_navbar/jobs/$jobId'
+      path: '/jobs/$jobId'
+      fullPath: '/jobs/$jobId'
+      preLoaderRoute: typeof PrivateNavbarJobsJobIdRouteImport
+      parentRoute: typeof PrivateNavbarRouteRoute
+    }
+    '/_private/_navbar/evaluators/$evaluatorId': {
+      id: '/_private/_navbar/evaluators/$evaluatorId'
+      path: '/$evaluatorId'
+      fullPath: '/evaluators/$evaluatorId'
+      preLoaderRoute: typeof PrivateNavbarEvaluatorsEvaluatorIdRouteImport
+      parentRoute: typeof PrivateNavbarEvaluatorsRouteRoute
+    }
+    '/_private/_mesh/devices/verify': {
+      id: '/_private/_mesh/devices/verify'
+      path: '/devices/verify'
+      fullPath: '/devices/verify'
+      preLoaderRoute: typeof PrivateMeshDevicesVerifyRouteImport
+      parentRoute: typeof PrivateMeshRouteRoute
+    }
+    '/_private/_navbar/experiments/$experimentId': {
+      id: '/_private/_navbar/experiments/$experimentId'
+      path: '/$experimentId'
+      fullPath: '/experiments/$experimentId'
+      preLoaderRoute: typeof PrivateNavbarExperimentsExperimentIdRouteRouteImport
+      parentRoute: typeof PrivateNavbarExperimentsRouteRoute
+    }
+    '/_private/_navbar/agents/$agentId': {
+      id: '/_private/_navbar/agents/$agentId'
+      path: '/$agentId'
+      fullPath: '/agents/$agentId'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdRouteRouteImport
+      parentRoute: typeof PrivateNavbarAgentsRouteRoute
     }
     '/_private/_navbar/settings/secrets/': {
       id: '/_private/_navbar/settings/secrets/'
@@ -507,12 +931,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateNavbarSettingsSecretsIndexRouteImport
       parentRoute: typeof PrivateNavbarSettingsSecretsRoute
     }
-    '/_private/_navbar/flows/$flowId/': {
-      id: '/_private/_navbar/flows/$flowId/'
+    '/_private/_navbar/experiments/$experimentId/': {
+      id: '/_private/_navbar/experiments/$experimentId/'
       path: '/'
-      fullPath: '/flows/$flowId/'
-      preLoaderRoute: typeof PrivateNavbarFlowsFlowIdIndexRouteImport
-      parentRoute: typeof PrivateNavbarFlowsFlowIdRouteRoute
+      fullPath: '/experiments/$experimentId/'
+      preLoaderRoute: typeof PrivateNavbarExperimentsExperimentIdIndexRouteImport
+      parentRoute: typeof PrivateNavbarExperimentsExperimentIdRouteRoute
+    }
+    '/_private/_navbar/agents/$agentId/': {
+      id: '/_private/_navbar/agents/$agentId/'
+      path: '/'
+      fullPath: '/agents/$agentId/'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdIndexRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
     }
     '/_private/_navbar/settings/secrets/$secretId': {
       id: '/_private/_navbar/settings/secrets/$secretId'
@@ -521,142 +952,322 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateNavbarSettingsSecretsSecretIdRouteImport
       parentRoute: typeof PrivateNavbarSettingsSecretsRoute
     }
-    '/_private/_navbar/flows/$flowId/v/$version': {
-      id: '/_private/_navbar/flows/$flowId/v/$version'
-      path: '/v/$version'
-      fullPath: '/flows/$flowId/v/$version'
-      preLoaderRoute: typeof PrivateNavbarFlowsFlowIdVVersionRouteRouteImport
-      parentRoute: typeof PrivateNavbarFlowsFlowIdRouteRoute
+    '/_private/_navbar/experiments/$experimentId/run': {
+      id: '/_private/_navbar/experiments/$experimentId/run'
+      path: '/run'
+      fullPath: '/experiments/$experimentId/run'
+      preLoaderRoute: typeof PrivateNavbarExperimentsExperimentIdRunRouteImport
+      parentRoute: typeof PrivateNavbarExperimentsExperimentIdRouteRoute
     }
-    '/_private/_navbar/flows/$flowId/executions/$executionId': {
-      id: '/_private/_navbar/flows/$flowId/executions/$executionId'
-      path: '/executions/$executionId'
-      fullPath: '/flows/$flowId/executions/$executionId'
-      preLoaderRoute: typeof PrivateNavbarFlowsFlowIdExecutionsExecutionIdRouteRouteImport
-      parentRoute: typeof PrivateNavbarFlowsFlowIdRouteRoute
-    }
-    '/_private/_navbar/flows/$flowId/v/$version/': {
-      id: '/_private/_navbar/flows/$flowId/v/$version/'
-      path: '/'
-      fullPath: '/flows/$flowId/v/$version/'
-      preLoaderRoute: typeof PrivateNavbarFlowsFlowIdVVersionIndexRouteImport
-      parentRoute: typeof PrivateNavbarFlowsFlowIdVVersionRouteRoute
-    }
-    '/_private/_navbar/flows/$flowId/v/$version/compare': {
-      id: '/_private/_navbar/flows/$flowId/v/$version/compare'
+    '/_private/_navbar/experiments/$experimentId/compare': {
+      id: '/_private/_navbar/experiments/$experimentId/compare'
       path: '/compare'
-      fullPath: '/flows/$flowId/v/$version/compare'
-      preLoaderRoute: typeof PrivateNavbarFlowsFlowIdVVersionCompareRouteImport
-      parentRoute: typeof PrivateNavbarFlowsFlowIdVVersionRouteRoute
+      fullPath: '/experiments/$experimentId/compare'
+      preLoaderRoute: typeof PrivateNavbarExperimentsExperimentIdCompareRouteImport
+      parentRoute: typeof PrivateNavbarExperimentsExperimentIdRouteRoute
     }
-    '/_private/_navbar/flows/$flowId/v/$version/_tabs': {
-      id: '/_private/_navbar/flows/$flowId/v/$version/_tabs'
-      path: ''
-      fullPath: '/flows/$flowId/v/$version'
-      preLoaderRoute: typeof PrivateNavbarFlowsFlowIdVVersionTabsRouteRouteImport
-      parentRoute: typeof PrivateNavbarFlowsFlowIdVVersionRouteRoute
+    '/_private/_navbar/agents/$agentId/sessions': {
+      id: '/_private/_navbar/agents/$agentId/sessions'
+      path: '/sessions'
+      fullPath: '/agents/$agentId/sessions'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdSessionsRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
     }
-    '/_private/_navbar/flows/$flowId/v/$version/_tabs/$tab': {
-      id: '/_private/_navbar/flows/$flowId/v/$version/_tabs/$tab'
+    '/_private/_navbar/agents/$agentId/investigations/': {
+      id: '/_private/_navbar/agents/$agentId/investigations/'
+      path: '/investigations'
+      fullPath: '/agents/$agentId/investigations/'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsIndexRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
+    }
+    '/_private/_navbar/agents/$agentId/insights/': {
+      id: '/_private/_navbar/agents/$agentId/insights/'
+      path: '/insights'
+      fullPath: '/agents/$agentId/insights/'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInsightsIndexRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
+    }
+    '/_private/_navbar/agents/$agentId/experiments/': {
+      id: '/_private/_navbar/agents/$agentId/experiments/'
+      path: '/experiments'
+      fullPath: '/agents/$agentId/experiments/'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdExperimentsIndexRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
+    }
+    '/_private/_navbar/agents/$agentId/cohorts/': {
+      id: '/_private/_navbar/agents/$agentId/cohorts/'
+      path: '/cohorts'
+      fullPath: '/agents/$agentId/cohorts/'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdCohortsIndexRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
+    }
+    '/_private/_navbar/agents/$agentId/experiments/new': {
+      id: '/_private/_navbar/agents/$agentId/experiments/new'
+      path: '/experiments/new'
+      fullPath: '/agents/$agentId/experiments/new'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdExperimentsNewRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
+    }
+    '/_private/_navbar/agents/$agentId/investigations/$investigationId': {
+      id: '/_private/_navbar/agents/$agentId/investigations/$investigationId'
+      path: '/investigations/$investigationId'
+      fullPath: '/agents/$agentId/investigations/$investigationId'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
+    }
+    '/_private/_navbar/agents/$agentId/insights/$insightId': {
+      id: '/_private/_navbar/agents/$agentId/insights/$insightId'
+      path: '/insights/$insightId'
+      fullPath: '/agents/$agentId/insights/$insightId'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
+    }
+    '/_private/_navbar/agents/$agentId/cohorts/$cohortId': {
+      id: '/_private/_navbar/agents/$agentId/cohorts/$cohortId'
+      path: '/cohorts/$cohortId'
+      fullPath: '/agents/$agentId/cohorts/$cohortId'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
+    }
+    '/_private/_navbar/agents/$agentId/investigations/$investigationId/': {
+      id: '/_private/_navbar/agents/$agentId/investigations/$investigationId/'
+      path: '/'
+      fullPath: '/agents/$agentId/investigations/$investigationId/'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdIndexRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRoute
+    }
+    '/_private/_navbar/agents/$agentId/insights/$insightId/': {
+      id: '/_private/_navbar/agents/$agentId/insights/$insightId/'
+      path: '/'
+      fullPath: '/agents/$agentId/insights/$insightId/'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInsightsInsightIdIndexRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRoute
+    }
+    '/_private/_navbar/agents/$agentId/cohorts/$cohortId/': {
+      id: '/_private/_navbar/agents/$agentId/cohorts/$cohortId/'
+      path: '/'
+      fullPath: '/agents/$agentId/cohorts/$cohortId/'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdCohortsCohortIdIndexRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRoute
+    }
+    '/_private/_navbar/agents/$agentId/investigations/$investigationId/summary': {
+      id: '/_private/_navbar/agents/$agentId/investigations/$investigationId/summary'
+      path: '/summary'
+      fullPath: '/agents/$agentId/investigations/$investigationId/summary'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdSummaryRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRoute
+    }
+    '/_private/_navbar/agents/$agentId/investigations/$investigationId/review': {
+      id: '/_private/_navbar/agents/$agentId/investigations/$investigationId/review'
+      path: '/review'
+      fullPath: '/agents/$agentId/investigations/$investigationId/review'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdReviewRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRoute
+    }
+    '/_private/_navbar/agents/$agentId/cohorts/$cohortId/$tab': {
+      id: '/_private/_navbar/agents/$agentId/cohorts/$cohortId/$tab'
       path: '/$tab'
-      fullPath: '/flows/$flowId/v/$version/$tab'
-      preLoaderRoute: typeof PrivateNavbarFlowsFlowIdVVersionTabsTabRouteImport
-      parentRoute: typeof PrivateNavbarFlowsFlowIdVVersionTabsRouteRoute
-    }
-    '/_private/_navbar/flows/$flowId/v/$version/executions/$executionId': {
-      id: '/_private/_navbar/flows/$flowId/v/$version/executions/$executionId'
-      path: '/executions/$executionId'
-      fullPath: '/flows/$flowId/v/$version/executions/$executionId'
-      preLoaderRoute: typeof PrivateNavbarFlowsFlowIdVVersionExecutionsExecutionIdRouteRouteImport
-      parentRoute: typeof PrivateNavbarFlowsFlowIdVVersionRouteRoute
-    }
-    '/_private/_navbar/flows/$flowId/v/$version/executions/$executionId_/replay': {
-      id: '/_private/_navbar/flows/$flowId/v/$version/executions/$executionId_/replay'
-      path: '/executions/$executionId/replay'
-      fullPath: '/flows/$flowId/v/$version/executions/$executionId/replay'
-      preLoaderRoute: typeof PrivateNavbarFlowsFlowIdVVersionExecutionsExecutionIdReplayRouteRouteImport
-      parentRoute: typeof PrivateNavbarFlowsFlowIdVVersionRouteRoute
+      fullPath: '/agents/$agentId/cohorts/$cohortId/$tab'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdCohortsCohortIdTabRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRoute
     }
   }
 }
 
-interface PrivateNavbarFlowsFlowIdVVersionTabsRouteRouteChildren {
-  PrivateNavbarFlowsFlowIdVVersionTabsTabRoute: typeof PrivateNavbarFlowsFlowIdVVersionTabsTabRoute
+interface PrivateMeshRouteRouteChildren {
+  PrivateMeshDevicesVerifyRoute: typeof PrivateMeshDevicesVerifyRoute
 }
 
-const PrivateNavbarFlowsFlowIdVVersionTabsRouteRouteChildren: PrivateNavbarFlowsFlowIdVVersionTabsRouteRouteChildren =
+const PrivateMeshRouteRouteChildren: PrivateMeshRouteRouteChildren = {
+  PrivateMeshDevicesVerifyRoute: PrivateMeshDevicesVerifyRoute,
+}
+
+const PrivateMeshRouteRouteWithChildren =
+  PrivateMeshRouteRoute._addFileChildren(PrivateMeshRouteRouteChildren)
+
+interface PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRouteChildren {
+  PrivateNavbarAgentsAgentIdCohortsCohortIdTabRoute: typeof PrivateNavbarAgentsAgentIdCohortsCohortIdTabRoute
+  PrivateNavbarAgentsAgentIdCohortsCohortIdIndexRoute: typeof PrivateNavbarAgentsAgentIdCohortsCohortIdIndexRoute
+}
+
+const PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRouteChildren: PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRouteChildren =
   {
-    PrivateNavbarFlowsFlowIdVVersionTabsTabRoute:
-      PrivateNavbarFlowsFlowIdVVersionTabsTabRoute,
+    PrivateNavbarAgentsAgentIdCohortsCohortIdTabRoute:
+      PrivateNavbarAgentsAgentIdCohortsCohortIdTabRoute,
+    PrivateNavbarAgentsAgentIdCohortsCohortIdIndexRoute:
+      PrivateNavbarAgentsAgentIdCohortsCohortIdIndexRoute,
   }
 
-const PrivateNavbarFlowsFlowIdVVersionTabsRouteRouteWithChildren =
-  PrivateNavbarFlowsFlowIdVVersionTabsRouteRoute._addFileChildren(
-    PrivateNavbarFlowsFlowIdVVersionTabsRouteRouteChildren,
+const PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRouteWithChildren =
+  PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRoute._addFileChildren(
+    PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRouteChildren,
   )
 
-interface PrivateNavbarFlowsFlowIdVVersionRouteRouteChildren {
-  PrivateNavbarFlowsFlowIdVVersionTabsRouteRoute: typeof PrivateNavbarFlowsFlowIdVVersionTabsRouteRouteWithChildren
-  PrivateNavbarFlowsFlowIdVVersionCompareRoute: typeof PrivateNavbarFlowsFlowIdVVersionCompareRoute
-  PrivateNavbarFlowsFlowIdVVersionIndexRoute: typeof PrivateNavbarFlowsFlowIdVVersionIndexRoute
-  PrivateNavbarFlowsFlowIdVVersionExecutionsExecutionIdRouteRoute: typeof PrivateNavbarFlowsFlowIdVVersionExecutionsExecutionIdRouteRoute
-  PrivateNavbarFlowsFlowIdVVersionExecutionsExecutionIdReplayRouteRoute: typeof PrivateNavbarFlowsFlowIdVVersionExecutionsExecutionIdReplayRouteRoute
+interface PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRouteChildren {
+  PrivateNavbarAgentsAgentIdInsightsInsightIdIndexRoute: typeof PrivateNavbarAgentsAgentIdInsightsInsightIdIndexRoute
 }
 
-const PrivateNavbarFlowsFlowIdVVersionRouteRouteChildren: PrivateNavbarFlowsFlowIdVVersionRouteRouteChildren =
+const PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRouteChildren: PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRouteChildren =
   {
-    PrivateNavbarFlowsFlowIdVVersionTabsRouteRoute:
-      PrivateNavbarFlowsFlowIdVVersionTabsRouteRouteWithChildren,
-    PrivateNavbarFlowsFlowIdVVersionCompareRoute:
-      PrivateNavbarFlowsFlowIdVVersionCompareRoute,
-    PrivateNavbarFlowsFlowIdVVersionIndexRoute:
-      PrivateNavbarFlowsFlowIdVVersionIndexRoute,
-    PrivateNavbarFlowsFlowIdVVersionExecutionsExecutionIdRouteRoute:
-      PrivateNavbarFlowsFlowIdVVersionExecutionsExecutionIdRouteRoute,
-    PrivateNavbarFlowsFlowIdVVersionExecutionsExecutionIdReplayRouteRoute:
-      PrivateNavbarFlowsFlowIdVVersionExecutionsExecutionIdReplayRouteRoute,
+    PrivateNavbarAgentsAgentIdInsightsInsightIdIndexRoute:
+      PrivateNavbarAgentsAgentIdInsightsInsightIdIndexRoute,
   }
 
-const PrivateNavbarFlowsFlowIdVVersionRouteRouteWithChildren =
-  PrivateNavbarFlowsFlowIdVVersionRouteRoute._addFileChildren(
-    PrivateNavbarFlowsFlowIdVVersionRouteRouteChildren,
+const PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRouteWithChildren =
+  PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRoute._addFileChildren(
+    PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRouteChildren,
   )
 
-interface PrivateNavbarFlowsFlowIdRouteRouteChildren {
-  PrivateNavbarFlowsFlowIdIndexRoute: typeof PrivateNavbarFlowsFlowIdIndexRoute
-  PrivateNavbarFlowsFlowIdExecutionsExecutionIdRouteRoute: typeof PrivateNavbarFlowsFlowIdExecutionsExecutionIdRouteRoute
-  PrivateNavbarFlowsFlowIdVVersionRouteRoute: typeof PrivateNavbarFlowsFlowIdVVersionRouteRouteWithChildren
+interface PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRouteChildren {
+  PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdReviewRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdReviewRoute
+  PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdSummaryRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdSummaryRoute
+  PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdIndexRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdIndexRoute
 }
 
-const PrivateNavbarFlowsFlowIdRouteRouteChildren: PrivateNavbarFlowsFlowIdRouteRouteChildren =
+const PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRouteChildren: PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRouteChildren =
   {
-    PrivateNavbarFlowsFlowIdIndexRoute: PrivateNavbarFlowsFlowIdIndexRoute,
-    PrivateNavbarFlowsFlowIdExecutionsExecutionIdRouteRoute:
-      PrivateNavbarFlowsFlowIdExecutionsExecutionIdRouteRoute,
-    PrivateNavbarFlowsFlowIdVVersionRouteRoute:
-      PrivateNavbarFlowsFlowIdVVersionRouteRouteWithChildren,
+    PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdReviewRoute:
+      PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdReviewRoute,
+    PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdSummaryRoute:
+      PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdSummaryRoute,
+    PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdIndexRoute:
+      PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdIndexRoute,
   }
 
-const PrivateNavbarFlowsFlowIdRouteRouteWithChildren =
-  PrivateNavbarFlowsFlowIdRouteRoute._addFileChildren(
-    PrivateNavbarFlowsFlowIdRouteRouteChildren,
+const PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRouteWithChildren =
+  PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRoute._addFileChildren(
+    PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRouteChildren,
   )
 
-interface PrivateNavbarFlowsRouteRouteChildren {
-  PrivateNavbarFlowsFlowIdRouteRoute: typeof PrivateNavbarFlowsFlowIdRouteRouteWithChildren
-  PrivateNavbarFlowsIndexRoute: typeof PrivateNavbarFlowsIndexRoute
+interface PrivateNavbarAgentsAgentIdRouteRouteChildren {
+  PrivateNavbarAgentsAgentIdSessionsRoute: typeof PrivateNavbarAgentsAgentIdSessionsRoute
+  PrivateNavbarAgentsAgentIdIndexRoute: typeof PrivateNavbarAgentsAgentIdIndexRoute
+  PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRoute: typeof PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRouteWithChildren
+  PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRoute: typeof PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRouteWithChildren
+  PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRouteWithChildren
+  PrivateNavbarAgentsAgentIdExperimentsNewRoute: typeof PrivateNavbarAgentsAgentIdExperimentsNewRoute
+  PrivateNavbarAgentsAgentIdCohortsIndexRoute: typeof PrivateNavbarAgentsAgentIdCohortsIndexRoute
+  PrivateNavbarAgentsAgentIdExperimentsIndexRoute: typeof PrivateNavbarAgentsAgentIdExperimentsIndexRoute
+  PrivateNavbarAgentsAgentIdInsightsIndexRoute: typeof PrivateNavbarAgentsAgentIdInsightsIndexRoute
+  PrivateNavbarAgentsAgentIdInvestigationsIndexRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsIndexRoute
 }
 
-const PrivateNavbarFlowsRouteRouteChildren: PrivateNavbarFlowsRouteRouteChildren =
+const PrivateNavbarAgentsAgentIdRouteRouteChildren: PrivateNavbarAgentsAgentIdRouteRouteChildren =
   {
-    PrivateNavbarFlowsFlowIdRouteRoute:
-      PrivateNavbarFlowsFlowIdRouteRouteWithChildren,
-    PrivateNavbarFlowsIndexRoute: PrivateNavbarFlowsIndexRoute,
+    PrivateNavbarAgentsAgentIdSessionsRoute:
+      PrivateNavbarAgentsAgentIdSessionsRoute,
+    PrivateNavbarAgentsAgentIdIndexRoute: PrivateNavbarAgentsAgentIdIndexRoute,
+    PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRoute:
+      PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRouteWithChildren,
+    PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRoute:
+      PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRouteWithChildren,
+    PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRoute:
+      PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRouteWithChildren,
+    PrivateNavbarAgentsAgentIdExperimentsNewRoute:
+      PrivateNavbarAgentsAgentIdExperimentsNewRoute,
+    PrivateNavbarAgentsAgentIdCohortsIndexRoute:
+      PrivateNavbarAgentsAgentIdCohortsIndexRoute,
+    PrivateNavbarAgentsAgentIdExperimentsIndexRoute:
+      PrivateNavbarAgentsAgentIdExperimentsIndexRoute,
+    PrivateNavbarAgentsAgentIdInsightsIndexRoute:
+      PrivateNavbarAgentsAgentIdInsightsIndexRoute,
+    PrivateNavbarAgentsAgentIdInvestigationsIndexRoute:
+      PrivateNavbarAgentsAgentIdInvestigationsIndexRoute,
   }
 
-const PrivateNavbarFlowsRouteRouteWithChildren =
-  PrivateNavbarFlowsRouteRoute._addFileChildren(
-    PrivateNavbarFlowsRouteRouteChildren,
+const PrivateNavbarAgentsAgentIdRouteRouteWithChildren =
+  PrivateNavbarAgentsAgentIdRouteRoute._addFileChildren(
+    PrivateNavbarAgentsAgentIdRouteRouteChildren,
+  )
+
+interface PrivateNavbarAgentsRouteRouteChildren {
+  PrivateNavbarAgentsAgentIdRouteRoute: typeof PrivateNavbarAgentsAgentIdRouteRouteWithChildren
+  PrivateNavbarAgentsIndexRoute: typeof PrivateNavbarAgentsIndexRoute
+}
+
+const PrivateNavbarAgentsRouteRouteChildren: PrivateNavbarAgentsRouteRouteChildren =
+  {
+    PrivateNavbarAgentsAgentIdRouteRoute:
+      PrivateNavbarAgentsAgentIdRouteRouteWithChildren,
+    PrivateNavbarAgentsIndexRoute: PrivateNavbarAgentsIndexRoute,
+  }
+
+const PrivateNavbarAgentsRouteRouteWithChildren =
+  PrivateNavbarAgentsRouteRoute._addFileChildren(
+    PrivateNavbarAgentsRouteRouteChildren,
+  )
+
+interface PrivateNavbarEvaluatorsRouteRouteChildren {
+  PrivateNavbarEvaluatorsEvaluatorIdRoute: typeof PrivateNavbarEvaluatorsEvaluatorIdRoute
+  PrivateNavbarEvaluatorsIndexRoute: typeof PrivateNavbarEvaluatorsIndexRoute
+}
+
+const PrivateNavbarEvaluatorsRouteRouteChildren: PrivateNavbarEvaluatorsRouteRouteChildren =
+  {
+    PrivateNavbarEvaluatorsEvaluatorIdRoute:
+      PrivateNavbarEvaluatorsEvaluatorIdRoute,
+    PrivateNavbarEvaluatorsIndexRoute: PrivateNavbarEvaluatorsIndexRoute,
+  }
+
+const PrivateNavbarEvaluatorsRouteRouteWithChildren =
+  PrivateNavbarEvaluatorsRouteRoute._addFileChildren(
+    PrivateNavbarEvaluatorsRouteRouteChildren,
+  )
+
+interface PrivateNavbarExperimentsExperimentIdRouteRouteChildren {
+  PrivateNavbarExperimentsExperimentIdCompareRoute: typeof PrivateNavbarExperimentsExperimentIdCompareRoute
+  PrivateNavbarExperimentsExperimentIdRunRoute: typeof PrivateNavbarExperimentsExperimentIdRunRoute
+  PrivateNavbarExperimentsExperimentIdIndexRoute: typeof PrivateNavbarExperimentsExperimentIdIndexRoute
+}
+
+const PrivateNavbarExperimentsExperimentIdRouteRouteChildren: PrivateNavbarExperimentsExperimentIdRouteRouteChildren =
+  {
+    PrivateNavbarExperimentsExperimentIdCompareRoute:
+      PrivateNavbarExperimentsExperimentIdCompareRoute,
+    PrivateNavbarExperimentsExperimentIdRunRoute:
+      PrivateNavbarExperimentsExperimentIdRunRoute,
+    PrivateNavbarExperimentsExperimentIdIndexRoute:
+      PrivateNavbarExperimentsExperimentIdIndexRoute,
+  }
+
+const PrivateNavbarExperimentsExperimentIdRouteRouteWithChildren =
+  PrivateNavbarExperimentsExperimentIdRouteRoute._addFileChildren(
+    PrivateNavbarExperimentsExperimentIdRouteRouteChildren,
+  )
+
+interface PrivateNavbarExperimentsRouteRouteChildren {
+  PrivateNavbarExperimentsExperimentIdRouteRoute: typeof PrivateNavbarExperimentsExperimentIdRouteRouteWithChildren
+  PrivateNavbarExperimentsIndexRoute: typeof PrivateNavbarExperimentsIndexRoute
+}
+
+const PrivateNavbarExperimentsRouteRouteChildren: PrivateNavbarExperimentsRouteRouteChildren =
+  {
+    PrivateNavbarExperimentsExperimentIdRouteRoute:
+      PrivateNavbarExperimentsExperimentIdRouteRouteWithChildren,
+    PrivateNavbarExperimentsIndexRoute: PrivateNavbarExperimentsIndexRoute,
+  }
+
+const PrivateNavbarExperimentsRouteRouteWithChildren =
+  PrivateNavbarExperimentsRouteRoute._addFileChildren(
+    PrivateNavbarExperimentsRouteRouteChildren,
+  )
+
+interface PrivateNavbarSessionsRouteRouteChildren {
+  PrivateNavbarSessionsSessionIdRoute: typeof PrivateNavbarSessionsSessionIdRoute
+  PrivateNavbarSessionsCompareRoute: typeof PrivateNavbarSessionsCompareRoute
+  PrivateNavbarSessionsIndexRoute: typeof PrivateNavbarSessionsIndexRoute
+}
+
+const PrivateNavbarSessionsRouteRouteChildren: PrivateNavbarSessionsRouteRouteChildren =
+  {
+    PrivateNavbarSessionsSessionIdRoute: PrivateNavbarSessionsSessionIdRoute,
+    PrivateNavbarSessionsCompareRoute: PrivateNavbarSessionsCompareRoute,
+    PrivateNavbarSessionsIndexRoute: PrivateNavbarSessionsIndexRoute,
+  }
+
+const PrivateNavbarSessionsRouteRouteWithChildren =
+  PrivateNavbarSessionsRouteRoute._addFileChildren(
+    PrivateNavbarSessionsRouteRouteChildren,
   )
 
 interface PrivateNavbarSettingsSecretsRouteChildren {
@@ -700,31 +1311,61 @@ const PrivateNavbarSettingsRouteRouteWithChildren =
     PrivateNavbarSettingsRouteRouteChildren,
   )
 
+interface PrivateNavbarWorkersRouteRouteChildren {
+  PrivateNavbarWorkersWorkerIdRoute: typeof PrivateNavbarWorkersWorkerIdRoute
+  PrivateNavbarWorkersIndexRoute: typeof PrivateNavbarWorkersIndexRoute
+}
+
+const PrivateNavbarWorkersRouteRouteChildren: PrivateNavbarWorkersRouteRouteChildren =
+  {
+    PrivateNavbarWorkersWorkerIdRoute: PrivateNavbarWorkersWorkerIdRoute,
+    PrivateNavbarWorkersIndexRoute: PrivateNavbarWorkersIndexRoute,
+  }
+
+const PrivateNavbarWorkersRouteRouteWithChildren =
+  PrivateNavbarWorkersRouteRoute._addFileChildren(
+    PrivateNavbarWorkersRouteRouteChildren,
+  )
+
 interface PrivateNavbarRouteRouteChildren {
-  PrivateNavbarFlowsRouteRoute: typeof PrivateNavbarFlowsRouteRouteWithChildren
+  PrivateNavbarAgentsRouteRoute: typeof PrivateNavbarAgentsRouteRouteWithChildren
+  PrivateNavbarEvaluatorsRouteRoute: typeof PrivateNavbarEvaluatorsRouteRouteWithChildren
+  PrivateNavbarExperimentsRouteRoute: typeof PrivateNavbarExperimentsRouteRouteWithChildren
+  PrivateNavbarSessionsRouteRoute: typeof PrivateNavbarSessionsRouteRouteWithChildren
   PrivateNavbarSettingsRouteRoute: typeof PrivateNavbarSettingsRouteRouteWithChildren
-  PrivateNavbarExecutionsIndexRoute: typeof PrivateNavbarExecutionsIndexRoute
+  PrivateNavbarWorkersRouteRoute: typeof PrivateNavbarWorkersRouteRouteWithChildren
+  PrivateNavbarJobsJobIdRoute: typeof PrivateNavbarJobsJobIdRoute
+  PrivateNavbarJobsIndexRoute: typeof PrivateNavbarJobsIndexRoute
 }
 
 const PrivateNavbarRouteRouteChildren: PrivateNavbarRouteRouteChildren = {
-  PrivateNavbarFlowsRouteRoute: PrivateNavbarFlowsRouteRouteWithChildren,
+  PrivateNavbarAgentsRouteRoute: PrivateNavbarAgentsRouteRouteWithChildren,
+  PrivateNavbarEvaluatorsRouteRoute:
+    PrivateNavbarEvaluatorsRouteRouteWithChildren,
+  PrivateNavbarExperimentsRouteRoute:
+    PrivateNavbarExperimentsRouteRouteWithChildren,
+  PrivateNavbarSessionsRouteRoute: PrivateNavbarSessionsRouteRouteWithChildren,
   PrivateNavbarSettingsRouteRoute: PrivateNavbarSettingsRouteRouteWithChildren,
-  PrivateNavbarExecutionsIndexRoute: PrivateNavbarExecutionsIndexRoute,
+  PrivateNavbarWorkersRouteRoute: PrivateNavbarWorkersRouteRouteWithChildren,
+  PrivateNavbarJobsJobIdRoute: PrivateNavbarJobsJobIdRoute,
+  PrivateNavbarJobsIndexRoute: PrivateNavbarJobsIndexRoute,
 }
 
 const PrivateNavbarRouteRouteWithChildren =
   PrivateNavbarRouteRoute._addFileChildren(PrivateNavbarRouteRouteChildren)
 
 interface PrivateRouteRouteChildren {
+  PrivateMeshRouteRoute: typeof PrivateMeshRouteRouteWithChildren
   PrivateNavbarRouteRoute: typeof PrivateNavbarRouteRouteWithChildren
+  PrivateSurveyRoute: typeof PrivateSurveyRoute
   PrivateIndexRoute: typeof PrivateIndexRoute
-  PrivateDevicesVerifyRoute: typeof PrivateDevicesVerifyRoute
 }
 
 const PrivateRouteRouteChildren: PrivateRouteRouteChildren = {
+  PrivateMeshRouteRoute: PrivateMeshRouteRouteWithChildren,
   PrivateNavbarRouteRoute: PrivateNavbarRouteRouteWithChildren,
+  PrivateSurveyRoute: PrivateSurveyRoute,
   PrivateIndexRoute: PrivateIndexRoute,
-  PrivateDevicesVerifyRoute: PrivateDevicesVerifyRoute,
 }
 
 const PrivateRouteRouteWithChildren = PrivateRouteRoute._addFileChildren(
@@ -732,13 +1373,11 @@ const PrivateRouteRouteWithChildren = PrivateRouteRoute._addFileChildren(
 )
 
 interface publicMeshRouteRouteChildren {
-  publicMeshActivateServerRoute: typeof publicMeshActivateServerRoute
   publicMeshActivateUserRoute: typeof publicMeshActivateUserRoute
   publicMeshLoginRoute: typeof publicMeshLoginRoute
 }
 
 const publicMeshRouteRouteChildren: publicMeshRouteRouteChildren = {
-  publicMeshActivateServerRoute: publicMeshActivateServerRoute,
   publicMeshActivateUserRoute: publicMeshActivateUserRoute,
   publicMeshLoginRoute: publicMeshLoginRoute,
 }

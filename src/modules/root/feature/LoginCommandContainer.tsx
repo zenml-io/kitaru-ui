@@ -5,7 +5,7 @@ export function LoginCommandContainer() {
 	const url = env.VITE_API_BASE_URL || env.VITE_BACKEND_URL || location.origin;
 	return (
 		<div className="px-2 py-1.5">
-			<span className="text-muted-foreground text-[11px] font-semibold tracking-wider uppercase">
+			<span className="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
 				Login
 			</span>
 			<div className="mt-1.5 flex items-center gap-1">

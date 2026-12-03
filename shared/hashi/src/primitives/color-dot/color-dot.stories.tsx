@@ -37,11 +37,11 @@ export const Shapes: Story = {
 	render: () => (
 		<div className="flex flex-wrap items-center gap-8">
 			<div className="flex flex-col items-start gap-2">
-				<span className="text-muted-foreground text-xs">Round</span>
+				<span className="text-xs text-muted-foreground">Round</span>
 				<ColorDot shape="round" size="md" className="bg-primary" />
 			</div>
 			<div className="flex flex-col items-start gap-2">
-				<span className="text-muted-foreground text-xs">Square</span>
+				<span className="text-xs text-muted-foreground">Square</span>
 				<ColorDot shape="square" size="md" className="bg-primary" />
 			</div>
 		</div>
@@ -52,15 +52,15 @@ export const Sizes: Story = {
 	render: () => (
 		<div className="flex flex-wrap items-center gap-8">
 			<div className="flex flex-col items-start gap-2">
-				<span className="text-muted-foreground text-xs">xs</span>
+				<span className="text-xs text-muted-foreground">xs</span>
 				<ColorDot shape="round" size="xs" className="bg-primary" />
 			</div>
 			<div className="flex flex-col items-start gap-2">
-				<span className="text-muted-foreground text-xs">sm</span>
+				<span className="text-xs text-muted-foreground">sm</span>
 				<ColorDot shape="round" size="sm" className="bg-primary" />
 			</div>
 			<div className="flex flex-col items-start gap-2">
-				<span className="text-muted-foreground text-xs">md</span>
+				<span className="text-xs text-muted-foreground">md</span>
 				<ColorDot shape="round" size="md" className="bg-primary" />
 			</div>
 		</div>
@@ -71,60 +71,60 @@ export const Colors: Story = {
 	render: () => (
 		<div className="space-y-6">
 			<div>
-				<h4 className="text-muted-foreground mb-3 text-xs font-semibold uppercase">
+				<h4 className="mb-3 text-xs font-semibold text-muted-foreground uppercase">
 					Round
 				</h4>
 				<div className="flex flex-wrap items-center gap-6">
 					<div className="flex items-center gap-2">
 						<ColorDot shape="round" size="md" className="bg-primary" />
-						<span className="text-muted-foreground text-xs">primary</span>
+						<span className="text-xs text-muted-foreground">primary</span>
 					</div>
 					<div className="flex items-center gap-2">
 						<ColorDot shape="round" size="md" className="bg-warning" />
-						<span className="text-muted-foreground text-xs">warning</span>
+						<span className="text-xs text-muted-foreground">warning</span>
 					</div>
 					<div className="flex items-center gap-2">
 						<ColorDot shape="round" size="md" className="bg-success" />
-						<span className="text-muted-foreground text-xs">success</span>
+						<span className="text-xs text-muted-foreground">success</span>
 					</div>
 					<div className="flex items-center gap-2">
 						<ColorDot shape="round" size="md" className="bg-destructive" />
-						<span className="text-muted-foreground text-xs">destructive</span>
+						<span className="text-xs text-muted-foreground">destructive</span>
 					</div>
 					<div className="flex items-center gap-2">
 						<ColorDot shape="round" size="md" className="bg-info" />
-						<span className="text-muted-foreground text-xs">info</span>
+						<span className="text-xs text-muted-foreground">info</span>
 					</div>
 					<div className="flex items-center gap-2">
 						<ColorDot shape="round" size="md" className="bg-muted-foreground" />
-						<span className="text-muted-foreground text-xs">muted</span>
+						<span className="text-xs text-muted-foreground">muted</span>
 					</div>
 				</div>
 			</div>
 			<div>
-				<h4 className="text-muted-foreground mb-3 text-xs font-semibold uppercase">
+				<h4 className="mb-3 text-xs font-semibold text-muted-foreground uppercase">
 					Square
 				</h4>
 				<div className="flex flex-wrap items-center gap-6">
 					<div className="flex items-center gap-2">
 						<ColorDot shape="square" size="md" className="bg-primary" />
-						<span className="text-muted-foreground text-xs">primary</span>
+						<span className="text-xs text-muted-foreground">primary</span>
 					</div>
 					<div className="flex items-center gap-2">
 						<ColorDot shape="square" size="md" className="bg-warning" />
-						<span className="text-muted-foreground text-xs">warning</span>
+						<span className="text-xs text-muted-foreground">warning</span>
 					</div>
 					<div className="flex items-center gap-2">
 						<ColorDot shape="square" size="md" className="bg-success" />
-						<span className="text-muted-foreground text-xs">success</span>
+						<span className="text-xs text-muted-foreground">success</span>
 					</div>
 					<div className="flex items-center gap-2">
 						<ColorDot shape="square" size="md" className="bg-destructive" />
-						<span className="text-muted-foreground text-xs">destructive</span>
+						<span className="text-xs text-muted-foreground">destructive</span>
 					</div>
 					<div className="flex items-center gap-2">
 						<ColorDot shape="square" size="md" className="bg-info" />
-						<span className="text-muted-foreground text-xs">info</span>
+						<span className="text-xs text-muted-foreground">info</span>
 					</div>
 					<div className="flex items-center gap-2">
 						<ColorDot
@@ -132,7 +132,7 @@ export const Colors: Story = {
 							size="md"
 							className="bg-muted-foreground"
 						/>
-						<span className="text-muted-foreground text-xs">muted</span>
+						<span className="text-xs text-muted-foreground">muted</span>
 					</div>
 				</div>
 			</div>
@@ -144,7 +144,7 @@ export const WithLabel: Story = {
 	render: () => (
 		<div className="flex items-center gap-2">
 			<ColorDot shape="square" size="sm" className="bg-primary" />
-			<span className="text-foreground text-sm">Production traces</span>
+			<span className="text-sm text-foreground">Production traces</span>
 		</div>
 	),
 };

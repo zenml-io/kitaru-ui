@@ -69,7 +69,7 @@ export function SwitcherPill({
 							)}
 						>
 							<ChevronsUpDown
-								className="text-muted-foreground size-3 shrink-0"
+								className="size-3 shrink-0 text-muted-foreground"
 								aria-hidden
 							/>
 						</button>
@@ -91,7 +91,7 @@ export function SwitcherPill({
 export function SlashSeparator() {
 	return (
 		<span
-			className="text-border mx-1 shrink-0 text-base font-light select-none"
+			className="mx-1 shrink-0 text-base font-light text-border select-none"
 			aria-hidden
 		>
 			/
@@ -108,7 +108,7 @@ export function SwitcherEmpty({
 	query: string;
 }) {
 	return (
-		<p className="text-muted-foreground px-3 py-6 text-center text-xs italic">
+		<p className="px-3 py-6 text-center text-xs text-muted-foreground italic">
 			No {noun} match &ldquo;{query}&rdquo;.
 		</p>
 	);
@@ -138,7 +138,7 @@ export function SwitcherRow({
 		>
 			{children}
 			{active ? (
-				<Check className="text-foreground size-3.5 shrink-0" aria-hidden />
+				<Check className="size-3.5 shrink-0 text-foreground" aria-hidden />
 			) : (
 				<span className="size-3.5 shrink-0" aria-hidden />
 			)}

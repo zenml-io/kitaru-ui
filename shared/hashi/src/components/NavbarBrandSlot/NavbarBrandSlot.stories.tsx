@@ -24,7 +24,7 @@ type Story = StoryObj<typeof NavbarBrandSlot>;
 // The default render is a plain <div> — the slot just positions its children.
 export const Default: Story = {
 	render: () => (
-		<div className="bg-card border-border flex h-12 items-center overflow-hidden rounded-md border px-5">
+		<div className="flex h-12 items-center overflow-hidden rounded-md border border-border bg-card px-5">
 			<NavbarBrandSlot>
 				<BrandMarkTile brand="zenml" />
 			</NavbarBrandSlot>
@@ -38,11 +38,11 @@ export const Default: Story = {
 export const AsLink: Story = {
 	name: "As anchor link",
 	render: () => (
-		<div className="bg-card border-border flex h-12 items-center overflow-hidden rounded-md border px-5">
+		<div className="flex h-12 items-center overflow-hidden rounded-md border border-border bg-card px-5">
 			<NavbarBrandSlot render={<a href="/" aria-label="Go to home" />}>
 				<BrandMarkTile brand="kitaru" />
 			</NavbarBrandSlot>
-			<span className="text-muted-foreground ml-2 text-xs">
+			<span className="ml-2 text-xs text-muted-foreground">
 				Root element is an <code>&lt;a&gt;</code> — click navigates to /
 			</span>
 		</div>
@@ -54,7 +54,7 @@ export const BothBrands: Story = {
 	name: "Both brand variants",
 	render: () => (
 		<div className="flex flex-col gap-3">
-			<div className="bg-card border-border flex h-12 items-center gap-2 overflow-hidden rounded-md border px-5">
+			<div className="flex h-12 items-center gap-2 overflow-hidden rounded-md border border-border bg-card px-5">
 				<NavbarBrandSlot>
 					<BrandMarkTile brand="zenml" />
 				</NavbarBrandSlot>
@@ -64,11 +64,11 @@ export const BothBrands: Story = {
 					variant="ghost"
 					size="icon-sm"
 				/>
-				<span className="text-muted-foreground text-sm">
+				<span className="text-sm text-muted-foreground">
 					production-eu-central / traces / exec_7c3b
 				</span>
 			</div>
-			<div className="bg-card border-border flex h-12 items-center gap-2 overflow-hidden rounded-md border px-5">
+			<div className="flex h-12 items-center gap-2 overflow-hidden rounded-md border border-border bg-card px-5">
 				<NavbarBrandSlot>
 					<BrandMarkTile brand="kitaru" />
 				</NavbarBrandSlot>
@@ -78,7 +78,7 @@ export const BothBrands: Story = {
 					variant="ghost"
 					size="icon-sm"
 				/>
-				<span className="text-muted-foreground text-sm">
+				<span className="text-sm text-muted-foreground">
 					acme-org / kitaru-us-west / pipelines
 				</span>
 			</div>
@@ -93,15 +93,15 @@ export const EdgeFlushBehavior: Story = {
 	name: "Edge-flush behavior",
 	render: () => (
 		<div className="space-y-3">
-			<p className="text-muted-foreground text-xs">
+			<p className="text-xs text-muted-foreground">
 				The slot uses <code>-ml-5</code> to eat the navbar's <code>px-5</code>{" "}
 				padding, placing the tile flush with the container's left edge.
 			</p>
-			<div className="bg-card border-border flex h-12 items-center gap-2 overflow-hidden rounded-md border px-5 outline outline-2 outline-offset-2 outline-blue-400">
+			<div className="flex h-12 items-center gap-2 overflow-hidden rounded-md border border-border bg-card px-5 outline outline-2 outline-offset-2 outline-blue-400">
 				<NavbarBrandSlot>
 					<BrandMarkTile brand="zenml" />
 				</NavbarBrandSlot>
-				<span className="text-muted-foreground text-sm">
+				<span className="text-sm text-muted-foreground">
 					rest of navbar content
 				</span>
 			</div>

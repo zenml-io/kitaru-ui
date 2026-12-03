@@ -1,21 +1,23 @@
-import KitaruLogo from "@/assets/icons/kitaru-logo.svg?react";
 import type { ReactNode } from "react";
-import { MeshGradientBg, type MeshGradientVariant } from "./MeshGradientBg";
+import { GrainGradientBg } from "@zenml/hashi/components/GrainGradientBg";
+import { KitaruLogo } from "@zenml/hashi/components/KitaruLogo";
 
 type MeshLayoutFrameProps = {
 	children: ReactNode;
-	variant?: MeshGradientVariant;
+	theme: "light" | "dark";
+	animate: boolean;
 };
 
 export function MeshLayoutFrame({
 	children,
-	variant = "default",
+	theme,
+	animate,
 }: MeshLayoutFrameProps) {
 	return (
 		<div className="relative flex flex-1 items-center justify-center">
-			<MeshGradientBg variant={variant} />
-			<div className="flex w-full flex-col items-center gap-6 px-4">
-				<KitaruLogo className="h-5 w-auto" />
+			<GrainGradientBg palette="kaizen" theme={theme} animate={animate} />
+			<KitaruLogo className="absolute top-6 left-6 z-10 h-7 w-auto text-foreground lg:top-12 lg:left-12" />
+			<div className="flex w-full flex-col items-center px-4 py-24 sm:px-6">
 				{children}
 			</div>
 		</div>

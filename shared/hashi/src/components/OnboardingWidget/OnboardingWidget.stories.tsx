@@ -147,7 +147,7 @@ export const Pill: Story = {
 
 export const StepRows: Story = {
 	render: () => (
-		<ul className="border-border bg-card flex w-72 flex-col gap-0.5 rounded-lg border p-3">
+		<ul className="flex w-72 flex-col gap-0.5 rounded-lg border border-border bg-card p-3">
 			<OnboardingWidgetStepRow
 				id="done"
 				label="Create your Kitaru workspace"

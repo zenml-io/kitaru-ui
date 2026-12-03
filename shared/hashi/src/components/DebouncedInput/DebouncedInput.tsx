@@ -10,7 +10,10 @@ import { Input } from "@zenml/hashi/primitives/input";
 
 type InputProps = ComponentProps<typeof Input>;
 
-type DebouncedInputProps = Omit<InputProps, "defaultValue" | "onChange" | "value"> & {
+type DebouncedInputProps = Omit<
+	InputProps,
+	"defaultValue" | "onChange" | "value"
+> & {
 	value: string;
 	debounceMs?: number;
 	onChange?: InputProps["onChange"];

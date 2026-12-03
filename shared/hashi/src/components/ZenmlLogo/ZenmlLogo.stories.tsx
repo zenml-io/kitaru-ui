@@ -8,7 +8,7 @@ const meta: Meta<typeof ZenmlLogo> = {
 	parameters: {
 		design: {
 			type: "figma",
-			url: "https://www.figma.com/design/IZhfgAOIPjDObsCtpFKhRY/Hashi-Design-System?node-id=242-17",
+			url: "https://www.figma.com/design/IZhfgAOIPjDObsCtpFKhRY/Hashi-Design-System?node-id=1679-34",
 		},
 		layout: "centered",
 	},
@@ -19,23 +19,25 @@ type Story = StoryObj<typeof ZenmlLogo>;
 
 export const Default: Story = {};
 
+export const WordmarkOnly: Story = { args: { mark: false } };
+
 export const Sizes: Story = {
 	render: () => (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-col gap-1">
-				<span className="text-muted-foreground text-xs">
+				<span className="text-xs text-muted-foreground">
 					Default (190 × 40 intrinsic)
 				</span>
 				<ZenmlLogo />
 			</div>
 			<div className="flex flex-col gap-1">
-				<span className="text-muted-foreground text-xs">
+				<span className="text-xs text-muted-foreground">
 					Constrained width — h-6
 				</span>
 				<ZenmlLogo className="h-6 w-auto" />
 			</div>
 			<div className="flex flex-col gap-1">
-				<span className="text-muted-foreground text-xs">
+				<span className="text-xs text-muted-foreground">
 					Constrained width — h-10
 				</span>
 				<ZenmlLogo className="h-10 w-auto" />
@@ -50,20 +52,20 @@ export const ColorInheritance: Story = {
 	render: () => (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-col gap-1">
-				<span className="text-muted-foreground text-xs">
+				<span className="text-xs text-muted-foreground">
 					Inherits foreground (default)
 				</span>
 				<ZenmlLogo className="h-8 w-auto" />
 			</div>
 			<div className="flex flex-col gap-1">
-				<span className="text-muted-foreground text-xs">text-primary</span>
-				<ZenmlLogo className="text-primary h-8 w-auto" />
+				<span className="text-xs text-muted-foreground">text-primary</span>
+				<ZenmlLogo className="h-8 w-auto text-primary" />
 			</div>
 			<div className="flex flex-col gap-1">
-				<span className="text-muted-foreground text-xs">
+				<span className="text-xs text-muted-foreground">
 					text-muted-foreground
 				</span>
-				<ZenmlLogo className="text-muted-foreground h-8 w-auto" />
+				<ZenmlLogo className="h-8 w-auto text-muted-foreground" />
 			</div>
 		</div>
 	),
@@ -72,9 +74,9 @@ export const ColorInheritance: Story = {
 // Typical splash / login placement: centered on a card surface.
 export const OnSplashCard: Story = {
 	render: () => (
-		<div className="bg-card border-border flex h-40 w-80 flex-col items-center justify-center gap-4 rounded-lg border">
+		<div className="flex h-40 w-80 flex-col items-center justify-center gap-4 rounded-lg border border-border bg-card">
 			<ZenmlLogo className="h-8 w-auto" />
-			<p className="text-muted-foreground text-sm">Sign in to continue</p>
+			<p className="text-sm text-muted-foreground">Sign in to continue</p>
 		</div>
 	),
 };

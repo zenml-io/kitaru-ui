@@ -26,7 +26,7 @@ export const Route = createFileRoute(
 			)
 		);
 		return {
-			crumb: { label: secret.name, disabled: false },
+			crumb: { label: secret.name, disabled: false, mono: true },
 		};
 	},
 	head: ({ loaderData }) => ({

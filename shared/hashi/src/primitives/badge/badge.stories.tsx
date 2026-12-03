@@ -10,6 +10,8 @@ import {
 	Zap,
 } from "lucide-react";
 
+import { StatusMark } from "@zenml/hashi/components/StatusMark";
+
 import { Badge } from "./badge";
 import { ColorDot } from "../color-dot/color-dot";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../tooltip/tooltip";
@@ -110,7 +112,7 @@ export const Emphasis: Story = {
 		<div className="flex flex-col gap-3">
 			{(["bold", "light", "neutral", "ghost"] as const).map((emphasis) => (
 				<div key={emphasis} className="flex flex-wrap items-center gap-3">
-					<span className="text-muted-foreground w-14 shrink-0 text-xs">
+					<span className="w-14 shrink-0 text-xs text-muted-foreground">
 						{emphasis}
 					</span>
 					{colorVariants.map((variant) => (
@@ -221,9 +223,9 @@ export const AsButton: Story = {
  */
 export const Composed: Story = {
 	render: () => (
-		<div className="border-border bg-card flex flex-col gap-4 rounded-lg border p-4">
+		<div className="flex flex-col gap-4 rounded-lg border border-border bg-card p-4">
 			<div className="flex items-center gap-2">
-				<span className="text-foreground text-sm font-medium">
+				<span className="text-sm font-medium text-foreground">
 					training_pipeline · run #1482
 				</span>
 				<Badge variant="success">
@@ -362,6 +364,124 @@ export const StatusRecipes: Story = {
 };
 
 /**
+ * The Kaizen chips as Badge compositions: tags (sans on the pipelines list,
+ * mono on runs and models), the chat status pill, execution pills led by a
+ * StatusMark, model stages, dot pills and the dashed add-tag chip. The 22px
+ * pills set `h-5.5` and `font-medium`; the rest keep the 18px badge.
+ */
+export const KaizenPills: Story = {
+	render: () => (
+		<div className="flex flex-col gap-4">
+			<div className="flex flex-wrap items-center gap-2">
+				<span data-crop="tag-sans">
+					<Badge variant="neutral">nightly</Badge>
+				</span>
+				<span data-crop="tag-mono">
+					<Badge
+						variant="neutral"
+						radius="sm"
+						className="px-1.5 py-0.5 font-mono"
+					>
+						nightly
+					</Badge>
+				</span>
+				<Badge
+					variant="neutral"
+					radius="sm"
+					className="px-1.5 py-0.5 font-mono"
+				>
+					churn-v3
+				</Badge>
+				<span data-crop="add-tag">
+					<Badge
+						render={<button type="button" />}
+						variant="outline"
+						radius="sm"
+						className="h-5 border border-dashed border-input px-1.5 text-tertiary-foreground hover:text-foreground"
+					>
+						Add tag
+					</Badge>
+				</span>
+			</div>
+			<div className="flex flex-wrap items-center gap-2">
+				<span data-crop="chat">
+					<Badge variant="secondary" className="h-5.5 font-medium">
+						Working
+					</Badge>
+				</span>
+				<span data-crop="execution">
+					<Badge
+						variant="success"
+						emphasis="light"
+						className="h-5.5 font-medium"
+					>
+						<StatusMark status="completed" size={12} />
+						Completed
+					</Badge>
+				</span>
+				<Badge
+					variant="destructive"
+					emphasis="light"
+					className="h-5.5 font-medium"
+				>
+					<StatusMark status="failed" size={12} />
+					Failed
+				</Badge>
+				<Badge variant="secondary" className="h-5.5 font-medium">
+					<StatusMark status="running" size={12} />
+					Running
+				</Badge>
+				<Badge variant="secondary" className="h-5.5 font-medium">
+					<StatusMark status="queued" size={12} />
+					Queued
+				</Badge>
+			</div>
+			<div className="flex flex-wrap items-center gap-2">
+				<Badge variant="success" emphasis="light">
+					Production
+				</Badge>
+				<span data-crop="stage">
+					<Badge variant="warning" emphasis="light">
+						Staging
+					</Badge>
+				</span>
+				<Badge variant="neutral" emphasis="light">
+					Archived
+				</Badge>
+			</div>
+			<div className="flex flex-wrap items-center gap-2">
+				<span data-crop="dot">
+					<Badge
+						variant="success"
+						emphasis="light"
+						className="h-5.5 gap-1.5 bg-primary-wash font-medium"
+					>
+						<ColorDot shape="round" size="xs" className="bg-success" />
+						Active
+					</Badge>
+				</span>
+				<Badge
+					variant="success"
+					emphasis="light"
+					className="gap-1.5 font-medium"
+				>
+					<ColorDot shape="round" size="xs" className="bg-primary" />
+					Running
+				</Badge>
+				<Badge
+					variant="neutral"
+					emphasis="light"
+					className="gap-1.5 font-medium"
+				>
+					<ColorDot shape="round" size="xs" className="bg-faint-foreground" />
+					Stopped
+				</Badge>
+			</div>
+		</div>
+	),
+};
+
+/**
  * Truncation recipe for user-supplied labels: cap the badge with `max-w-[...]`
  * and put `truncate` on an inner span — the badge itself is a flex container,
  * so `truncate` directly on it clips without an ellipsis. Wrap in a Tooltip so
@@ -371,7 +491,9 @@ export const LongText: Story = {
 	render: () => (
 		<div className="flex flex-wrap items-center gap-3">
 			<Tooltip>
-				<TooltipTrigger render={<Badge variant="outline" className="max-w-40" />}>
+				<TooltipTrigger
+					render={<Badge variant="outline" className="max-w-40" />}
+				>
 					<span className="truncate">
 						feature/very-long-branch-name-that-should-be-truncated
 					</span>

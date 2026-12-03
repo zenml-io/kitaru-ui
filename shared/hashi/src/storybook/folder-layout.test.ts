@@ -5,17 +5,15 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 
 // Layout guard for the folder-per-component structure: every component's
-// files (source + stories + Code Connect + specs) live together in a folder
-// named after the component — `primitives/button/button.tsx`,
+// files (source + stories + specs) live together in a folder named after
+// the component — `primitives/button/button.tsx`,
 // `components/AppNavbar/AppNavbar.stories.tsx` — sitting DIRECTLY under its
 // root. A directory is a component folder iff it directly contains
 // `<dirname>.tsx`. Nested "family" directories are not allowed: the single
-// wildcard in package.json `exports` and figma.config.json `importPaths`
-// only reaches one folder level, so a nested dir either breaks resolution
-// (repeated-`*` exports targets double-substitute the extra segment) or
-// silently drops the segment from published Code Connect imports. Group
-// related components in Storybook titles (`Components/Timeline/...`), not
-// on the filesystem.
+// wildcard in package.json `exports` only reaches one folder level, so a
+// nested dir breaks resolution (repeated-`*` targets double-substitute the
+// extra segment). Group related components in Storybook titles
+// (`Components/Timeline/...`), not on the filesystem.
 
 const src = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pkgRoot = join(src, "..");
@@ -79,7 +77,7 @@ for (const root of ROOTS) {
 			it(`${label} is a component folder`, () => {
 				expect(
 					isComponentFolder(dir, entry.name),
-					`${label} is not a component folder (<Name>/<Name>.tsx). Nested family directories are not supported — the exports/importPaths wildcards reach exactly one folder level. Group related components via Storybook titles instead.`
+					`${label} is not a component folder (<Name>/<Name>.tsx). Nested family directories are not supported — the exports wildcard reaches exactly one folder level. Group related components via Storybook titles instead.`
 				).toBe(true);
 			});
 			if (isComponentFolder(dir, entry.name)) {

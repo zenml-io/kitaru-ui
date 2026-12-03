@@ -90,6 +90,45 @@ export const Open: Story = {
 };
 
 /**
+ * Kaizen's revert confirm, open. A second always-open story so the Kaizen
+ * confirm shell can be checked under `brand:kaizen`. Below
+ * 640px the composition keeps the header left-aligned and the buttons in a
+ * right-aligned row, as Kaizen's confirms do at every width.
+ */
+export const KaizenConfirm: Story = {
+	parameters: {
+		docs: {
+			story: {
+				inline: false,
+				iframeHeight: 320,
+			},
+		},
+	},
+	render: () => (
+		<AlertDialog defaultOpen>
+			<AlertDialogContent>
+				<AlertDialogHeader className="place-items-start text-left">
+					<AlertDialogTitle className="text-balance">
+						Revert PR #412?
+					</AlertDialogTitle>
+					<AlertDialogDescription className="text-pretty">
+						Kaizen opens a revert PR for returns_agent/agent.py. Refunds after a
+						failed policy lookup go out without a person again until you merge a
+						new fix.
+					</AlertDialogDescription>
+				</AlertDialogHeader>
+				<AlertDialogFooter className="flex-row justify-end">
+					<AlertDialogCancel>Cancel</AlertDialogCancel>
+					<AlertDialogAction variant="destructive">
+						Open revert PR
+					</AlertDialogAction>
+				</AlertDialogFooter>
+			</AlertDialogContent>
+		</AlertDialog>
+	),
+};
+
+/**
  * `size="default"` (left-aligned, wider) versus `size="sm"` (centered, compact
  * with a two-column footer). Both shown open side by side.
  */
@@ -242,7 +281,7 @@ export const Composed: Story = {
 			/>
 			<AlertDialogContent>
 				<AlertDialogHeader>
-					<p className="text-2xs text-muted-foreground font-semibold tracking-wider uppercase">
+					<p className="text-2xs font-semibold tracking-wider text-muted-foreground uppercase">
 						Move default tag
 					</p>
 					<AlertDialogTitle>Route production to v2.4.0?</AlertDialogTitle>
@@ -253,28 +292,28 @@ export const Composed: Story = {
 				</AlertDialogHeader>
 
 				<div className="grid grid-cols-2 gap-3">
-					<div className="border-border bg-muted/30 flex flex-col gap-1.5 rounded-md border p-3">
-						<span className="text-2xs text-muted-foreground font-semibold tracking-wider uppercase">
+					<div className="flex flex-col gap-1.5 rounded-md border border-border bg-muted/30 p-3">
+						<span className="text-2xs font-semibold tracking-wider text-muted-foreground uppercase">
 							From
 						</span>
 						<div className="flex items-baseline gap-2">
-							<span className="text-foreground font-mono text-lg font-semibold">
+							<span className="font-mono text-lg font-semibold text-foreground">
 								v2.3.1
 							</span>
-							<code className="text-muted-foreground font-mono text-xs">
+							<code className="font-mono text-xs text-muted-foreground">
 								a1b2c3d
 							</code>
 						</div>
 					</div>
-					<div className="border-primary/40 bg-primary/5 flex flex-col gap-1.5 rounded-md border p-3">
-						<span className="text-2xs text-muted-foreground font-semibold tracking-wider uppercase">
+					<div className="flex flex-col gap-1.5 rounded-md border border-primary/40 bg-primary/5 p-3">
+						<span className="text-2xs font-semibold tracking-wider text-muted-foreground uppercase">
 							To
 						</span>
 						<div className="flex items-baseline gap-2">
-							<span className="text-foreground font-mono text-lg font-semibold">
+							<span className="font-mono text-lg font-semibold text-foreground">
 								v2.4.0
 							</span>
-							<code className="text-muted-foreground font-mono text-xs">
+							<code className="font-mono text-xs text-muted-foreground">
 								9f8e7d6
 							</code>
 						</div>

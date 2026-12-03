@@ -12,3 +12,21 @@ export function formatDurationShort(ms: number): string {
 	const mins = totalMinutes % 60;
 	return mins > 0 ? `${hours}h ${mins}m` : `${hours}h`;
 }
+
+/**
+ * Whole seconds as "1h 2min 5s", dropping zero parts but always showing
+ * something ("0s"). The format ZenML Pro and the Kaizen prototype use for
+ * elapsed run time.
+ */
+export function secondsToTimeString(seconds: number): string {
+	const hours = Math.floor(seconds / 3600);
+	const minutes = Math.floor((seconds % 3600) / 60);
+	const remainingSeconds = Math.floor(seconds % 60);
+
+	const parts: string[] = [];
+	if (hours > 0) parts.push(`${hours}h`);
+	if (minutes > 0) parts.push(`${minutes}min`);
+	if (parts.length === 0 || remainingSeconds > 0)
+		parts.push(`${remainingSeconds}s`);
+	return parts.join(" ");
+}

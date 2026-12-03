@@ -29,7 +29,7 @@ const meta: Meta<typeof Avatar> = {
 	argTypes: {
 		size: {
 			control: "select",
-			options: ["sm", "default", "lg", "xl", "2xl"],
+			options: ["xs", "sm", "default", "lg", "xl", "2xl"],
 		},
 		shape: {
 			control: "select",
@@ -65,7 +65,7 @@ export const Sizes: Story = {
 					<Avatar size={size}>
 						<AvatarFallback>ZA</AvatarFallback>
 					</Avatar>
-					<span className="text-muted-foreground font-mono text-xs">
+					<span className="font-mono text-xs text-muted-foreground">
 						{size}
 					</span>
 				</div>
@@ -83,13 +83,13 @@ export const Shapes: Story = {
 				<Avatar size="lg" shape="circle">
 					<AvatarFallback>ZA</AvatarFallback>
 				</Avatar>
-				<span className="text-muted-foreground font-mono text-xs">circle</span>
+				<span className="font-mono text-xs text-muted-foreground">circle</span>
 			</div>
 			<div className="flex flex-col items-center gap-2">
 				<Avatar size="lg" shape="square">
 					<AvatarFallback>ZA</AvatarFallback>
 				</Avatar>
-				<span className="text-muted-foreground font-mono text-xs">square</span>
+				<span className="font-mono text-xs text-muted-foreground">square</span>
 			</div>
 		</div>
 	),
@@ -145,7 +145,7 @@ export const TintRotation: Story = {
 							{initials}
 						</AvatarFallback>
 					</Avatar>
-					<span className="text-muted-foreground font-mono text-xs">{i}</span>
+					<span className="font-mono text-xs text-muted-foreground">{i}</span>
 				</div>
 			))}
 		</div>
@@ -163,7 +163,7 @@ export const WithBadge: Story = {
 						<AvatarFallback>ZA</AvatarFallback>
 						<AvatarBadge />
 					</Avatar>
-					<span className="text-muted-foreground font-mono text-xs">
+					<span className="font-mono text-xs text-muted-foreground">
 						{size}
 					</span>
 				</div>
@@ -201,7 +201,7 @@ export const BadgeWithIcon: Story = {
 						<Check />
 					</AvatarBadge>
 				</Avatar>
-				<span className="text-muted-foreground font-mono text-xs">Check</span>
+				<span className="font-mono text-xs text-muted-foreground">Check</span>
 			</div>
 			<div className="flex flex-col items-center gap-2">
 				<Avatar size="xl">
@@ -210,7 +210,7 @@ export const BadgeWithIcon: Story = {
 						<ShieldCheck />
 					</AvatarBadge>
 				</Avatar>
-				<span className="text-muted-foreground font-mono text-xs">
+				<span className="font-mono text-xs text-muted-foreground">
 					ShieldCheck
 				</span>
 			</div>
@@ -221,7 +221,7 @@ export const BadgeWithIcon: Story = {
 						<Bot />
 					</AvatarBadge>
 				</Avatar>
-				<span className="text-muted-foreground font-mono text-xs">
+				<span className="font-mono text-xs text-muted-foreground">
 					Bot — 2xl
 				</span>
 			</div>
@@ -235,7 +235,7 @@ export const Group: Story = {
 	render: () => (
 		<div className="flex flex-col gap-6">
 			<div className="flex flex-col gap-2">
-				<span className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+				<span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					Circle — 3 visible + overflow count
 				</span>
 				<AvatarGroup>
@@ -259,7 +259,7 @@ export const Group: Story = {
 			</div>
 
 			<div className="flex flex-col gap-2">
-				<span className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+				<span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					Square — 3 visible + overflow count
 				</span>
 				<AvatarGroup>
@@ -283,7 +283,7 @@ export const Group: Story = {
 			</div>
 
 			<div className="flex flex-col gap-2">
-				<span className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+				<span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					Large size
 				</span>
 				<AvatarGroup>
@@ -307,7 +307,7 @@ export const Group: Story = {
 			</div>
 
 			<div className="flex flex-col gap-2">
-				<span className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+				<span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					Small size
 				</span>
 				<AvatarGroup>
@@ -337,7 +337,7 @@ export const Group: Story = {
 			</div>
 
 			<div className="flex flex-col gap-2">
-				<span className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+				<span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					2xl size
 				</span>
 				<AvatarGroup>
@@ -356,7 +356,7 @@ export const Group: Story = {
 			</div>
 
 			<div className="flex flex-col gap-2">
-				<span className="text-muted-foreground text-xs font-medium tracking-wider uppercase">
+				<span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
 					Mixed sizes — count follows 2xl
 				</span>
 				<AvatarGroup>
@@ -428,12 +428,12 @@ const TEAM_MEMBERS = [
 
 export const ComposedMemberRow: Story = {
 	render: () => (
-		<div className="border-border rounded-lg border">
+		<div className="rounded-lg border border-border">
 			{TEAM_MEMBERS.map((m, i) => (
 				<div
 					key={m.email}
 					className={`flex items-center gap-3 px-4 py-3 ${
-						i < TEAM_MEMBERS.length - 1 ? "border-border border-b" : ""
+						i < TEAM_MEMBERS.length - 1 ? "border-b border-border" : ""
 					}`}
 				>
 					<Avatar size="default">
@@ -444,12 +444,12 @@ export const ComposedMemberRow: Story = {
 						</AvatarFallback>
 					</Avatar>
 					<div className="min-w-0 flex-1">
-						<p className="text-foreground truncate text-sm font-medium">
+						<p className="truncate text-sm font-medium text-foreground">
 							{m.name}
 						</p>
-						<p className="text-muted-foreground truncate text-xs">{m.email}</p>
+						<p className="truncate text-xs text-muted-foreground">{m.email}</p>
 					</div>
-					<span className="text-muted-foreground text-xs">{m.role}</span>
+					<span className="text-xs text-muted-foreground">{m.role}</span>
 				</div>
 			))}
 		</div>
@@ -460,7 +460,7 @@ export const ComposedMemberRow: Story = {
 
 export const ComposedPipelineHeader: Story = {
 	render: () => (
-		<div className="border-border bg-card flex items-center gap-3 rounded-lg border p-4">
+		<div className="flex items-center gap-3 rounded-lg border border-border bg-card p-4">
 			<Avatar size="xl" shape="square">
 				<AvatarImage
 					src="https://i.pravatar.cc/150?u=storybook-pipeline"
@@ -469,10 +469,10 @@ export const ComposedPipelineHeader: Story = {
 				<AvatarFallback className="text-base font-semibold">PT</AvatarFallback>
 			</Avatar>
 			<div className="min-w-0">
-				<p className="text-foreground text-sm font-semibold">
+				<p className="text-sm font-semibold text-foreground">
 					production-traces
 				</p>
-				<p className="text-muted-foreground text-xs">
+				<p className="text-xs text-muted-foreground">
 					zenml-eu-central workspace
 				</p>
 			</div>
@@ -501,20 +501,50 @@ export const LongContent: Story = {
 				<Avatar size="default">
 					<AvatarFallback>AB</AvatarFallback>
 				</Avatar>
-				<span className="text-muted-foreground text-xs">2 chars</span>
+				<span className="text-xs text-muted-foreground">2 chars</span>
 			</div>
 			<div className="flex flex-col items-center gap-2">
 				<Avatar size="default">
 					<AvatarFallback>ABC</AvatarFallback>
 				</Avatar>
-				<span className="text-muted-foreground text-xs">3 chars (clip)</span>
+				<span className="text-xs text-muted-foreground">3 chars (clip)</span>
 			</div>
 			<div className="flex flex-col items-center gap-2">
 				<Avatar size="default">
 					<AvatarFallback>ABCDE</AvatarFallback>
 				</Avatar>
-				<span className="text-muted-foreground text-xs">5 chars (clip)</span>
+				<span className="text-xs text-muted-foreground">5 chars (clip)</span>
 			</div>
+		</div>
+	),
+};
+
+// ─── Kaizen: people ──────────────────────────────────────────────────────────
+// Kaizen's person discs: one letter on the person's tint, at the 20px table,
+// 24px list and 32px account sizes. Slot 4 is anyone without a tint of their own.
+
+const KAIZEN_PEOPLE = [
+	{ letter: "Z", tint: 0 },
+	{ letter: "M", tint: 1 },
+	{ letter: "P", tint: 2 },
+	{ letter: "D", tint: 3 },
+	{ letter: "C", tint: 4 },
+] as const;
+
+export const KaizenPeople: Story = {
+	render: () => (
+		<div className="flex flex-col gap-4">
+			{(["default", "sm", "xs"] as const).map((size) => (
+				<div key={size} className="flex items-center gap-3">
+					{KAIZEN_PEOPLE.map((person) => (
+						<Avatar key={person.letter} size={size}>
+							<AvatarFallback tint={person.tint}>
+								{person.letter}
+							</AvatarFallback>
+						</Avatar>
+					))}
+				</div>
+			))}
 		</div>
 	),
 };

@@ -50,7 +50,7 @@ const meta: Meta<typeof SwitcherDropdownMenu> = {
 		// DropdownMenu. The panel itself still renders inline in a styled box.
 		(Story) => (
 			<DropdownMenu open modal={false}>
-				<div className="border-border bg-popover text-popover-foreground w-80 rounded-md border shadow-md">
+				<div className="w-80 rounded-md border border-border bg-popover text-popover-foreground shadow-md">
 					<Story />
 				</div>
 			</DropdownMenu>
@@ -84,16 +84,16 @@ export const Default: Story = {
 						active={w.slug === "zenml-eu-central"}
 						onSelect={() => {}}
 					>
-						<span className="text-foreground min-w-0 flex-1 truncate text-sm font-medium">
+						<span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
 							{w.name}
 						</span>
 						<Badge
 							variant="outline"
-							className="text-2xs h-4 shrink-0 px-1.5 font-mono"
+							className="h-4 shrink-0 px-1.5 font-mono text-2xs"
 						>
 							{w.version}
 						</Badge>
-						<span className="text-2xs text-muted-foreground flex shrink-0 items-center gap-1 tabular-nums">
+						<span className="flex shrink-0 items-center gap-1 text-2xs text-muted-foreground tabular-nums">
 							<Users className="size-3" aria-hidden />
 							{w.memberCount}
 						</span>
@@ -119,12 +119,12 @@ export const CustomSearchCopy: Story = {
 			{() => (
 				<>
 					<SwitcherRow active onSelect={() => {}}>
-						<span className="text-foreground flex-1 truncate text-sm">
+						<span className="flex-1 truncate text-sm text-foreground">
 							default
 						</span>
 					</SwitcherRow>
 					<SwitcherRow active={false} onSelect={() => {}}>
-						<span className="text-foreground flex-1 truncate text-sm">
+						<span className="flex-1 truncate text-sm text-foreground">
 							fraud-detection
 						</span>
 					</SwitcherRow>
@@ -147,7 +147,7 @@ export const WithLiveCounterFooter: Story = {
 					w.name.toLowerCase().includes(query.toLowerCase())
 				).length;
 				return (
-					<p className="text-2xs text-muted-foreground px-3 py-2 tabular-nums">
+					<p className="px-3 py-2 text-2xs text-muted-foreground tabular-nums">
 						Showing {shown} of {workspaces.length}
 					</p>
 				);
@@ -166,7 +166,7 @@ export const WithLiveCounterFooter: Story = {
 						active={w.slug === "zenml-eu-central"}
 						onSelect={() => {}}
 					>
-						<span className="text-foreground flex-1 truncate text-sm font-medium">
+						<span className="flex-1 truncate text-sm font-medium text-foreground">
 							{w.name}
 						</span>
 					</SwitcherRow>
@@ -192,7 +192,7 @@ export const WithHeaderExtrasAndFooter: Story = {
 			footer={
 				<DropdownMenuItem
 					onClick={() => {}}
-					className="text-muted-foreground m-1 flex items-center gap-2.5 py-1.5"
+					className="m-1 flex items-center gap-2.5 py-1.5 text-muted-foreground"
 				>
 					<span className="text-sm">View all deployments</span>
 				</DropdownMenuItem>
@@ -201,13 +201,13 @@ export const WithHeaderExtrasAndFooter: Story = {
 			{() => (
 				<>
 					<SwitcherRow active onSelect={() => {}}>
-						<span className="text-foreground flex-1 truncate text-sm">
+						<span className="flex-1 truncate text-sm text-foreground">
 							content-pipeline · v12
 						</span>
 					</SwitcherRow>
 					<DropdownMenuSeparator className="my-1" />
 					<SwitcherRow active={false} onSelect={() => {}}>
-						<span className="text-foreground flex-1 truncate text-sm">
+						<span className="flex-1 truncate text-sm text-foreground">
 							content-pipeline · v11
 						</span>
 					</SwitcherRow>

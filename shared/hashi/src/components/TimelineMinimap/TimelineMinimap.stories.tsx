@@ -62,10 +62,10 @@ function MinimapScene({
 
 	return (
 		<div className="w-[720px] max-w-full">
-			<p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
+			<p className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 				{label}
 			</p>
-			<div className="border-border bg-background relative h-[320px] overflow-hidden rounded-lg border">
+			<div className="relative h-[320px] overflow-hidden rounded-lg border border-border bg-background">
 				{/* Keyboard-focusable scroll region: without a tabstop axe's
 				    scrollable-region-focusable flags the overflow area. In the real
 				    waterfall the focusable rows inside satisfy it; the faux rows here
@@ -87,11 +87,11 @@ function MinimapScene({
 							return (
 								<div
 									key={node.id}
-									className="border-border/70 flex items-center border-b"
+									className="flex items-center border-b border-border/70"
 									style={{ height: rowHeight }}
 								>
 									<div
-										className="bg-background border-border text-foreground sticky left-0 z-10 shrink-0 truncate border-r px-3 font-mono text-xs"
+										className="sticky left-0 z-10 shrink-0 truncate border-r border-border bg-background px-3 font-mono text-xs text-foreground"
 										style={{ width: NAME_COL_WIDTH }}
 									>
 										{node.label}

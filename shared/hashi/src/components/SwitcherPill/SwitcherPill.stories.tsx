@@ -66,12 +66,12 @@ export const Default: Story = {
 							active={w.slug === "zenml-eu-central"}
 							onSelect={() => {}}
 						>
-							<span className="text-foreground min-w-0 flex-1 truncate text-sm font-medium">
+							<span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
 								{w.name}
 							</span>
 							<Badge
 								variant="outline"
-								className="text-2xs h-4 shrink-0 px-1.5 font-mono"
+								className="h-4 shrink-0 px-1.5 font-mono text-2xs"
 							>
 								{w.version}
 							</Badge>
@@ -93,7 +93,7 @@ export const LabelVariants: Story = {
 	render: () => (
 		<div className="flex flex-col gap-4">
 			<div className="flex items-center gap-3">
-				<span className="text-muted-foreground w-24 text-xs">Linked</span>
+				<span className="w-24 text-xs text-muted-foreground">Linked</span>
 				<SwitcherPill
 					labelRender={<a href="#" />}
 					labelAriaLabel="Go to project default"
@@ -103,7 +103,7 @@ export const LabelVariants: Story = {
 					<SwitcherDropdownMenu contextLabel="Projects">
 						{() => (
 							<SwitcherRow active onSelect={() => {}}>
-								<span className="text-foreground flex-1 truncate text-sm">
+								<span className="flex-1 truncate text-sm text-foreground">
 									default
 								</span>
 							</SwitcherRow>
@@ -112,7 +112,7 @@ export const LabelVariants: Story = {
 				</SwitcherPill>
 			</div>
 			<div className="flex items-center gap-3">
-				<span className="text-muted-foreground w-24 text-xs">Static</span>
+				<span className="w-24 text-xs text-muted-foreground">Static</span>
 				<SwitcherPill
 					labelAriaLabel="Project default"
 					triggerAriaLabel="Switch project. Current: default"
@@ -121,7 +121,7 @@ export const LabelVariants: Story = {
 					<SwitcherDropdownMenu contextLabel="Projects">
 						{() => (
 							<SwitcherRow active onSelect={() => {}}>
-								<span className="text-foreground flex-1 truncate text-sm">
+								<span className="flex-1 truncate text-sm text-foreground">
 									default
 								</span>
 							</SwitcherRow>
@@ -146,11 +146,11 @@ export const RichLabel: Story = {
 			triggerAriaLabel="Switch flow. Current: customer-churn-prediction"
 			label={
 				<span className="flex items-center gap-1.5">
-					<GitBranch className="text-muted-foreground size-3.5" aria-hidden />
+					<GitBranch className="size-3.5 text-muted-foreground" aria-hidden />
 					<span className="max-w-44 truncate">customer-churn-prediction</span>
 					<Badge
 						variant="outline"
-						className="text-2xs h-4 shrink-0 px-1.5 font-mono"
+						className="h-4 shrink-0 px-1.5 font-mono text-2xs"
 					>
 						v12
 					</Badge>
@@ -160,7 +160,7 @@ export const RichLabel: Story = {
 			<SwitcherDropdownMenu contextLabel="Flows">
 				{() => (
 					<SwitcherRow active onSelect={() => {}}>
-						<span className="text-foreground flex-1 truncate text-sm">
+						<span className="flex-1 truncate text-sm text-foreground">
 							customer-churn-prediction
 						</span>
 					</SwitcherRow>
@@ -191,7 +191,7 @@ export const LongLabel: Story = {
 				<SwitcherDropdownMenu contextLabel="Workspaces">
 					{() => (
 						<SwitcherRow active onSelect={() => {}}>
-							<span className="text-foreground flex-1 truncate text-sm">
+							<span className="flex-1 truncate text-sm text-foreground">
 								zenml-eu-central-production-inference-cluster
 							</span>
 						</SwitcherRow>
@@ -217,29 +217,29 @@ export const SwitcherRows: Story = {
 			<div
 				role="menu"
 				aria-label="Workspaces"
-				className="border-border bg-popover w-72 rounded-md border p-1"
+				className="w-72 rounded-md border border-border bg-popover p-1"
 			>
 				<SwitcherRow active onSelect={() => {}}>
-					<span className="text-foreground min-w-0 flex-1 truncate text-sm font-medium">
+					<span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
 						zenml-eu-central
 					</span>
-					<span className="text-2xs text-muted-foreground flex shrink-0 items-center gap-1 tabular-nums">
+					<span className="flex shrink-0 items-center gap-1 text-2xs text-muted-foreground tabular-nums">
 						<Users className="size-3" aria-hidden />8
 					</span>
 				</SwitcherRow>
 				<SwitcherRow active={false} onSelect={() => {}}>
-					<span className="text-foreground min-w-0 flex-1 truncate text-sm font-medium">
+					<span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
 						zenml-us-east
 					</span>
-					<span className="text-2xs text-muted-foreground flex shrink-0 items-center gap-1 tabular-nums">
+					<span className="flex shrink-0 items-center gap-1 text-2xs text-muted-foreground tabular-nums">
 						<Users className="size-3" aria-hidden />5
 					</span>
 				</SwitcherRow>
 				<SwitcherRow active={false} onSelect={() => {}}>
-					<span className="text-foreground min-w-0 flex-1 truncate text-sm font-medium">
+					<span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
 						research-sandbox
 					</span>
-					<span className="text-2xs text-muted-foreground flex shrink-0 items-center gap-1 tabular-nums">
+					<span className="flex shrink-0 items-center gap-1 text-2xs text-muted-foreground tabular-nums">
 						<Users className="size-3" aria-hidden />2
 					</span>
 				</SwitcherRow>
@@ -254,7 +254,7 @@ export const SwitcherRows: Story = {
  */
 export const Empty: Story = {
 	render: () => (
-		<div className="border-border bg-popover w-72 rounded-md border">
+		<div className="w-72 rounded-md border border-border bg-popover">
 			<SwitcherEmpty noun="workspaces" query="staging" />
 		</div>
 	),
@@ -277,7 +277,7 @@ export const Composed: Story = {
 				<SwitcherDropdownMenu contextLabel="Workspaces">
 					{() => (
 						<SwitcherRow active onSelect={() => {}}>
-							<span className="text-foreground flex-1 truncate text-sm font-medium">
+							<span className="flex-1 truncate text-sm font-medium text-foreground">
 								zenml-eu-central
 							</span>
 						</SwitcherRow>
@@ -294,7 +294,7 @@ export const Composed: Story = {
 				<SwitcherDropdownMenu contextLabel="Projects">
 					{() => (
 						<SwitcherRow active onSelect={() => {}}>
-							<span className="text-foreground flex-1 truncate text-sm">
+							<span className="flex-1 truncate text-sm text-foreground">
 								default
 							</span>
 						</SwitcherRow>
@@ -313,7 +313,7 @@ export const Composed: Story = {
 				<SwitcherDropdownMenu contextLabel="Flows">
 					{() => (
 						<SwitcherRow active onSelect={() => {}}>
-							<span className="text-foreground flex-1 truncate text-sm">
+							<span className="flex-1 truncate text-sm text-foreground">
 								customer-churn-prediction
 							</span>
 						</SwitcherRow>

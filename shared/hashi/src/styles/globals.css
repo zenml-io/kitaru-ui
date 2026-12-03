@@ -4,18 +4,15 @@
 @import "@fontsource/inter/700.css";
 @import "@fontsource/jetbrains-mono/400.css";
 @import "@fontsource/jetbrains-mono/500.css";
+@import "@fontsource/rethink-sans/400.css";
+@import "@fontsource/rethink-sans/500.css";
+@import "@fontsource/rethink-sans/600.css";
 
 @import "tailwindcss";
 @import "tw-animate-css";
 
 /* ZenML reference palettes (raw tokens, no semantic mapping here) */
 @import "./zenml-palettes.css";
-
-/* The temporary ZenML Pro legacy brand is NOT imported here. It ships as its
-   own entry, "@zenml/hashi/zenml-pro-legacy.css", imported after this file by
-   the Pro app only. Keeping it out of the shared stylesheet stops it reaching
-   consumers that will never use it (kitaru-ui pulls this file in), and letting
-   source order do the work means its blocks need no specificity qualifier. */
 
 /* Make Tailwind scan hashi's own sources when consumed from an app. Without
    this, classes that appear only inside hashi sources (e.g.
@@ -29,11 +26,33 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Reduced motion comes from the OS setting or from a page toggle that sets
+   <html data-reduced-motion> (see use-motion-preference.ts), so every
+   motion-reduce and motion-safe style follows both */
+@custom-variant motion-reduce {
+	@media (prefers-reduced-motion: reduce) {
+		@slot;
+	}
+	&:where(:root[data-reduced-motion] *) {
+		@slot;
+	}
+}
+@custom-variant motion-safe {
+	@media (prefers-reduced-motion: no-preference) {
+		&:where(:root:not([data-reduced-motion]) *) {
+			@slot;
+		}
+	}
+}
+
 /* JSON viewer token colors — matching our warm palette */
 :root {
-	--code-keyword: oklch(0.53 0.12 62);
-	--code-string: oklch(0.48 0.1 145);
-	--code-constant: oklch(0.57 0.13 62);
+	/* Rebrand ramps; orange sits a step below 600 so keywords pass AA on cream */
+	--code-keyword: oklch(0.54 0.135 50);
+	--code-string: oklch(0.51 0.15 145);
+	--code-constant: var(--zen-magenta-600);
+	--code-function: var(--zen-blue-700);
+	--code-type: var(--zen-purple-600);
 	--code-muted: oklch(0.59 0.02 70);
 
 	/* Inverted code tokens for tooltips (dark bg in light mode → bright tokens) */
@@ -42,9 +61,11 @@
 	--tooltip-code-muted: oklch(0.54 0.02 60);
 }
 .dark {
-	--code-keyword: oklch(0.7 0.13 62);
+	--code-keyword: var(--zen-orange-400);
 	--code-string: oklch(0.71 0.1 145);
-	--code-constant: oklch(0.7 0.13 62);
+	--code-constant: var(--zen-magenta-400);
+	--code-function: var(--zen-blue-500);
+	--code-type: var(--zen-purple-400);
 	--code-muted: oklch(0.54 0.02 60);
 
 	/* Inverted code tokens for tooltips (light bg in dark mode → subdued tokens) */
@@ -130,6 +151,30 @@
 	--info-text: oklch(0.5 0.15 260);
 	--accent-teal-text: oklch(0.49 0.087 182.5);
 	--status-archived-text: oklch(0.49 0.015 240);
+	/* AA companion for muted-foreground where it carries small text rather
+	   than decoration (Kitaru boards' --color-muted-foreground-text): the
+	   base token measures 3.5:1 on card. */
+	--muted-foreground-text: oklch(0.47 0.025 63);
+
+	/* Annotation tag vocabulary (Paper page 16, "Annotation & review"). Five
+	   seeded tags; created tags reuse accent-teal. Bases are the Kitaru light
+	   chart hues, so a tag swatch reads as part of the same palette.
+	   USAGE: swatches and dots take the base, chip fills take -muted (declared
+	   in @theme below), chip LABELS take -text. Never put a base on text — as
+	   a label on its own 12% tint the bases measure 1.53:1 to 3.26:1. */
+	--tag-out-of-date: oklch(0.7728 0.1624 67.6693);
+	--tag-made-up: oklch(0.6355 0.0694 206.7677);
+	--tag-wrong: oklch(0.6226 0.1 35.0408);
+	--tag-unclear: oklch(0.84 0.0474 90.895);
+	--tag-good: oklch(0.8046 0.1212 144.9795);
+	/* Same hue held at the darkest in-gamut L that clears 4.6:1 on its own 12%
+	   tint and 4.5:1 on card. out-of-date is chroma-capped at 0.115: orange runs
+	   out of sRGB gamut above that at this lightness. */
+	--tag-out-of-date-text: oklch(0.535 0.115 67.6693);
+	--tag-made-up-text: oklch(0.515 0.069 206.7677);
+	--tag-wrong-text: oklch(0.528 0.1 35.0408);
+	--tag-unclear-text: oklch(0.535 0.047 90.895);
+	--tag-good-text: oklch(0.522 0.121 144.9795);
 
 	/* Heat map scale */
 	--heat-low: 0.94 0.03 60;
@@ -159,6 +204,9 @@
 		0 8px 10px -1px hsl(var(--shadow-color) / 0.1);
 	--shadow-2xl: 0 1px 3px 0px hsl(var(--shadow-color) / 0.25);
 	--shadow-accent: 0 4px 16px oklch(0.53 0.075 130 / 0.2);
+	/* The rail's active tile: a hairline ring plus a soft lift. */
+	--shadow-active:
+		0 1px 2px 0 hsl(var(--shadow-color) / 0.12), 0 0 0 1px var(--border);
 
 	/* Brand-mark identity tile (compact mark used in the leftmost navbar slot).
 	   ZenML: lightest green surface with a deep green icon. Kitaru overrides
@@ -171,8 +219,8 @@
 	/* Workspace-type marks (WorkspaceAvatar gradient, WorkspaceTypeVersionBadge
 	   pill). These are type-anchored, not theme-anchored: a workspace shows its
 	   own type wherever it is rendered. Only the zenml set is tokenized, because
-	   "the ZenML brand colour" is the one value that legitimately differs per
-	   brand — the legacy Pro theme restates it in purple. The kitaru palette
+	   "the ZenML brand colour" is the one value that may differ per brand.
+	   The kitaru palette
 	   stays inline in the components on purpose: Kitaru marks are never
 	   theme-bound. Values below are the current greens, unchanged. */
 	--ws-mark-zenml-from: oklch(0.78 0.11 145);
@@ -188,18 +236,14 @@
 	   reads these positionally and holds no colour of its own.
 
 	   Literal oklch rather than Tailwind's --color-<hue>-<step> vars on purpose:
-	   consuming apps redefine names in that namespace (zenml-pro-ui declares
-	   --color-blue-* as bare HSL triplets in @layer base, which outranks
-	   Tailwind's @layer theme), so a var reference there resolves to a non-colour
-	   and the declaration is dropped. Values below are Tailwind's, frozen.
+	   a consuming app may redefine names in that namespace, so the tints stay
+	   independent of it. Values below are Tailwind's, frozen.
 
 	   Slot 0 is the plain avatar-fallback surface and rides --muted, so it
 	   follows light and dark with no restatement. Its text is
 	   --secondary-foreground, not the --muted-foreground an untinted fallback
-	   uses: that pairing sinks to 2.95:1 under Kitaru and 4.39:1 under the
-	   legacy brand, both short of AA for 10px bold. Slots 0 and 5 swap under
-	   zenml-pro-legacy.css, which leads with purple and closes with the
-	   fallback. Every pair clears 4.5:1 in every brand and mode. */
+	   uses: that pairing sinks to 2.95:1 under Kitaru, short of AA for 10px
+	   bold. Every pair clears 4.5:1 in every brand and mode. */
 	--member-tint-0-bg: var(--muted);
 	--member-tint-0-fg: var(--secondary-foreground);
 	--member-tint-1-bg: oklch(93.2% 0.032 255.585);
@@ -212,6 +256,9 @@
 	--member-tint-4-fg: oklch(47% 0.157 37.304);
 	--member-tint-5-bg: oklch(94.6% 0.033 307.174);
 	--member-tint-5-fg: oklch(43.8% 0.218 303.724);
+
+	/* The avatar's inner ring: today's after:border-black/10. */
+	--avatar-border: color-mix(in oklab, black 10%, transparent);
 }
 
 /* Dark = ZenML dark (was previously [data-app="zenml"].dark). */
@@ -299,6 +346,24 @@
 	--info-text: oklch(0.76 0.124 260);
 	--accent-teal-text: oklch(0.81 0.123 182.5);
 	--status-archived-text: oklch(0.76 0.02 240);
+	/* Dark muted-foreground is already bright enough as chip/small text. */
+	--muted-foreground-text: var(--muted-foreground);
+
+	/* Annotation tags, dark. The hue is held from light so a tag keeps its
+	   identity across a theme flip; L lifts and C eases per the dark-mode rule.
+	   -text values clear 5.9:1 on their own tint and 7:1 on card; wrong-text is
+	   chroma-capped at 0.095 for gamut. */
+	--tag-out-of-date: oklch(0.74 0.145 67.6693);
+	--tag-made-up: oklch(0.7 0.075 206.7677);
+	--tag-wrong: oklch(0.68 0.115 35.0408);
+	--tag-unclear: oklch(0.8 0.052 90.895);
+	--tag-good: oklch(0.76 0.125 144.9795);
+	--tag-out-of-date-text: oklch(0.82 0.135 67.6693);
+	--tag-made-up-text: oklch(0.81 0.072 206.7677);
+	--tag-wrong-text: oklch(0.81 0.095 35.0408);
+	--tag-unclear-text: oklch(0.86 0.05 90.895);
+	--tag-good-text: oklch(0.82 0.12 144.9795);
+
 	--heat-low: 0.32 0.03 60;
 	--heat-med: 0.4 0.05 50;
 	--heat-high: 0.48 0.08 45;
@@ -307,6 +372,9 @@
 	   tile sits as a darker green surface with a light green icon. */
 	--brand-mark-bg: var(--zen-green-granite); /* #3C4C38 */
 	--brand-mark-fg: var(--zen-green-porcelain); /* #F6F9F1 */
+
+	/* Today's dark:after:border-white/10. */
+	--avatar-border: color-mix(in oklab, white 10%, transparent);
 }
 
 /*
@@ -351,12 +419,10 @@
 	--shadow-color: 30 40% 8%;
 	--shadow-accent: 0 4px 16px oklch(0.7171 0.1347 57.2915 / 0.2);
 
-	/* Brand-mark identity tile — Kitaru light: lightest warm cream surface
-	   with the brand orange icon. */
-	--brand-mark-bg: oklch(0.9784 0.0056 64); /* #FCF7F3 — Kitaru light surface */
-	--brand-mark-fg: oklch(
-		0.6886 0.1839 46.97
-	); /* #EB711A — Kitaru brand orange */
+	/* Brand-mark identity tile — Kitaru light: a very light orange tint with
+	   the ink mark, the same weight as ZenML's porcelain tile. */
+	--brand-mark-bg: var(--kitaru-mark-tint);
+	--brand-mark-fg: var(--kitaru-mark-ink);
 }
 
 [data-app="kitaru"].dark {
@@ -407,13 +473,715 @@
 	--warning: oklch(0.78 0.15 70);
 	--info: oklch(0.72 0.15 260);
 
-	/* Brand-mark identity tile — Kitaru dark: deeper warm surface with the
-	   brand orange icon. Avoids the very low-chroma --accent so the orange
-	   identity stays visible against the dark canvas. */
-	--brand-mark-bg: oklch(0.32 0.05 55);
-	--brand-mark-fg: oklch(
-		0.6886 0.1839 46.97
-	); /* #EB711A — Kitaru brand orange */
+	/* Brand-mark identity tile — Kitaru dark: warm brown with the tint as the
+	   mark, mirroring ZenML's granite/porcelain flip. */
+	--brand-mark-bg: var(--kitaru-mark-brown);
+	--brand-mark-fg: var(--kitaru-mark-tint);
+}
+
+/*
+ * Semantic tokens added for Kaizen. Every value aliases an existing token so
+ * ZenML, Kitaru and Pro compute exactly what their utilities did before; only
+ * the Kaizen block below sets literals. The selector matches every scope that
+ * defines the base tokens (html, .dark, and the [data-app] wrappers Pro mounts
+ * below the root), so each alias resolves against the nearest scope, like the
+ * per-element color-mix it replaces. Must stay above the brand blocks that
+ * override it.
+ */
+:root,
+.dark,
+[data-app] {
+	/* Run graph roles (shared/zenml's run graph and the prototype's DAG). They
+	   live in the theme blocks so Pro's scope prefixer switches them with the
+	   rest of the theme; other brands keep today's tokens, Kaizen overrides. */
+	--artifact-data: var(--chart-1);
+	--artifact-model: var(--chart-3);
+	--artifact-schema: var(--chart-5);
+	--artifact-analysis: var(--chart-4);
+	--artifact-statistics: color-mix(
+		in oklab,
+		var(--chart-1) 50%,
+		var(--tertiary-foreground)
+	);
+	--artifact-service: var(--chart-2);
+	--artifact-other: var(--tertiary-foreground);
+	/* How much of the type color tints the icon's round ground */
+	--artifact-tint: 16%;
+	--run-graph-success: var(--success);
+	--run-graph-success-text: var(--success-text);
+	--run-graph-destructive: var(--destructive);
+	--run-graph-selected: var(--primary);
+	/* 12% tints: moved out of @theme inline so a brand can set a literal. */
+	--primary-muted: color-mix(in oklab, var(--primary) 12%, transparent);
+	--success-muted: color-mix(in oklab, var(--success) 12%, transparent);
+	--warning-muted: color-mix(in oklab, var(--warning) 12%, transparent);
+	--destructive-muted: color-mix(in oklab, var(--destructive) 12%, transparent);
+
+	--selected: var(--accent);
+	--footer: var(--secondary);
+	--bubble: var(--accent);
+	--terminal: var(--foreground);
+	--tertiary-foreground: var(--muted-foreground);
+	--faint-foreground: var(--muted-foreground);
+	--keycap: var(--secondary-foreground);
+	--divider: var(--border);
+	--chip-border: var(--border);
+	--connector: var(--border);
+	--status-running: var(--warning);
+	--primary-wash: var(--primary-muted);
+	--primary-border: var(--primary);
+	--selection: var(--primary);
+	--warning-border: var(--warning);
+	--warning-bar: var(--warning);
+	--destructive-border: var(--destructive);
+	--diff-del: var(--destructive-muted);
+	--diff-add: var(--success-muted);
+
+	/* Control geometry: today's Button classes as vars. Sizes are named for
+	   Hashi's variants (default, sm, xs, lg); a brand overrides the values. */
+	--control-height: 2.25rem;
+	--control-height-sm: 2rem;
+	--control-height-xs: 1.5rem;
+	--control-height-lg: 2.5rem;
+	--control-px: 1rem;
+	--control-px-sm: 0.75rem;
+	--control-px-xs: 0.5rem;
+	--control-px-lg: 1.5rem;
+	--control-px-icon: 0.75rem;
+	--control-px-icon-sm: 0.625rem;
+	--control-px-icon-xs: 0.375rem;
+	--control-px-icon-lg: 1rem;
+	--control-gap: 0.5rem;
+	--control-gap-sm: 0.375rem;
+	--control-gap-xs: 0.25rem;
+	--control-radius: var(--radius-md);
+	--control-press: 1;
+	/* Cards that act on a press: only Kaizen moves them (see the scoped rule) */
+	--card-press: 1;
+	--control-disabled-opacity: 0.5;
+	/* Guaranteed-invalid by default: ghost padding falls back to each size's
+	   own value, and ghost text color keeps inheriting. */
+	--control-px-ghost: initial;
+	--button-ghost-foreground: initial;
+
+	/* Field geometry: today's Input, Textarea and Select trigger classes as
+	   vars. The textarea keeps its own padding and radius. --field-ring is
+	   not set here: it resolves --ring where the field sits (see the
+	   focus-visible class), and a brand may set it. */
+	--field-height: 2.25rem;
+	--field-height-sm: 2rem;
+	--field-px: 0.75rem;
+	--field-px-textarea: 0.625rem;
+	--field-radius: var(--radius-md);
+	--field-radius-textarea: var(--radius-lg);
+	/* 16px under md stops iOS zoom; Kaizen sets both pairs to 14px. */
+	--field-text: 1rem;
+	--field-leading: calc(1.5 / 1);
+	--field-text-md: 0.875rem;
+	--field-leading-md: calc(1.25 / 0.875);
+	/* content grows the textarea with its text; fixed honors rows. */
+	--field-sizing-textarea: content;
+
+	/* Tabs geometry: today's Tabs classes as vars. The underline offset and
+	   bottom padding apply to the line variant's per-tab bar. */
+	--tabs-list-height: 2.25rem;
+	--tabs-list-padding: 3px;
+	--tabs-gap: 0.25rem;
+	--tabs-trigger-height: calc(100% - 1px);
+	--tabs-trigger-px: 0.5rem;
+	--tabs-trigger-py: 0.25rem;
+	--tabs-trigger-pb: var(--tabs-trigger-py);
+	--tabs-underline-offset: -5px;
+	--tabs-foreground: color-mix(in oklab, var(--foreground) 75%, transparent);
+	/* Today's text-sm and zero margin; TabsList size sm and Kaizen retune them. */
+	--tabs-font-size: 0.875rem;
+	--tabs-line-height: calc(1.25 / 0.875);
+	--tabs-trigger-mb: 0;
+
+	/* Badge geometry: today's Badge classes as vars. */
+	--badge-px: 0.5rem;
+	--badge-py: 0.125rem;
+	--badge-border: 1px;
+	--badge-weight: 500;
+
+	/* Avatar fallback text: today's text-sm, and text-xs at sm and xs.
+	   `initial` leaves the weight var invalid, so the weight inherits. */
+	--avatar-text: 0.875rem;
+	--avatar-leading: calc(1.25 / 0.875);
+	--avatar-text-sm: 0.75rem;
+	--avatar-leading-sm: calc(1 / 0.75);
+	--avatar-text-xs: 0.75rem;
+	--avatar-leading-xs: calc(1 / 0.75);
+	--avatar-weight: initial;
+	/* Lead padding when an svg leads the label, the bold neutral text, and the
+	   light success, warning and destructive grounds: today's classes as vars
+	   (bg-success/15 compiles to this color-mix). */
+	--badge-px-icon: var(--badge-px);
+	--badge-neutral-foreground: var(--muted-foreground);
+	--badge-success-muted: color-mix(in oklab, var(--success) 15%, transparent);
+	--badge-warning-muted: color-mix(in oklab, var(--warning) 15%, transparent);
+	--badge-destructive-muted: color-mix(
+		in oklab,
+		var(--destructive) 15%,
+		transparent
+	);
+
+	/* Checkbox edge: today's border-input as a var. */
+	--checkbox-border: var(--input);
+
+	/* DataTable's selection column: its width and the space left of the box.
+	   8px of padding and a 16px box with none on the right make 24px. */
+	--table-select-lane: 1.5rem;
+	--table-select-pad: 0.5rem;
+
+	/* SegmentedChoice: today's classes as vars. The group has no track, so
+	   items stand as separate bordered boxes; the selected-* pair is the
+	   primary tone only. */
+	--segmented-bg: transparent;
+	--segmented-radius: 0;
+	--segmented-padding: 0;
+	--segmented-gap: 0.5rem;
+	--segmented-width: auto;
+	--segmented-item-py: 0.375rem;
+	--segmented-item-border: 1px;
+	--segmented-item-radius: var(--radius-md);
+	--segmented-item-bg: var(--card);
+	--segmented-foreground: var(--foreground);
+	--segmented-weight: 500;
+	--segmented-selected-bg: var(--primary-muted);
+	--segmented-selected-foreground: var(--primary-text);
+	--segmented-hover-bg: var(--secondary);
+	--segmented-description-selected-opacity: 1;
+
+	/* Tooltip shell: today's TooltipContent classes as vars. The shadow is a
+	   transparent zero shadow because `none` inside Tailwind's stacked
+	   box-shadow list would invalidate the declaration. `initial` leaves the
+	   weight var invalid, so font-weight keeps inheriting. */
+	--tooltip-radius: var(--radius-md);
+	--tooltip-px: 0.75rem;
+	--tooltip-weight: initial;
+	/* PropertyList values: `initial` keeps them inheriting the surrounding weight. */
+	--property-value-weight: initial;
+	/* StatusMark's waiting glyphs: today three bare dots; Kaizen draws a
+	   ringed glyph per status (ringed dots, or a dashed ring). */
+	--status-mark-dots: inline;
+	--status-mark-ring-dots: none;
+	/* Initializing and provisioning: the primary colour; Kaizen draws them muted. */
+	--status-mark-setup-tone: var(--primary);
+	/* Completed and failed marks; Kaizen dark lifts them off its dark ground. */
+	--status-mark-success: var(--success);
+	--status-mark-failed: var(--destructive);
+	/* Table text: DataTable cells after the first, and TableIdentityCell's ID
+	   line and its hover copy button. Today's sizes; hosts can set smaller ones.
+	   --identity-subtitle-leading is left unset, so the ID line inherits its
+	   line height as it always has; hosts set it alongside a smaller size. */
+	--data-table-cell-size: var(--text-sm);
+	--identity-subtitle-size: var(--text-2xs);
+	--identity-copy-size: var(--control-height-xs);
+	--identity-copy-icon: 0.875rem;
+	--tooltip-shadow: 0 0 #0000;
+	/* The note sits on the inverted foreground ground, where the muted text
+	   tokens fail contrast; a dimmed background stays readable in both modes. */
+	--tooltip-note: color-mix(in oklab, var(--background) 70%, transparent);
+	/* Keycaps sit on the same inverted ground: a chip lifted a fifth of the
+	   way toward the page background, with background-colored text, reads in
+	   light and dark alike. */
+	--tooltip-kbd: color-mix(in oklab, var(--background) 20%, var(--foreground));
+	--tooltip-kbd-foreground: var(--background);
+	/* The tooltip's ground and ink, inverted from the page by default. */
+	--tooltip-bg: var(--foreground);
+	--tooltip-foreground: var(--background);
+
+	/* Dialog and AlertDialog shells: today's classes as vars. The alert pair
+	   aliases the dialog pair so a brand can split them. Header gap and title
+	   type are unset here: each primitive's class falls back to its own value
+	   (alert 6px and 18/28, dialog 8px and 18/18). */
+	--dialog-backdrop: color-mix(in oklab, var(--color-black) 50%, transparent);
+	--alert-dialog-backdrop: var(--dialog-backdrop);
+	--dialog-bg: var(--background);
+	--dialog-radius: var(--radius-lg);
+	--dialog-shadow: var(--shadow-lg);
+	--alert-dialog-shadow: var(--dialog-shadow);
+	--dialog-padding: 1.5rem;
+	--dialog-gap: 1rem;
+	--dialog-max-width: 32rem;
+	--dialog-header-gap: initial;
+	--dialog-title-size: initial;
+	--dialog-title-leading: initial;
+	--dialog-description: var(--muted-foreground);
+
+	/* DropdownMenu and Popover shells: today's classes as vars. The popup and
+	   its groups stay block, so the gap only applies where a brand turns them
+	   into a flex column. Rows with a leading icon keep the plain row's height
+	   and gap until a brand sets them. Icon-row geometry keys on a leading
+	   svg, so a label must sit in a span, and tile- or avatar-led rows need
+	   composition until a lead prop exists. */
+	--menu-radius: var(--radius-md);
+	--menu-padding: 0.25rem;
+	--menu-display: block;
+	--menu-gap: 0;
+	--menu-item-height-icon: auto;
+	--menu-item-gap-icon: 0.5rem;
+	--menu-icon-size: 1rem;
+	--menu-icon-color: var(--muted-foreground);
+	--menu-separator: var(--border);
+	--menu-separator-mx: -0.25rem;
+	--menu-separator-my: 0.25rem;
+
+	/* Calendar and DateTimePicker: day cells, their text and the popup corner. */
+	--calendar-cell: 2rem;
+	--calendar-day-text: var(--text-sm);
+	--calendar-day-leading: var(--text-sm--line-height);
+	--calendar-popup-radius: var(--menu-radius);
+
+	/* Toast: the colors the Toaster hands sonner, today's popover values. */
+	--toast-bg: var(--popover);
+	--toast-foreground: var(--popover-foreground);
+	--toast-border: var(--border);
+}
+
+/*
+ * Kaizen: warm stone and sage, light-only until its dark palette lands. Sets
+ * only tokens that already exist; every value is the prototype's, as oklch
+ * generated from the hex in each comment. Tokens the prototype never draws
+ * (info, teal, charts, sidebar accent, status foregrounds, archived, member
+ * tints 4 and 5) are signed-off picks from the same palette. Sits after the
+ * Kitaru blocks because brands win on source order, not specificity. --radius
+ * stays at the 0.5rem default.
+ */
+[data-app="kaizen"] {
+	/* Run graph: one distinct hue per artifact type, and a more saturated
+	   completed green, 3.65:1 on white */
+	--artifact-data: var(--warning-text);
+	--artifact-model: var(--zen-orange-600);
+	--artifact-schema: var(--keycap);
+	--artifact-analysis: var(--zen-blue-700);
+	--artifact-statistics: var(--zen-magenta-600);
+	--artifact-other: var(--zen-purple-600);
+	--artifact-tint: 18%;
+	--run-graph-success: oklch(0.6 0.19 145);
+
+	/* Surfaces and text */
+	--background: oklch(0.9651 0.0074 80.721); /* #f6f3ee */
+	--foreground: oklch(0.362 0.0115 78.1728); /* #413d37 */
+	--card: oklch(1 0 0); /* #ffffff */
+	--card-foreground: oklch(0.362 0.0115 78.1728); /* #413d37 */
+	--popover: oklch(1 0 0); /* #ffffff */
+	--popover-foreground: oklch(0.362 0.0115 78.1728); /* #413d37 */
+
+	/* Sage */
+	--primary: oklch(0.5306 0.0763 130.2755); /* #5d7545 */
+	--primary-foreground: oklch(0.9738 0.0045 134.8495); /* #f5f7f4 */
+	--primary-text: oklch(0.5306 0.0763 130.2755); /* #5d7545 */
+
+	/* Surfaces and text */
+	--secondary: oklch(0.985 0.0041 91.4457); /* #fbfaf7 */
+	--secondary-foreground: oklch(0.4992 0.0249 60.3482); /* #6e6055 */
+	--muted: oklch(0.9498 0.0086 84.5732); /* #f1eee8 */
+	--muted-foreground: oklch(0.5604 0.02 72.912); /* #7c7368 */
+	--muted-foreground-text: oklch(0.4992 0.0249 60.3482); /* #6e6055 */
+	--accent: oklch(0.9412 0.0103 81.7949); /* #efebe4 */
+	--accent-foreground: oklch(0.362 0.0115 78.1728); /* #413d37 */
+
+	/* Lines and focus */
+	--border: oklch(0.9206 0.012 79.7826); /* #e9e4dc */
+	--input: oklch(0.8809 0.0122 79.7805); /* #dcd7cf */
+	--ring: oklch(0.5306 0.0763 130.2755); /* #5d7545 */
+
+	/* Sidebar */
+	--sidebar: oklch(0.9651 0.0074 80.721); /* #f6f3ee */
+	--sidebar-foreground: oklch(0.362 0.0115 78.1728); /* #413d37 */
+	--sidebar-primary: oklch(0.5306 0.0763 130.2755); /* #5d7545 */
+	--sidebar-primary-foreground: oklch(0.9738 0.0045 134.8495); /* #f5f7f4 */
+	--sidebar-accent: oklch(0.9412 0.0103 81.7949); /* #efebe4 */
+	--sidebar-accent-foreground: oklch(0.362 0.0115 78.1728); /* #413d37 */
+	--sidebar-border: oklch(0.9206 0.012 79.7826); /* #e9e4dc */
+	--sidebar-ring: oklch(0.5306 0.0763 130.2755); /* #5d7545 */
+
+	/* Status */
+	--success: oklch(0.5501 0.1398 145.1413); /* #308639 */
+	--success-foreground: oklch(1 0 0); /* #ffffff */
+	--success-text: oklch(0.4804 0.1404 144.9452); /* #157123 */
+	--warning: oklch(0.6198 0.1204 74.8559); /* #b07a1f */
+	--warning-foreground: oklch(1 0 0); /* #ffffff */
+	--warning-text: oklch(0.5167 0.1016 74.435); /* #8a5e14 */
+	--destructive: oklch(0.4979 0.1392 22.5908); /* #a33a3c */
+	--destructive-foreground: oklch(1 0 0); /* #ffffff */
+	--destructive-text: oklch(0.4979 0.1392 22.5908); /* #a33a3c */
+	--info: oklch(0.4544 0.0813 217.294); /* #006174 */
+	--info-foreground: oklch(1 0 0); /* #ffffff */
+	--info-text: oklch(0.4544 0.0813 217.294); /* #006174 */
+	--accent-teal: oklch(0.4544 0.0813 217.294); /* #006174 */
+	--accent-teal-foreground: oklch(1 0 0); /* #ffffff */
+	--accent-teal-text: oklch(0.4544 0.0813 217.294); /* #006174 */
+	--status-archived: oklch(0.6004 0.0231 67.3643); /* #8a7e72 */
+	--status-archived-text: oklch(0.4992 0.0249 60.3482); /* #6e6055 */
+	--status-running: oklch(0.5306 0.0763 130.2755); /* #5d7545 */
+
+	/* Charts (Paper "Kaizen · Kitaru" page 13, K11). Categories in order; past 8,
+	   fold the rest into Other instead of repeating. */
+	--chart-1: oklch(0.709 0.1139 82.5777); /* #c49a45 */
+	--chart-2: oklch(0.4929 0.0763 135.1019); /* #4e6b3e */
+	--chart-3: oklch(0.6243 0.1198 50.5184); /* #c0703f */
+	--chart-4: oklch(0.6009 0.0476 188.6964); /* #5f8a86 */
+	--chart-5: oklch(0.3965 0.0387 139.4364); /* #3c4c38 */
+	--chart-6: oklch(0.7512 0.026 184.0173); /* #9db4b0 */
+	--chart-7: oklch(0.7974 0.0562 86.1031); /* #cdbb94 */
+	--chart-8: oklch(0.4957 0.0488 193.8297); /* #3f6b6a */
+	/* Meaning: fills for outcomes that are good, warning, neutral or bad. */
+	--chart-good: oklch(0.7405 0.0675 129.9453); /* #9db487 */
+	--chart-warning: oklch(0.791 0.0899 80.4652); /* #d9b577 */
+	--chart-neutral: oklch(0.8809 0.0122 79.7805); /* #dcd7cf */
+	--chart-bad: oklch(0.7063 0.0846 26.8044); /* #d08c84 */
+	/* Breakdowns where every slice is a failure, largest slice darkest. */
+	--chart-fail-1: oklch(0.498 0.1392 22.5908); /* #a33a3c */
+	--chart-fail-2: oklch(0.6323 0.1221 20.4718); /* #c9696a */
+	--chart-fail-3: oklch(0.7732 0.0727 18.8586); /* #e0a3a3 */
+	--chart-fail-4: oklch(0.8855 0.0337 20.0875); /* #efd1d0 */
+	/* One highlighted mark over stone context. A product's own charts take its focus. */
+	--chart-context: oklch(0.8356 0.0158 77.0551); /* #cfc8be */
+	--chart-focus: oklch(0.709 0.1139 82.5777); /* #c49a45 */
+	--chart-focus-kitaru: oklch(0.7172 0.1347 57.2915); /* #e28c46 */
+	--chart-focus-zenml: oklch(0.5307 0.0763 130.2755); /* #5d7545 */
+	/* A focus mark's value label, AA on the card */
+	--chart-focus-kitaru-text: oklch(0.5098 0.1232 57.0996); /* #995000 */
+	--chart-focus-zenml-text: oklch(0.4303 0.0748 130.0492); /* #42582a */
+	/* The same label set on the card itself, not on a pale seq-1 chip; dark lifts it */
+	--chart-focus-kitaru-label: var(--chart-focus-kitaru-text);
+	--chart-focus-zenml-label: var(--chart-focus-zenml-text);
+	/* Ordered values (bins, versions), lightest to darkest, per product. */
+	--chart-seq-kitaru-1: oklch(0.8932 0.0568 56.5863); /* #fad3b8 */
+	--chart-seq-kitaru-2: oklch(0.8196 0.1021 56.5342); /* #f7b382 */
+	--chart-seq-kitaru-3: oklch(0.7512 0.1425 53.8889); /* #f3934f */
+	--chart-seq-kitaru-4: oklch(0.682 0.1744 49.1674); /* #eb7119 */
+	--chart-seq-kitaru-5: oklch(0.5682 0.1407 50.0589); /* #b65916 */
+	--chart-seq-zenml-1: oklch(0.895 0.0403 114.9018); /* #dbe0c2 */
+	--chart-seq-zenml-2: oklch(0.8203 0.0506 122.5042); /* #becaa6 */
+	--chart-seq-zenml-3: oklch(0.7215 0.0637 127.3031); /* #9aad82 */
+	--chart-seq-zenml-4: oklch(0.5457 0.0448 139.4332); /* #63775e */
+	--chart-seq-zenml-5: oklch(0.3965 0.0387 139.4364); /* #3c4c38 */
+
+	/* Brand mark */
+	--brand-mark-bg: oklch(0.9687 0.011 123.4562); /* #f3f6ee */
+	--brand-mark-fg: oklch(0.5306 0.0763 130.2755); /* #5d7545 */
+
+	/* Member tints */
+	--member-tint-0-bg: oklch(0.9109 0.0208 121.8609); /* #dfe4d5 */
+	--member-tint-0-fg: oklch(0.4804 0.1404 144.9452); /* #157123 */
+	--member-tint-1-bg: oklch(0.9253 0.0351 289.226); /* #e5e3fd */
+	--member-tint-1-fg: oklch(0.4512 0.09 289.6665); /* #554c84 */
+	--member-tint-2-bg: oklch(0.9248 0.035 39.9862); /* #fcdfd5 */
+	--member-tint-2-fg: oklch(0.4505 0.0904 39.5415); /* #7f422d */
+	--member-tint-3-bg: oklch(0.9255 0.0352 214.4945); /* #cdedf5 */
+	--member-tint-3-fg: oklch(0.4544 0.0813 217.294); /* #006174 */
+	--member-tint-4-bg: oklch(0.9206 0.012 79.7826); /* #e9e4dc */
+	--member-tint-4-fg: oklch(0.4616 0.0177 70.6409); /* #5f574e */
+	--member-tint-5-bg: oklch(0.9688 0.02 84.5899); /* #fbf4e6 */
+	--member-tint-5-fg: oklch(0.5167 0.1016 74.435); /* #8a5e14 */
+
+	/* Semantic tokens: the prototype's own surfaces, text, lines and tints */
+	--selected: oklch(0.977 0.0067 115.7036); /* #f7f8f3 */
+	--footer: oklch(0.9798 0.0045 78.2983); /* #faf8f5 */
+	--bubble: oklch(0.9412 0.0103 81.7949); /* #efebe4 */
+	--terminal: oklch(0.2786 0.0084 75.2402); /* #2b2824 */
+	--tertiary-foreground: oklch(0.6004 0.0231 67.3643); /* #8a7e72 */
+	--faint-foreground: oklch(0.7485 0.0198 75.2711); /* #b5aca0 */
+	--keycap: oklch(0.4616 0.0177 70.6409); /* #5f574e */
+	--divider: oklch(0.9412 0.0103 81.7949); /* #efebe4 */
+	--chip-border: oklch(0.899 0.0133 82.4013); /* #e2ddd4 */
+	--connector: oklch(0.8356 0.0158 77.0551); /* #cfc8be */
+	--primary-muted: oklch(0.9357 0.0181 123.9807); /* #e7ecdf */
+	--primary-wash: oklch(0.9687 0.011 123.4562); /* #f3f6ee */
+	--primary-border: oklch(0.7276 0.0552 127.8036); /* #9dae89 */
+	--selection: oklch(0.9109 0.0208 121.8609); /* #dfe4d5 */
+	--warning-muted: oklch(0.9688 0.02 84.5899); /* #fbf4e6 */
+	--warning-border: oklch(0.89 0.0511 85.6996); /* #ead9b5 */
+	--warning-bar: oklch(0.791 0.0899 80.4652); /* #d9b577 */
+	--destructive-muted: oklch(0.9501 0.0116 37.4205); /* #f6ece9 */
+	--destructive-border: oklch(0.8623 0.0351 15.6419); /* #e8c9ca */
+	--diff-del: oklch(0.9459 0.0163 17.4459); /* #f8e9e9 */
+	--diff-add: oklch(0.9478 0.018 123.9761); /* #ebf0e3 */
+
+	/* Shadows: warm ink instead of ZenML's green. --shadow-color tints sm,
+	   lg and 2xl; the rest are the prototype's card, pop and palette values. */
+	--shadow-color: 36 8% 24%; /* #423e38 */
+	--shadow-2xs: 0 1px 2px 0 oklch(0.362 0.0115 78.1728 / 0.0588); /* card, #413d370f */
+	--shadow-xs: 0 1px 2px 0 oklch(0.362 0.0115 78.1728 / 0.0588); /* card, #413d370f */
+	--shadow-md:
+		0 1px 2px 0 oklch(0.362 0.0115 78.1728 / 0.0588),
+		0 8px 24px -6px oklch(0.362 0.0115 78.1728 / 0.149); /* pop, #413d370f and #413d3726 */
+	--shadow-xl:
+		0 16px 40px 0 oklch(0.362 0.0115 78.1728 / 0.1412),
+		0 1px 2px 0 oklch(0.362 0.0115 78.1728 / 0.0588); /* palette, #413d3724 and #413d370f */
+	--shadow-accent: 0 4px 16px oklch(0.5306 0.0763 130.2755 / 0.2);
+	--shadow-active:
+		0 1px 2px 0 oklch(0.362 0.0115 78.1728 / 0.1216), 0 0 0 1px var(--border); /* active tile, #413d371f and #e9e4dc */
+
+	--font-sans: "Rethink Sans", ui-sans-serif, system-ui, sans-serif;
+
+	/* Control geometry: prototype Button xl / lg / md / sm map to Hashi lg /
+	   default / sm / xs (36 / 32 / 28 / 24px). xl is the chat's action size,
+	   with 8px corners. Icon+label buttons keep the full padding. */
+	--control-height: 2rem;
+	--control-height-sm: 1.75rem;
+	--control-height-xs: 1.5rem;
+	--control-height-lg: 2.25rem;
+	--control-px: 0.75rem;
+	--control-px-sm: 0.625rem;
+	--control-px-xs: 0.5rem;
+	--control-px-lg: 1rem;
+	--control-px-icon: var(--control-px);
+	--control-px-icon-sm: var(--control-px-sm);
+	--control-px-icon-xs: var(--control-px-xs);
+	--control-px-icon-lg: var(--control-px-lg);
+	--control-gap: 0.375rem;
+	--control-gap-sm: 0.375rem;
+	--control-gap-xs: 0.25rem;
+	--control-radius: 4px;
+	--control-radius-lg: 0.5rem;
+	--control-press: 0.98;
+	--card-press: 0.99;
+	--control-disabled-opacity: 0.4;
+	/* Quiet (ghost with a label) buttons take 8px of side padding at every
+	   size, and their text rests muted until hover. */
+	--control-px-ghost: 0.5rem;
+	--button-ghost-foreground: var(--secondary-foreground);
+	--button-primary: var(--foreground);
+	--button-primary-foreground: var(--background);
+
+	/* Field geometry: prototype inputs are 36px with 10px padding and 8px
+	   radius, and a 15% sage halo on focus. */
+	--field-height: 2.25rem;
+	--field-height-sm: 2rem;
+	--field-px: 0.625rem;
+	--field-px-textarea: 0.625rem;
+	--field-radius: 0.5rem;
+	--field-radius-textarea: 0.5rem;
+	--field-ring: color-mix(in oklab, var(--ring) 15%, transparent);
+	--field-text: 0.875rem;
+	--field-leading: calc(1.25 / 0.875);
+	--field-text-md: 0.875rem;
+	--field-leading-md: calc(1.25 / 0.875);
+	/* Prototype textareas are sized by rows and scroll past them. */
+	--field-sizing-textarea: fixed;
+
+	/* Badge geometry: prototype chips have no border, 1px of vertical padding
+	   (an 18px Tag) and follow the surrounding weight. `initial` leaves the
+	   var invalid, so font-weight falls back to inherit; `inherit` would copy
+	   the :root 500 when data-app sits on a wrapper. */
+	--badge-px: 0.5rem;
+	--badge-py: 1px;
+	--badge-border: 0;
+	--badge-weight: initial;
+	/* Execution pills pull a leading mark 2px closer to the edge; tags read in
+	   the keycap ink; the light tints are the prototype's chip and wash grounds. */
+	--badge-px-icon: 0.375rem;
+	--badge-neutral-foreground: var(--keycap);
+	--badge-success-muted: var(--primary-muted);
+	--badge-warning-muted: var(--warning-muted);
+	--badge-destructive-muted: var(--destructive-muted);
+
+	/* The prototype's native checkbox has a dark UA edge; muted text keeps
+	   that weight in the palette. */
+	--checkbox-border: var(--muted-foreground);
+
+	/* The prototype's person discs: one tinted letter with no ring, 12/16
+	   semibold at 32px and 10/12 semibold at 24px and 20px. */
+	--avatar-border: transparent;
+	--avatar-text: 0.75rem;
+	--avatar-leading: calc(1 / 0.75);
+	--avatar-text-sm: 0.625rem;
+	--avatar-leading-sm: calc(0.75 / 0.625);
+	--avatar-text-xs: 0.625rem;
+	--avatar-leading-xs: calc(0.75 / 0.625);
+	--avatar-weight: 600;
+
+	/* The prototype's segmented control: borderless 28px items on a muted
+	   track that hugs its content, a solid sage selection, and idle labels
+	   that lift to ink on hover with no ground. */
+	--segmented-bg: var(--muted);
+	--segmented-radius: 0.5rem;
+	--segmented-padding: 0.125rem;
+	--segmented-gap: 0.125rem;
+	--segmented-width: fit-content;
+	--segmented-item-py: 0.25rem;
+	--segmented-item-border: 0;
+	--segmented-item-radius: var(--control-radius);
+	--segmented-item-bg: transparent;
+	--segmented-foreground: var(--secondary-foreground);
+	--segmented-weight: 400;
+	--segmented-selected-bg: var(--primary);
+	--segmented-selected-foreground: var(--primary-foreground);
+	--segmented-hover-bg: transparent;
+	/* A two-line segment's description, on the sage selection, at 75%. */
+	--segmented-description-selected-opacity: 0.75;
+
+	/* The prototype's Hint: a 4px-radius ink chip with 8px sides, a medium
+	   label and the pop shadow. */
+	--tooltip-radius: var(--control-radius);
+	--tooltip-px: 0.5rem;
+	--tooltip-weight: 500;
+	--property-value-weight: 500;
+	--status-mark-dots: none;
+	--status-mark-ring-dots: inline;
+	--status-mark-setup-tone: var(--tertiary-foreground);
+	--tooltip-shadow: var(--shadow-md);
+	--tooltip-note: var(--faint-foreground);
+	--tooltip-kbd: var(--keycap);
+	--tooltip-kbd-foreground: var(--border);
+
+	/* The prototype's confirm and sheet: white 12px-radius cards with 20px
+	   padding and gaps, an ink backdrop (40% behind a confirm, 20% behind a
+	   sheet), the pop and palette shadows, 16/24 titles and stone bodies. */
+	--dialog-backdrop: color-mix(in oklab, var(--foreground) 20%, transparent);
+	--alert-dialog-backdrop: color-mix(
+		in oklab,
+		var(--foreground) 40%,
+		transparent
+	);
+	--dialog-bg: var(--popover);
+	--dialog-radius: 0.75rem;
+	--dialog-shadow: var(--shadow-xl);
+	--alert-dialog-shadow: var(--shadow-md);
+	--dialog-padding: 1.25rem;
+	--dialog-gap: 1.25rem;
+	--dialog-max-width: 25rem;
+	--dialog-header-gap: 0.5rem;
+	--dialog-title-size: 1rem;
+	--dialog-title-leading: 1.5;
+	--dialog-description: var(--secondary-foreground);
+
+	/* The prototype's menus: 10px corners and a 6px inset, rows 2px apart in
+	   a flex column, 34px rows with a 10px gap when an icon leads, 14px icons
+	   in keycap ink, and a separator in the muted ground that stops at the
+	   inset. */
+	--menu-radius: 0.625rem;
+	--menu-padding: 0.375rem;
+	--menu-display: flex;
+	--menu-gap: 0.125rem;
+	--menu-item-height-icon: 2.125rem;
+	--menu-item-gap-icon: 0.625rem;
+	--menu-icon-size: 0.875rem;
+	--menu-icon-color: var(--keycap);
+	--menu-separator: var(--muted);
+	--menu-separator-mx: 0;
+	--menu-separator-my: 0.125rem;
+
+	/* The prototype's date picker (Paper R7.2): 13/16 day numbers and time,
+	   on an 8px card. */
+	--calendar-day-text: 0.8125rem;
+	--calendar-day-leading: 1rem;
+	--calendar-popup-radius: 0.5rem;
+
+	/* The prototype's toast: an ink chip with porcelain text. */
+	--toast-bg: var(--terminal);
+	--toast-foreground: var(--primary-foreground);
+}
+
+/* Kaizen's muted text is 4.0:1 on its own muted ground, so labels inside a muted surface (the toolbar's View, filter
+   chips, neutral pills) take the AA twin. Dark's twin is the same color, so only light moves. */
+[data-app="kaizen"] .bg-muted {
+	--muted-foreground: var(--muted-foreground-text);
+}
+
+/* Kaizen page tabs geometry: the prototype's page tabs. The list fills the
+   56px header and the tabs sit on its floor. The prototype's 11px of padding
+   plus its 2px bottom border is 13px of padding here, with the 2px underline
+   drawn over the last two. Scoped to the horizontal line variant so the
+   default pill and vertical tabs keep Hashi's values. */
+[data-app="kaizen"]
+	[data-slot="tabs"][data-orientation="horizontal"]
+	[data-slot="tabs-list"][data-variant="line"] {
+	--tabs-list-height: 100%;
+	--tabs-list-padding: 0;
+	--tabs-gap: 1.25rem;
+	--tabs-trigger-height: auto;
+	--tabs-trigger-px: 0;
+	--tabs-trigger-py: 0;
+	--tabs-trigger-pb: 13px;
+	--tabs-underline-offset: 0;
+	--tabs-foreground: var(--muted-foreground);
+}
+
+/* Kaizen panel tabs (tone foreground): a 56px panel header's tabs fill its
+   55px content height with the text centered above the 2px underline, 8px of
+   padding, 4px apart, closed in stone. */
+[data-app="kaizen"]
+	[data-slot="tabs"][data-orientation="horizontal"]
+	[data-slot="tabs-list"][data-variant="line"][data-tone="foreground"] {
+	--tabs-gap: 0.25rem;
+	--tabs-trigger-height: 100%;
+	--tabs-trigger-px: 0.5rem;
+	--tabs-trigger-pb: 2px;
+	--tabs-foreground: var(--secondary-foreground);
+}
+
+/* Kaizen drawer tabs: the list with one gliding indicator. Tabs size to their
+   text plus 12px for the underline, 18px apart, and overlap the list's 1px
+   bottom border so the indicator sits right above it. */
+[data-app="kaizen"]
+	[data-slot="tabs"][data-orientation="horizontal"]
+	[data-slot="tabs-list"][data-variant="line"][data-tone="foreground"]:has(
+		[data-slot="tabs-indicator"]
+	) {
+	--tabs-list-height: auto;
+	--tabs-gap: 1.125rem;
+	--tabs-trigger-height: auto;
+	--tabs-trigger-px: 0;
+	--tabs-trigger-pb: 12px;
+	--tabs-trigger-mb: -1px;
+	--tabs-foreground: var(--muted-foreground);
+}
+
+/* Kaizen compact tabs: the run drawer's 12px row, 10px above the text and
+   12px below with the underline, overlapping the list's bottom border. */
+[data-app="kaizen"]
+	[data-slot="tabs"][data-orientation="horizontal"]
+	[data-slot="tabs-list"][data-variant="line"][data-size="sm"] {
+	--tabs-list-height: auto;
+	--tabs-gap: 1.25rem;
+	--tabs-trigger-height: auto;
+	--tabs-trigger-px: 0;
+	--tabs-trigger-py: 10px;
+	--tabs-trigger-pb: 12px;
+	--tabs-trigger-mb: -1px;
+	--tabs-font-size: 0.75rem;
+	--tabs-line-height: 1rem;
+	--tabs-foreground: var(--muted-foreground);
+}
+
+/* Kitaru brand-mark primitives, shared by the app scope and the brand-explicit
+   tile below. Orange itself (#F4934F) stays on the favicon disc only. */
+:root {
+	--kitaru-mark-tint: oklch(0.955 0.025 65); /* ~#FCEEE2 — very light orange */
+	--kitaru-mark-ink: oklch(0.2314 0.0081 128.8569); /* #1C1E1A — Kitaru ink */
+	--kitaru-mark-brown: oklch(0.42 0.06 55); /* ~#6B4A33 — warm brown */
+}
+
+/*
+ * Brand-explicit marks. BrandMarkTile stamps `data-app-mark` on the tile so it
+ * always shows its own brand, even when rendered inside the other app's
+ * context (workspace switchers, showcases, the Storybook brand toggle). Without
+ * these the tile inherits whatever [data-app] happens to wrap it.
+ */
+[data-app-mark="zenml"] {
+	--brand-mark-bg: var(--zen-green-porcelain);
+	--brand-mark-fg: var(--zen-green-granite);
+}
+
+.dark [data-app-mark="zenml"] {
+	--brand-mark-bg: var(--zen-green-granite);
+	--brand-mark-fg: var(--zen-green-porcelain);
+}
+
+[data-app-mark="kitaru"] {
+	--brand-mark-bg: var(--kitaru-mark-tint);
+	--brand-mark-fg: var(--kitaru-mark-ink);
+}
+
+.dark [data-app-mark="kitaru"] {
+	--brand-mark-bg: var(--kitaru-mark-brown);
+	--brand-mark-fg: var(--kitaru-mark-tint);
 }
 
 /*
@@ -474,6 +1242,366 @@ html:not(.dark)
 	background-color: color-mix(in oklch, var(--secondary) 80%, transparent);
 }
 
+/* Kaizen mirror: the literal ZenML fill above would otherwise win on the
+   secondary button. One extra :not(.dark) outranks the html-scoped baseline
+   whether data-app sits on html or on a wrapper. */
+[data-app="kaizen"]:not(.dark) [data-slot="button"][data-variant="secondary"] {
+	background-color: var(--secondary);
+}
+[data-app="kaizen"]:not(.dark)
+	[data-slot="button"][data-variant="secondary"]:hover {
+	background-color: color-mix(in oklch, var(--secondary) 80%, transparent);
+}
+
+/* Kaizen's flow header icon sits a step lighter than its title. */
+[data-app="kaizen"] [data-slot="steps-sidebar-icon"] svg {
+	color: var(--tertiary-foreground);
+}
+
+/* Kaizen sets JetBrains Mono at 500 at most: only 400 and 500 are loaded,
+   and a heavier class would draw a synthesized bold. */
+[data-app="kaizen"] .font-mono:is(.font-semibold, .font-bold) {
+	font-weight: 500;
+}
+
+/* Kaizen cards with role="button" sink to --card-press, as the prototype's
+   pressable cards do; a static card never moves. The border color rides the
+   same 150 ms settle curve, which replaces the card's shadow transition
+   there. This rule owns transition-property for those cards, so a caller's
+   transition or active:scale utility does not apply to them. Scoped whole so
+   other brands keep their transition and stacking. */
+[data-app="kaizen"] [data-slot="card"][role="button"] {
+	transition-property: border-color, scale;
+	transition-duration: var(--motion-feedback);
+	transition-timing-function: var(--motion-ease-settle);
+}
+[data-app="kaizen"] [data-slot="card"][role="button"]:active {
+	scale: var(--card-press);
+}
+
+/* Kaizen's neutral pills sit on the muted chip, and a static pill does not
+   darken on hover. Outranks the html-scoped baseline the same way. */
+[data-app="kaizen"]:not(.dark)
+	[data-slot="badge"]:is([data-variant="secondary"], [data-emphasis="neutral"]),
+[data-app="kaizen"]:not(.dark)
+	[data-slot="badge"]:is(
+		[data-variant="secondary"],
+		[data-emphasis="neutral"]
+	):hover {
+	background-color: var(--muted);
+}
+
+/*
+ * Kaizen dark: the Candlelit stone palette. Brand accents (sage, amber, error,
+ * teal) are the light values; grounds and lines are the approved dark mock's;
+ * text on dark uses the lighter brand tint of each hue (sage line, amber bar,
+ * error border, teal tint). Washes mix an accent into the surface. Generated
+ * by the prototype's emit-dark-block.mjs; values sit in kaizen-dark-table.mjs.
+ */
+[data-app="kaizen"].dark,
+.dark [data-app="kaizen"] {
+	--background: oklch(0.2189 0.0065 78.1847); /* #1c1a17 */
+	--foreground: oklch(0.9651 0.0074 80.721); /* #f6f3ee */
+	--card: oklch(0.2496 0.0087 75.2025); /* #24211d */
+	--card-foreground: oklch(0.9651 0.0074 80.721); /* #f6f3ee */
+	--popover: oklch(0.2496 0.0087 75.2025); /* #24211d */
+	--popover-foreground: oklch(0.9651 0.0074 80.721); /* #f6f3ee */
+	--secondary: oklch(0.2358 0.0081 84.5909); /* #201e1a */
+	--secondary-foreground: oklch(0.7485 0.0198 75.2711); /* #b5aca0 */
+	--muted: oklch(0.2876 0.0107 73.4948); /* #2e2a25 */
+	--muted-foreground: oklch(0.7485 0.0198 75.2711); /* #b5aca0 */
+	--muted-foreground-text: oklch(0.7485 0.0198 75.2711); /* #b5aca0 */
+	--accent: oklch(0.2876 0.0107 73.4948); /* #2e2a25 */
+	--accent-foreground: oklch(0.9651 0.0074 80.721); /* #f6f3ee */
+	--border: oklch(0.3124 0.0127 72.3669); /* #35302a */
+	--input: oklch(0.36 0.0144 71.6116); /* #423c35 */
+	--primary: oklch(0.5306 0.0763 130.2755); /* #5d7545 */
+	--primary-foreground: oklch(0.9738 0.0045 134.8495); /* #f5f7f4 */
+	--primary-text: oklch(0.7276 0.0552 127.8036); /* #9dae89 */
+	--ring: oklch(0.7276 0.0552 127.8036); /* #9dae89 */
+	--sidebar: oklch(0.2189 0.0065 78.1847); /* #1c1a17 */
+	--sidebar-foreground: oklch(0.9651 0.0074 80.721); /* #f6f3ee */
+	--sidebar-primary: oklch(0.5306 0.0763 130.2755); /* #5d7545 */
+	--sidebar-primary-foreground: oklch(0.9738 0.0045 134.8495); /* #f5f7f4 */
+	--sidebar-accent: oklch(0.2876 0.0107 73.4948); /* #2e2a25 */
+	--sidebar-accent-foreground: oklch(0.9651 0.0074 80.721); /* #f6f3ee */
+	--sidebar-border: oklch(0.3124 0.0127 72.3669); /* #35302a */
+	--sidebar-ring: oklch(0.7276 0.0552 127.8036); /* #9dae89 */
+	--success: oklch(0.5501 0.1398 145.1413); /* #308639 */
+	--success-foreground: oklch(1 0 0); /* #ffffff */
+	--success-text: oklch(0.7276 0.0552 127.8036); /* #9dae89 */
+	--warning: oklch(0.6198 0.1204 74.8559); /* #b07a1f */
+	--warning-foreground: oklch(1 0 0); /* #ffffff */
+	--warning-text: oklch(0.791 0.0899 80.4652); /* #d9b577 */
+	--destructive: oklch(0.4979 0.1392 22.5908); /* #a33a3c */
+	--destructive-foreground: oklch(1 0 0); /* #ffffff */
+	--destructive-text: oklch(0.8623 0.0351 15.6419); /* #e8c9ca */
+	--info: oklch(0.4544 0.0813 217.294); /* #006174 */
+	--info-foreground: oklch(1 0 0); /* #ffffff */
+	--info-text: oklch(0.9255 0.0352 214.4945); /* #cdedf5 */
+	--accent-teal: oklch(0.4544 0.0813 217.294); /* #006174 */
+	--accent-teal-foreground: oklch(1 0 0); /* #ffffff */
+	--accent-teal-text: oklch(0.9255 0.0352 214.4945); /* #cdedf5 */
+	--status-archived: oklch(0.6004 0.0231 67.3643); /* #8a7e72 */
+	--status-archived-text: oklch(0.7485 0.0198 75.2711); /* #b5aca0 */
+	--status-mark-success: oklch(0.72 0.14 145.1413); /* #67bb6c */
+	--status-mark-failed: oklch(0.7 0.14 22.5908); /* #e97875 */
+	--status-running: oklch(0.5306 0.0763 130.2755); /* #5d7545 */
+	--chart-1: oklch(0.709 0.1139 82.5777); /* #c49a45 */
+	--chart-2: oklch(0.4929 0.0763 135.1019); /* #4e6b3e */
+	--chart-3: oklch(0.6243 0.1198 50.5184); /* #c0703f */
+	--chart-4: oklch(0.6009 0.0476 188.6964); /* #5f8a86 */
+	--chart-5: oklch(0.3965 0.0387 139.4364); /* #3c4c38 */
+	--brand-mark-bg: oklch(0.3321 0.0369 131.5727); /* #2f3a26 */
+	--brand-mark-fg: oklch(0.7276 0.0552 127.8036); /* #9dae89 */
+	--member-tint-0-bg: oklch(0.2928 0.0398 140.5845); /* #21311e, wash 20% */
+	--member-tint-0-fg: oklch(0.9109 0.0208 121.8609); /* #dfe4d5 */
+	--member-tint-1-bg: oklch(0.3123 0.0256 301.2429); /* #332e3c, wash 30% */
+	--member-tint-1-fg: oklch(0.9253 0.0351 289.226); /* #e5e3fd */
+	--member-tint-2-bg: oklch(0.3102 0.0338 45.2094); /* #3f2b22, wash 30% */
+	--member-tint-2-fg: oklch(0.9248 0.035 39.9862); /* #fcdfd5 */
+	--member-tint-3-bg: oklch(0.305 0.0334 204.8691); /* #193437, wash 30% */
+	--member-tint-3-fg: oklch(0.9255 0.0352 214.4945); /* #cdedf5 */
+	--member-tint-4-bg: oklch(0.3124 0.0127 72.3669); /* #35302a */
+	--member-tint-4-fg: oklch(0.9206 0.012 79.7826); /* #e9e4dc */
+	--member-tint-5-bg: oklch(0.312 0.0348 80.5837); /* #3a2f1c */
+	--member-tint-5-fg: oklch(0.791 0.0899 80.4652); /* #d9b577 */
+	--selected: oklch(0.2876 0.0107 73.4948); /* #2e2a25 */
+	--footer: oklch(0.2358 0.0081 84.5909); /* #201e1a */
+	--bubble: oklch(0.2876 0.0107 73.4948); /* #2e2a25 */
+	--terminal: oklch(0.1838 0.0052 67.497); /* #141210, wash */
+	--tertiary-foreground: oklch(0.6004 0.0231 67.3643); /* #8a7e72 */
+	--faint-foreground: oklch(0.4616 0.0177 70.6409); /* #5f574e */
+	--keycap: oklch(0.9206 0.012 79.7826); /* #e9e4dc */
+	--divider: oklch(0.2876 0.0107 73.4948); /* #2e2a25 */
+	--chip-border: oklch(0.36 0.0144 71.6116); /* #423c35 */
+	--connector: oklch(0.4047 0.0167 78.1079); /* #4e483f */
+	--primary-muted: oklch(0.3321 0.0369 131.5727); /* #2f3a26 */
+	--primary-wash: oklch(0.286 0.0158 107.3601); /* #2b2b22, wash 12% */
+	--primary-border: oklch(0.3826 0.0406 124.9693); /* #3e472f, wash 45% */
+	--selection: oklch(0.3321 0.0369 131.5727); /* #2f3a26 */
+	--warning-muted: oklch(0.312 0.0348 80.5837); /* #3a2f1c */
+	--warning-border: oklch(0.4065 0.0633 78.5389); /* #5c451e, wash 40% */
+	--warning-bar: oklch(0.791 0.0899 80.4652); /* #d9b577 */
+	--destructive-muted: oklch(0.2868 0.0297 29.0613); /* #382522, wash 16% */
+	--destructive-border: oklch(0.3472 0.0653 23.714); /* #572b29, wash 40% */
+	--diff-del: oklch(0.2868 0.0297 29.0613); /* #382522, wash 16% */
+	--diff-add: oklch(0.3099 0.0227 118.2982); /* #2f3225, wash 20% */
+
+	/* Shadows: black, since warm ink disappears on dark grounds */
+	--shadow-color: 0 0% 0%;
+	--shadow-2xs: 0 1px 2px 0 oklch(0 0 0 / 0.3);
+	--shadow-xs: 0 1px 2px 0 oklch(0 0 0 / 0.3);
+	--shadow-md:
+		0 1px 2px 0 oklch(0 0 0 / 0.3), 0 8px 24px -6px oklch(0 0 0 / 0.6);
+	--shadow-xl: 0 16px 40px 0 oklch(0 0 0 / 0.5), 0 1px 2px 0 oklch(0 0 0 / 0.3);
+	--shadow-active: 0 1px 2px 0 oklch(0 0 0 / 0.3), 0 0 0 1px var(--border);
+
+	/* The mock's tooltip stays a dark chip: light ink would glare on dark */
+	--tooltip-bg: oklch(0.362 0.0115 78.1728); /* #413d37 */
+	--tooltip-foreground: var(--foreground);
+	--tooltip-kbd: oklch(0.4616 0.0177 70.6409); /* #5f574e */
+	--tooltip-kbd-foreground: var(--keycap);
+	--tooltip-note: var(--muted-foreground);
+	--tooltip-shadow:
+		0 0 0 1px oklch(0.4047 0.0167 78.1079), 0 8px 24px -6px oklch(0 0 0 / 0.6); /* ring #4e483f */
+	/* The ink button flips to light ink: the tooltip brown barely lifts off the dark card and reads as disabled */
+	--button-primary: var(--foreground);
+	--button-primary-foreground: var(--background);
+	--toast-bg: var(--tooltip-bg);
+	--toast-foreground: var(--foreground);
+	--dialog-backdrop: oklch(0 0 0 / 0.5);
+	--alert-dialog-backdrop: oklch(0 0 0 / 0.6);
+}
+
+/*
+ * Chart focus labels on Kaizen dark. The light text tokens fall under AA on
+ * the dark card (#995000 is 2.7:1), so a label set on the card takes each
+ * product's third sequence step: 6:1 or better on card, secondary and muted.
+ * The -text tokens stay: they sit on pale seq-1 chips, which stay pale in
+ * dark. Kept out of the generated block above.
+ */
+[data-app="kaizen"].dark,
+.dark [data-app="kaizen"] {
+	--chart-focus-kitaru-label: oklch(0.7512 0.1425 53.8889); /* #f3934f */
+	--chart-focus-zenml-label: oklch(0.7215 0.0637 127.3031); /* #9aad82 */
+}
+
+/* Run graph roles in dark Kaizen (kept out of the generated block above).
+   Hashi's dark --success and --destructive and the 600/700 artifact steps
+   fall under 3:1 on the dark card; these clear it (icons 5.0:1 and up,
+   completed 5.98:1, failed 4.36:1, selected 7.0:1). */
+[data-app="kaizen"].dark,
+.dark [data-app="kaizen"] {
+	--artifact-model: var(--zen-orange-400);
+	--artifact-analysis: var(--zen-blue-400);
+	--artifact-statistics: var(--zen-magenta-400);
+	--artifact-service: var(--zen-green-muted-olive);
+	--artifact-other: var(--zen-purple-400);
+	--run-graph-success: oklch(0.68 0.19 145);
+	--run-graph-success-text: oklch(0.68 0.19 145);
+	--run-graph-destructive: var(--chart-fail-2);
+	--run-graph-selected: var(--primary-text);
+}
+
+/* The mock sinks fields one step below the surface and leaves outline
+   buttons unfilled; Hashi's shared dark tint would lift both. */
+[data-app="kaizen"].dark
+	:is(
+		[data-slot="input"],
+		[data-slot="textarea"],
+		[data-slot="select-trigger"]
+	),
+.dark
+	[data-app="kaizen"]
+	:is(
+		[data-slot="input"],
+		[data-slot="textarea"],
+		[data-slot="select-trigger"]
+	) {
+	background-color: var(--secondary);
+}
+[data-app="kaizen"].dark [data-slot="button"][data-variant="outline"],
+.dark [data-app="kaizen"] [data-slot="button"][data-variant="outline"] {
+	background-color: transparent;
+}
+[data-app="kaizen"].dark [data-slot="button"][data-variant="outline"]:hover,
+.dark [data-app="kaizen"] [data-slot="button"][data-variant="outline"]:hover {
+	background-color: var(--accent);
+}
+/* The chat's 36px actions wash to the secondary ground, as in light */
+[data-app="kaizen"].dark
+	[data-slot="button"][data-variant="outline"][data-size="lg"]:hover,
+.dark
+	[data-app="kaizen"]
+	[data-slot="button"][data-variant="outline"][data-size="lg"]:hover {
+	background-color: var(--secondary);
+}
+/* The chat's 36px actions stay under the pointer while busy or disabled, so
+   a pending Merge keeps its hover ground; they just don't press */
+[data-app="kaizen"] [data-slot="button"][data-size="lg"]:disabled {
+	pointer-events: auto;
+	cursor: default;
+	scale: none;
+}
+
+/* Shared primitives paint accent text with the accent itself (text-destructive,
+   text-primary, ...). Kaizen keeps its accents dark, so on dark grounds that
+   text reads the lighter -text token of the same hue. */
+[data-app="kaizen"].dark .text-destructive,
+.dark [data-app="kaizen"] .text-destructive {
+	color: var(--destructive-text);
+}
+[data-app="kaizen"].dark .text-primary,
+.dark [data-app="kaizen"] .text-primary {
+	color: var(--primary-text);
+}
+[data-app="kaizen"].dark .text-success,
+.dark [data-app="kaizen"] .text-success {
+	color: var(--success-text);
+}
+[data-app="kaizen"].dark .text-warning,
+.dark [data-app="kaizen"] .text-warning {
+	color: var(--warning-text);
+}
+
+/* The ZenML dark fill above would otherwise win on Kaizen's secondary
+   buttons and neutral pills, as the light mirrors handle for light. */
+[data-app="kaizen"].dark [data-slot="button"][data-variant="secondary"],
+.dark [data-app="kaizen"] [data-slot="button"][data-variant="secondary"] {
+	background-color: var(--secondary);
+}
+[data-app="kaizen"].dark [data-slot="button"][data-variant="secondary"]:hover,
+.dark [data-app="kaizen"] [data-slot="button"][data-variant="secondary"]:hover {
+	background-color: var(--accent);
+}
+[data-app="kaizen"].dark
+	[data-slot="badge"]:is([data-variant="secondary"], [data-emphasis="neutral"]),
+.dark
+	[data-app="kaizen"]
+	[data-slot="badge"]:is([data-variant="secondary"], [data-emphasis="neutral"]),
+[data-app="kaizen"].dark
+	[data-slot="badge"]:is(
+		[data-variant="secondary"],
+		[data-emphasis="neutral"]
+	):hover,
+.dark
+	[data-app="kaizen"]
+	[data-slot="badge"]:is(
+		[data-variant="secondary"],
+		[data-emphasis="neutral"]
+	):hover {
+	background-color: var(--muted);
+}
+
+/*
+ * Motion twins of src/lib/motion.ts (src/storybook/motion-twins.test.ts
+ * checks they are equal).
+ * Brand-independent constants with no legacy consumer, so they sit at :root
+ * only. Springs are exposed as their parameters: CSS cannot run a spring, and
+ * a cubic-bezier stand-in would not be the same motion. The eases take new
+ * names; Tailwind's ease-out and ease-in-out keep their curves.
+ */
+:root {
+	--motion-press: 100ms;
+	--motion-feedback: 150ms;
+	--motion-enter: 300ms;
+	--motion-fade-up: 280ms;
+	--motion-settle: 420ms;
+	--motion-roll: 350ms;
+	--motion-glide: 200ms;
+	--motion-reduced: 150ms;
+	--motion-exit-factor: 0.7;
+
+	--motion-ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+	--motion-ease-emphasis: cubic-bezier(0.65, 0, 0.35, 1);
+	--motion-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+	--motion-ease-glide: cubic-bezier(0.23, 1, 0.32, 1);
+	--motion-ease-roll: cubic-bezier(0.4, 0, 0.2, 1);
+
+	--motion-spring-settle-stiffness: 170;
+	--motion-spring-settle-damping: 26;
+	--motion-spring-snappy-stiffness: 380;
+	--motion-spring-snappy-damping: 26;
+	--motion-spring-gentle-stiffness: 90;
+	--motion-spring-gentle-damping: 19;
+	--motion-spring-bouncy-stiffness: 300;
+	--motion-spring-bouncy-damping: 16;
+
+	--motion-stagger-row: 30ms;
+	--motion-stagger-block: 70ms;
+	--motion-stagger-max: 12;
+
+	--motion-wait-skeleton: 150ms;
+	--motion-wait-skeleton-fade: 200ms;
+	--motion-wait-pending-max: 700ms;
+	--motion-wait-working-label: 1000ms;
+
+	--motion-blur: 4px;
+	--motion-rise: 6px;
+	--motion-blur-in: 300ms;
+	--motion-mark-draw: 1800ms;
+	--motion-arrive: 420ms;
+	--motion-arrive-step: 70ms;
+	--motion-arrive-cap: 5;
+	--motion-cascade: 280ms;
+	--motion-cascade-step: 30ms;
+	--motion-cascade-cap: 8;
+	--motion-swap: 220ms;
+	--motion-grow: 520ms;
+	--motion-pop: 280ms;
+	--motion-pop-scale: 0.4;
+	--motion-draw-x: 700ms;
+	--motion-fade: 200ms;
+
+	--motion-slot-offset: 24px;
+	--motion-slot-enter: 180ms;
+	--motion-slot-exit: 140ms;
+	--motion-relabel-rise: 4px;
+	--motion-hint-scale: 0.97;
+	--motion-dialog-scale: 0.98;
+}
+
 @theme inline {
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
@@ -483,6 +1611,14 @@ html:not(.dark)
 	--color-popover-foreground: var(--popover-foreground);
 	--color-primary: var(--primary);
 	--color-primary-foreground: var(--primary-foreground);
+	/* The filled primary button. Unset means primary, resolved where the button
+	   sits: a :root alias would freeze the ZenML value for brands scoped on a
+	   wrapper (HashiSurface). Kaizen sets both vars, in ink. */
+	--color-button-primary: var(--button-primary, var(--primary));
+	--color-button-primary-foreground: var(
+		--button-primary-foreground,
+		var(--primary-foreground)
+	);
 	--color-secondary: var(--secondary);
 	--color-secondary-foreground: var(--secondary-foreground);
 	--color-muted: var(--muted);
@@ -499,6 +1635,33 @@ html:not(.dark)
 	--color-chart-3: var(--chart-3);
 	--color-chart-4: var(--chart-4);
 	--color-chart-5: var(--chart-5);
+	--color-chart-6: var(--chart-6);
+	--color-chart-7: var(--chart-7);
+	--color-chart-8: var(--chart-8);
+	--color-chart-good: var(--chart-good);
+	--color-chart-warning: var(--chart-warning);
+	--color-chart-neutral: var(--chart-neutral);
+	--color-chart-bad: var(--chart-bad);
+	--color-chart-fail-1: var(--chart-fail-1);
+	--color-chart-fail-2: var(--chart-fail-2);
+	--color-chart-fail-3: var(--chart-fail-3);
+	--color-chart-fail-4: var(--chart-fail-4);
+	--color-chart-context: var(--chart-context);
+	--color-chart-focus: var(--chart-focus);
+	--color-chart-focus-kitaru: var(--chart-focus-kitaru);
+	--color-chart-focus-zenml: var(--chart-focus-zenml);
+	--color-chart-focus-kitaru-text: var(--chart-focus-kitaru-text);
+	--color-chart-focus-zenml-text: var(--chart-focus-zenml-text);
+	--color-chart-seq-kitaru-1: var(--chart-seq-kitaru-1);
+	--color-chart-seq-kitaru-2: var(--chart-seq-kitaru-2);
+	--color-chart-seq-kitaru-3: var(--chart-seq-kitaru-3);
+	--color-chart-seq-kitaru-4: var(--chart-seq-kitaru-4);
+	--color-chart-seq-kitaru-5: var(--chart-seq-kitaru-5);
+	--color-chart-seq-zenml-1: var(--chart-seq-zenml-1);
+	--color-chart-seq-zenml-2: var(--chart-seq-zenml-2);
+	--color-chart-seq-zenml-3: var(--chart-seq-zenml-3);
+	--color-chart-seq-zenml-4: var(--chart-seq-zenml-4);
+	--color-chart-seq-zenml-5: var(--chart-seq-zenml-5);
 	--color-sidebar: var(--sidebar);
 	--color-sidebar-foreground: var(--sidebar-foreground);
 	--color-sidebar-primary: var(--sidebar-primary);
@@ -523,6 +1686,7 @@ html:not(.dark)
 
 	/* Deployment status (D7) — only Archived needs its own token */
 	--color-status-archived: var(--status-archived);
+	--color-status-running: var(--status-running);
 
 	/* Reusable teal accent (used by init/provision/resume statuses + ad hoc) */
 	--color-accent-teal: var(--accent-teal);
@@ -536,10 +1700,80 @@ html:not(.dark)
 	--color-info-text: var(--info-text);
 	--color-accent-teal-text: var(--accent-teal-text);
 	--color-status-archived-text: var(--status-archived-text);
+	--color-muted-foreground-text: var(--muted-foreground-text);
+
+	/* 12%-alpha status tints (Kitaru board canon: status color at 12% over the
+	   surface). primary, success, warning and destructive read the :root vars
+	   so a brand can set a literal; the rest still mix in place. */
+	--color-primary-muted: var(--primary-muted);
+	--color-success-muted: var(--success-muted);
+	--color-warning-muted: var(--warning-muted);
+	--color-info-muted: color-mix(in oklab, var(--info) 12%, transparent);
+	--color-destructive-muted: var(--destructive-muted);
+	--color-accent-teal-muted: color-mix(
+		in oklab,
+		var(--accent-teal) 12%,
+		transparent
+	);
+
+	/* Kaizen semantic tokens (aliases elsewhere, see the alias block above) */
+	--color-selected: var(--selected);
+	--color-footer: var(--footer);
+	--color-bubble: var(--bubble);
+	--color-terminal: var(--terminal);
+	--color-tertiary-foreground: var(--tertiary-foreground);
+	--color-faint-foreground: var(--faint-foreground);
+	--color-keycap: var(--keycap);
+	--color-divider: var(--divider);
+	--color-chip-border: var(--chip-border);
+	--color-connector: var(--connector);
+	--color-primary-wash: var(--primary-wash);
+	--color-primary-border: var(--primary-border);
+	--color-selection: var(--selection);
+	--color-warning-border: var(--warning-border);
+	--color-warning-bar: var(--warning-bar);
+	--color-destructive-border: var(--destructive-border);
+	--color-diff-del: var(--diff-del);
+	--color-diff-add: var(--diff-add);
+
+	/* Annotation tag vocabulary. The -muted tints are color-mix over the base,
+	   so they track light/dark automatically and need no dark counterpart. */
+	--color-tag-out-of-date: var(--tag-out-of-date);
+	--color-tag-made-up: var(--tag-made-up);
+	--color-tag-wrong: var(--tag-wrong);
+	--color-tag-unclear: var(--tag-unclear);
+	--color-tag-good: var(--tag-good);
+	--color-tag-out-of-date-text: var(--tag-out-of-date-text);
+	--color-tag-made-up-text: var(--tag-made-up-text);
+	--color-tag-wrong-text: var(--tag-wrong-text);
+	--color-tag-unclear-text: var(--tag-unclear-text);
+	--color-tag-good-text: var(--tag-good-text);
+	--color-tag-out-of-date-muted: color-mix(
+		in oklab,
+		var(--tag-out-of-date) 12%,
+		transparent
+	);
+	--color-tag-made-up-muted: color-mix(
+		in oklab,
+		var(--tag-made-up) 12%,
+		transparent
+	);
+	--color-tag-wrong-muted: color-mix(
+		in oklab,
+		var(--tag-wrong) 12%,
+		transparent
+	);
+	--color-tag-unclear-muted: color-mix(
+		in oklab,
+		var(--tag-unclear) 12%,
+		transparent
+	);
+	--color-tag-good-muted: color-mix(in oklab, var(--tag-good) 12%, transparent);
 
 	/* Fonts */
 	--font-sans: var(--font-sans);
 	--font-mono: var(--font-mono);
+	--font-weight-property-value: var(--property-value-weight);
 
 	/* Radius */
 	--radius-sm: calc(var(--radius) - 4px);
@@ -573,8 +1807,6 @@ html:not(.dark)
 
 	/* Animations */
 	--animate-spin-slow: spin 3s linear infinite;
-	--animate-ring-spin: ring-spin 12s linear infinite;
-	--animate-ring-spin-fast: ring-spin 3s linear infinite;
 	--animate-pulse-blue: pulse-blue 2s infinite;
 	--animate-fade-up: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 	--animate-drift-1: drift-1 20s ease-in-out infinite;
@@ -585,11 +1817,87 @@ html:not(.dark)
 	/* Focus highlight blink */
 	--animate-highlight-blink: highlight-blink 1.5s ease-out both;
 
+	/* Motion eases as utilities (ease-settle and so on), reading the twins */
+	--ease-settle: var(--motion-ease-settle);
+	--ease-emphasis: var(--motion-ease-emphasis);
+	--ease-drawer: var(--motion-ease-drawer);
+	--ease-glide: var(--motion-ease-glide);
+	--ease-roll: var(--motion-ease-roll);
+
+	/* MotionCrossfade: content swapped in place rises in, a mounting screen
+	   fades in. Backwards fill, so no transform lingers after the entrance */
+	--animate-motion-swap: motion-swap var(--motion-swap)
+		var(--motion-ease-settle) backwards;
+	--animate-motion-fade: motion-fade var(--motion-fade)
+		var(--motion-ease-settle) backwards;
+	/* A row the page points you to: a selection wash that settles to the
+	   row's own fill, the prototype's cite wash (kz-cite) */
+	--animate-motion-wash: motion-wash 600ms var(--motion-ease-settle) backwards;
+
+	/* A window beside the page: it grows in from its far edge and shrinks back out */
+	--animate-window-in: window-in var(--motion-glide) var(--motion-ease-drawer)
+		backwards;
+	--animate-window-out: window-out
+		calc(var(--motion-glide) * var(--motion-exit-factor))
+		var(--motion-ease-drawer) forwards;
+
 	/* Auth success animations */
 	--animate-check-circle-in: check-circle-in 0.5s cubic-bezier(0.22, 1, 0.36, 1)
 		both;
 	--animate-check-draw: check-draw 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
 	--animate-fade-in-up: fade-in-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1s both;
+}
+
+/* Type roles. Each role sets size, line height and tracking; color stays
+   separate. Headings and the eyebrow also set weight, the 10-14 roles
+   inherit it so inline code and chips follow the sentence they sit in.
+   Everything but the size reads its Tailwind variable first, so
+   `font-medium`, `leading-*` and `tracking-*` on the same element still win.
+   The roles are inert for brands that never use the class names; the font
+   family comes from `--font-sans`. */
+@utility text-micro {
+	font-size: var(--text-2xs);
+	line-height: var(--tw-leading, 0.75rem);
+}
+@utility text-label {
+	font-size: var(--text-xs);
+	line-height: var(--tw-leading, var(--text-xs--line-height));
+}
+@utility text-value {
+	font-size: var(--text-xs);
+	line-height: var(--tw-leading, var(--text-xs--line-height));
+}
+@utility text-eyebrow {
+	font-size: var(--text-xs);
+	line-height: var(--tw-leading, var(--text-xs--line-height));
+	font-weight: var(--tw-font-weight, var(--font-weight-semibold));
+	letter-spacing: var(--tw-tracking, 0.04em);
+	text-transform: uppercase;
+}
+@utility text-cell-lead {
+	font-size: var(--text-sm);
+	line-height: var(--tw-leading, var(--text-sm--line-height));
+}
+@utility text-body {
+	font-size: var(--text-sm);
+	line-height: var(--tw-leading, var(--text-sm--line-height));
+}
+@utility text-title {
+	font-size: var(--text-base);
+	line-height: var(--tw-leading, var(--text-base--line-height));
+	font-weight: var(--tw-font-weight, var(--font-weight-semibold));
+}
+@utility text-h20 {
+	font-size: var(--text-xl);
+	line-height: var(--tw-leading, var(--text-xl--line-height));
+	font-weight: var(--tw-font-weight, var(--font-weight-semibold));
+	letter-spacing: var(--tw-tracking, -0.01em);
+}
+@utility text-h24 {
+	font-size: var(--text-2xl);
+	line-height: var(--tw-leading, var(--text-2xl--line-height));
+	font-weight: var(--tw-font-weight, var(--font-weight-semibold));
+	letter-spacing: var(--tw-tracking, -0.015em);
 }
 
 @keyframes highlight-blink {
@@ -602,15 +1910,6 @@ html:not(.dark)
 	}
 	66% {
 		opacity: 1;
-	}
-}
-
-@keyframes ring-spin {
-	from {
-		transform: rotate(0deg);
-	}
-	to {
-		transform: rotate(360deg);
 	}
 }
 
@@ -703,6 +2002,43 @@ html:not(.dark)
 	}
 }
 
+@keyframes motion-swap {
+	from {
+		opacity: 0;
+		transform: translateY(var(--motion-rise));
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes motion-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes window-in {
+	from {
+		width: 0;
+		opacity: 0;
+	}
+}
+
+@keyframes window-out {
+	to {
+		width: 0;
+		opacity: 0;
+	}
+}
+
+@keyframes motion-wash {
+	from {
+		background-color: var(--color-selection);
+	}
+}
+
 @media (prefers-reduced-motion: reduce) {
 	.animate-check-circle-in,
 	.animate-check-draw,
@@ -712,6 +2048,17 @@ html:not(.dark)
 		transform: none !important;
 		stroke-dashoffset: 0 !important;
 	}
+
+	/* Motion that is part of a mode change rather than decoration (the
+	   annotation rail collapse, the composer swap, the selection popover) opts
+	   in with data-motion, so reduced-motion users get the end state instantly
+	   instead of a shortened animation. */
+	[data-motion] {
+		transition-duration: 0.01ms !important;
+		transition-delay: 0ms !important;
+		animation-duration: 0.01ms !important;
+		animation-delay: 0ms !important;
+	}
 }
 
 @layer base {
@@ -719,7 +2066,7 @@ html:not(.dark)
 		@apply border-border outline-ring/50;
 	}
 	body {
-		@apply bg-background text-foreground font-sans text-sm antialiased;
+		@apply bg-background font-sans text-sm text-foreground antialiased;
 	}
 	[data-slot="scroll-area-viewport"] {
 		scrollbar-width: thin;
@@ -736,10 +2083,1016 @@ html:not(.dark)
 		background-color: oklch(var(--border));
 		border-radius: 9999px;
 	}
+	/* Kaizen base rules. data-app sits on <html>, so these only apply under
+	   the Kaizen brand. */
+	[data-app="kaizen"] body {
+		/* Hashi's body is text-sm; the prototype's html inherits 16px, so
+		   unstyled text, em units and preflight inputs would otherwise
+		   shrink. */
+		font-size: 1rem;
+		line-height: 1.5;
+	}
+	[data-app="kaizen"] ::selection {
+		background: var(--selection);
+	}
+	/* Everything that acts on a press shows the hand; disabled controls don't */
+	[data-app="kaizen"]
+		:is(
+			button,
+			a[href],
+			summary,
+			label[for],
+			select,
+			[role="button"],
+			[role="tab"],
+			[role="option"],
+			[role="menuitem"],
+			[role="menuitemradio"],
+			[role="menuitemcheckbox"],
+			[role="radio"],
+			[role="checkbox"],
+			[role="switch"],
+			input:is([type="checkbox"], [type="radio"], [type="range"])
+		):not(:disabled, [aria-disabled="true"]) {
+		cursor: pointer;
+	}
+	/* JetBrains Mono's x-height (0.55) runs taller than Rethink Sans's
+	   (0.496), so code set beside prose reads a size too big. Matching the
+	   x-height keeps mono on the type scale and level with the text around
+	   it. */
+	[data-app="kaizen"] :is(.font-mono, code, kbd, pre, samp) {
+		font-size-adjust: ex-height 0.496;
+	}
 	.text-section-label {
-		@apply text-muted-foreground text-xs font-semibold tracking-wider uppercase;
+		@apply text-xs font-semibold tracking-wider text-muted-foreground uppercase;
 	}
 	.link-cell {
-		@apply hover:text-primary focus-visible:ring-ring/50 rounded-sm underline-offset-4 transition-colors hover:underline focus-visible:ring-3 focus-visible:outline-none;
+		@apply rounded-sm underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none;
+	}
+}
+
+/* The border and halo change on focus, so they animate with the color. */
+[data-app="kaizen"]
+	:is(
+		[data-slot="input"],
+		[data-slot="textarea"],
+		[data-slot="select-trigger"]
+	) {
+	transition-property: color, background-color, border-color, box-shadow;
+}
+/* Kaizen fields show the focus border and halo on any focus, mouse included,
+   as the prototype's native :focus did. Base UI returns focus to the select
+   trigger after a mouse pick without :focus-visible, so the utilities alone
+   leave it unmarked. Unlayered so the border color beats the utilities; the
+   halo goes through --tw-ring-shadow so shadow utilities survive. */
+[data-app="kaizen"]
+	:is(
+		[data-slot="input"],
+		[data-slot="textarea"],
+		[data-slot="select-trigger"]
+	):focus:not([aria-invalid="true"]) {
+	border-color: var(--ring);
+	--tw-ring-shadow: 0 0 0 3px var(--field-ring);
+	box-shadow:
+		var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+		var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+}
+/* Kaizen field selection: the avatar tint with the text color kept, not the
+   primary fill. Unlayered because selection:bg-primary is a utility and
+   nothing else can override a pseudo-element. */
+[data-app="kaizen"]
+	:is([data-slot="input"], [data-slot="textarea"])::selection {
+	background: var(--selection);
+	color: inherit;
+}
+
+/* Kaizen page tabs: the open tab is semibold, closed ones regular, tabs sit
+   on the list floor, and the line variant's underline replaces the 1px
+   transparent border so the text keeps the prototype's baseline. Unlayered
+   so they beat the utilities. */
+[data-app="kaizen"]
+	[data-slot="tabs-list"][data-variant="line"]
+	[data-slot="tabs-trigger"][data-active] {
+	font-weight: 600;
+}
+[data-app="kaizen"] [data-slot="tabs-list"][data-variant="line"] {
+	align-items: flex-end;
+}
+[data-app="kaizen"]
+	[data-slot="tabs-list"][data-variant="line"]
+	[data-slot="tabs-trigger"] {
+	border-width: 0;
+}
+[data-app="kaizen"]
+	[data-slot="tabs-list"][data-variant="line"]
+	[data-slot="tabs-trigger"]:not([data-active]) {
+	font-weight: 400;
+}
+/* Panel, drawer and compact tabs open in ink medium, keep their natural width
+   in full-width lists, and draw square focus corners. */
+[data-app="kaizen"]
+	[data-slot="tabs-list"][data-variant="line"][data-tone="foreground"]
+	[data-slot="tabs-trigger"] {
+	flex: none;
+	border-radius: 0;
+}
+[data-app="kaizen"]
+	[data-slot="tabs-list"][data-variant="line"][data-tone="foreground"]
+	[data-slot="tabs-trigger"][data-active] {
+	font-weight: 500;
+}
+
+/* Kaizen focus: a 2px ring-colored outline replaces Hashi's 3px box-shadow
+   ring on pressables. Fields keep the border plus the 15% ring from
+   --field-ring. Only the ring is zeroed so shadow utilities survive. Unlayered
+   because the outline and the border color must beat focus-visible utilities
+   that no token reaches. The variant checks sit in :where() so every entry
+   weighs the same and the per-slot offsets below still win. */
+[data-app="kaizen"]
+	:is(
+		[data-slot="button"],
+		[data-slot="tooltip-trigger"]:where([data-variant]),
+		[data-slot="alert-dialog-action"],
+		[data-slot="alert-dialog-cancel"],
+		[data-slot="dialog-close"]:where([data-variant]),
+		[data-slot="checkbox"],
+		[data-slot="tabs-trigger"],
+		[data-slot="segmented-choice-item"]
+	):focus-visible {
+	outline: 2px solid var(--ring);
+	outline-offset: 2px;
+	--tw-ring-shadow: 0 0 #0000;
+}
+[data-app="kaizen"] [data-slot="segmented-choice-item"]:focus-visible {
+	outline-offset: 1px;
+}
+/* Tab underlines sit on the list floor, so the outline draws inside the tab. */
+[data-app="kaizen"] [data-slot="tabs-trigger"]:focus-visible {
+	outline-offset: -2px;
+}
+/* Drawer and compact tabs overlap the list border, so the outline sits
+   outside them; the drawer list's overflow clips its top and bottom. */
+[data-app="kaizen"]
+	[data-slot="tabs-list"]:is(
+		:has([data-slot="tabs-indicator"]),
+		[data-size="sm"]
+	)
+	[data-slot="tabs-trigger"]:focus-visible {
+	outline-offset: 2px;
+}
+/* The focus utilities also recolor the border; the outline replaces that, so
+   borders keep their resting color. IconButton's root takes the tooltip
+   trigger's slot, and dialog close and action buttons take their part's slot,
+   so these rules list them all. */
+[data-app="kaizen"]
+	:is(
+		[data-slot="button"],
+		[data-slot="tooltip-trigger"],
+		[data-slot="alert-dialog-action"],
+		[data-slot="alert-dialog-cancel"],
+		[data-slot="dialog-close"]
+	)[data-variant="outline"]:focus-visible {
+	border-color: var(--input);
+}
+[data-app="kaizen"]
+	:is(
+		[data-slot="button"],
+		[data-slot="tooltip-trigger"],
+		[data-slot="alert-dialog-action"],
+		[data-slot="alert-dialog-cancel"],
+		[data-slot="dialog-close"]
+	)[data-variant="outline-destructive"]:focus-visible {
+	border-color: var(--destructive-border);
+}
+[data-app="kaizen"] [data-slot="tabs-trigger"]:focus-visible {
+	border-color: transparent;
+}
+[data-app="kaizen"]
+	[data-slot="checkbox"]:focus-visible:not(
+		[data-checked],
+		[data-indeterminate],
+		[aria-invalid="true"]
+	) {
+	border-color: var(--checkbox-border);
+}
+
+/* Kaizen draws an empty disabled box filled muted at full opacity, not a faded
+   outline (Paper 09 C9, W6). :where keeps it under the lane rules below. */
+[data-app="kaizen"]
+	[data-slot="checkbox"]:where(
+		[data-disabled]:not([data-checked], [data-indeterminate])
+	) {
+	border-color: var(--border);
+	background-color: var(--muted);
+	opacity: 1;
+}
+
+/* Kaizen's checkbox lane (9.3): 20px of page padding, then a 28px lane, so the
+   first column opens at 48px and the 14px box sits at the page padding. The
+   box is a 1.5px control-border square with 2px corners that fills sage with a
+   white check. The primitive's 2px downward nudge is cancelled so the box
+   centers in the row. */
+[data-app="kaizen"] {
+	--table-select-lane: 3rem;
+	--table-select-pad: 1.25rem;
+}
+[data-app="kaizen"] [data-lane="select"] > [data-slot="checkbox"] {
+	position: relative;
+	translate: none;
+	width: 0.875rem;
+	height: 0.875rem;
+	border-width: 1.5px;
+	border-color: var(--input);
+	border-radius: 2px;
+}
+/* The 14px box takes presses 8px around it, so a near miss ticks the row instead of opening it */
+[data-app="kaizen"] [data-lane="select"] > [data-slot="checkbox"]::before {
+	content: "";
+	position: absolute;
+	inset: -0.5rem;
+}
+[data-app="kaizen"]
+	[data-lane="select"]
+	> [data-slot="checkbox"]:not([data-checked], [data-indeterminate]) {
+	background-color: var(--card);
+}
+[data-app="kaizen"]
+	[data-lane="select"]
+	> [data-slot="checkbox"]:not([data-checked], [data-indeterminate]):hover {
+	border-color: var(--muted-foreground);
+}
+[data-app="kaizen"]
+	[data-lane="select"]
+	> [data-slot="checkbox"]:is([data-checked], [data-indeterminate]) {
+	border-color: var(--primary);
+	background-color: var(--primary);
+	color: var(--card);
+}
+[data-app="kaizen"]
+	[data-lane="select"]
+	> [data-slot="checkbox"]
+	[data-slot="checkbox-indicator"]
+	svg {
+	width: 0.625rem;
+	height: 0.625rem;
+	stroke-width: 3.5;
+}
+
+/* Kaizen ghost buttons: icon squares rest at the placeholder tone, a pressed
+   toggle holds the hover look, and a disabled one fades its color instead of
+   its opacity. Unlayered so they beat the color utilities call sites pass. */
+[data-app="kaizen"]
+	:is(
+		[data-slot="button"],
+		[data-slot="tooltip-trigger"],
+		[data-slot="dialog-close"]
+	)[data-variant="ghost"][data-size^="icon"] {
+	--button-ghost-foreground: var(--muted-foreground);
+}
+[data-app="kaizen"]
+	:is(
+		[data-slot="button"],
+		[data-slot="tooltip-trigger"]
+	)[data-variant="ghost"][aria-pressed="true"] {
+	background-color: var(--accent);
+	color: var(--accent-foreground);
+}
+[data-app="kaizen"]
+	:is(
+		[data-slot="button"],
+		[data-slot="tooltip-trigger"]
+	)[data-variant="ghost"]:disabled {
+	color: var(--faint-foreground);
+	opacity: 1;
+}
+
+/* The Kaizen confirm keeps its 400px width below the sm breakpoint too,
+   where the class only caps it at the viewport minus the gutters. Unlayered
+   so it beats the max-width utilities. */
+[data-app="kaizen"] [data-slot="alert-dialog-content"][data-size="default"] {
+	max-width: min(calc(100% - 2rem), var(--dialog-max-width));
+}
+
+/* Base UI focuses the popup when it opens, and the prototype's popup draws
+   no outline for that; rows show focus with their highlight ground. */
+[data-app="kaizen"]
+	:where(
+		[data-slot="dropdown-menu-content"],
+		[data-slot="dropdown-menu-sub-content"]
+	):focus-visible {
+	outline-style: none;
+}
+
+/* Kaizen toast: the prototype's chip has no border, 10/16 padding, 14/20
+   type, a regular title and the pop shadow, and fits its text on desktop.
+   Sonner injects its stylesheet unlayered with literal values, so these rules
+   sit outside any layer and out-specify its styled-toast selectors. The width
+   rule stops at sonner's 600px breakpoint so mobile keeps its full-width toast.
+   The shadow skips :focus-visible so sonner's focus ring, the toast's only
+   focus indicator, still shows. */
+[data-app="kaizen"] [data-sonner-toast][data-styled="true"] {
+	padding: 0.625rem 1rem;
+	border-width: 0;
+	font-size: var(--text-sm);
+	line-height: var(--text-sm--line-height);
+}
+[data-app="kaizen"]
+	[data-sonner-toast][data-styled="true"]:not(:focus-visible) {
+	box-shadow: var(--shadow-md);
+}
+[data-app="kaizen"] [data-sonner-toast][data-styled="true"] [data-title] {
+	font-weight: 400;
+	line-height: inherit;
+}
+@media (min-width: 601px) {
+	[data-app="kaizen"] [data-sonner-toast][data-styled="true"] {
+		width: auto;
+	}
+}
+
+/*
+ * Arrival choreography (components/MotionArrival), copied from the
+ * prototype's chat motion stylesheet. Content that arrives live settles in;
+ * content that loads with the page renders still, so these rules key off
+ * data-live and data-streaming, which only a live arrival sets, next to the
+ * data-arrival preset (not data-slot, so a Collapsible panel or list can
+ * render the arrival and keep its own slot). Arrivals,
+ * cascades and marks fill backwards, not both: a transform left behind after
+ * an arrival would trap popovers and fight layout morphs (the settle preset
+ * and streamed words keep the source's both). Each preset keeps its own cap (an arrival
+ * holds from its sixth block, a cascade from its ninth row, a stagger from
+ * its thirteenth), and the delay tables read the step twins.
+ */
+:root {
+	/* Holds a whole arrival back, e.g. while a morph above it lands */
+	--arrival-after: 0ms;
+}
+
+@keyframes motion-settle {
+	from {
+		opacity: 0;
+		filter: blur(var(--motion-blur));
+		transform: translateY(var(--motion-rise));
+	}
+	to {
+		opacity: 1;
+		filter: blur(0);
+		transform: translateY(0);
+	}
+}
+@keyframes motion-fade-up {
+	from {
+		opacity: 0;
+		transform: translateY(var(--motion-rise));
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+@keyframes motion-blur-in {
+	from {
+		opacity: 0;
+		filter: blur(var(--motion-blur));
+	}
+	to {
+		opacity: 1;
+		filter: blur(0);
+	}
+}
+@keyframes motion-grow {
+	from {
+		transform: scaleY(0);
+	}
+}
+@keyframes motion-pop {
+	from {
+		opacity: 0;
+		transform: scale(var(--motion-pop-scale));
+	}
+}
+@keyframes motion-draw-x {
+	from {
+		transform: scaleX(0);
+	}
+}
+
+/* A live entry settles in block by block, an arrive step apart */
+[data-arrival="arrive"][data-live] > * {
+	animation: motion-settle var(--motion-arrive) var(--motion-ease-settle)
+		backwards;
+	animation-delay: var(--arrival-after);
+}
+[data-arrival="arrive"][data-live] > [data-hold] {
+	animation: none;
+}
+[data-arrival="arrive"][data-live] > :nth-child(2) {
+	animation-delay: calc(var(--arrival-after) + 1 * var(--motion-arrive-step));
+}
+[data-arrival="arrive"][data-live] > :nth-child(3) {
+	animation-delay: calc(var(--arrival-after) + 2 * var(--motion-arrive-step));
+}
+[data-arrival="arrive"][data-live] > :nth-child(4) {
+	animation-delay: calc(var(--arrival-after) + 3 * var(--motion-arrive-step));
+}
+[data-arrival="arrive"][data-live] > :nth-child(5) {
+	animation-delay: calc(var(--arrival-after) + 4 * var(--motion-arrive-step));
+}
+[data-arrival="arrive"][data-live] > :nth-child(n + 6) {
+	animation-delay: calc(var(--arrival-after) + 5 * var(--motion-arrive-step));
+}
+
+/* Rows that mount when a list or fold opens rise in, a cascade step apart */
+[data-arrival="cascade"][data-live] > * {
+	animation: motion-fade-up var(--motion-cascade) var(--motion-ease-settle)
+		backwards;
+}
+[data-arrival="cascade"][data-live] > :nth-child(2) {
+	animation-delay: calc(1 * var(--motion-cascade-step));
+}
+[data-arrival="cascade"][data-live] > :nth-child(3) {
+	animation-delay: calc(2 * var(--motion-cascade-step));
+}
+[data-arrival="cascade"][data-live] > :nth-child(4) {
+	animation-delay: calc(3 * var(--motion-cascade-step));
+}
+[data-arrival="cascade"][data-live] > :nth-child(5) {
+	animation-delay: calc(4 * var(--motion-cascade-step));
+}
+[data-arrival="cascade"][data-live] > :nth-child(6) {
+	animation-delay: calc(5 * var(--motion-cascade-step));
+}
+[data-arrival="cascade"][data-live] > :nth-child(7) {
+	animation-delay: calc(6 * var(--motion-cascade-step));
+}
+[data-arrival="cascade"][data-live] > :nth-child(8) {
+	animation-delay: calc(7 * var(--motion-cascade-step));
+}
+[data-arrival="cascade"][data-live] > :nth-child(n + 9) {
+	animation-delay: calc(8 * var(--motion-cascade-step));
+}
+
+/* An answer that arrives whole settles in block by block at the block step;
+   a stagger only spaces children that animate on their own, a row apart */
+[data-arrival="settle"][data-live] {
+	--arrival-step: var(--motion-stagger-block);
+}
+[data-arrival="settle"][data-live] > * {
+	animation: motion-settle var(--motion-settle) var(--motion-ease-settle) both;
+}
+/* --arrival-step is unset by default, so a stagger steps by a row unless its preset sets a block */
+:is([data-arrival="settle"], [data-arrival="stagger"])[data-live]
+	> :nth-child(2) {
+	animation-delay: calc(1 * var(--arrival-step, var(--motion-stagger-row)));
+}
+:is([data-arrival="settle"], [data-arrival="stagger"])[data-live]
+	> :nth-child(3) {
+	animation-delay: calc(2 * var(--arrival-step, var(--motion-stagger-row)));
+}
+:is([data-arrival="settle"], [data-arrival="stagger"])[data-live]
+	> :nth-child(4) {
+	animation-delay: calc(3 * var(--arrival-step, var(--motion-stagger-row)));
+}
+:is([data-arrival="settle"], [data-arrival="stagger"])[data-live]
+	> :nth-child(5) {
+	animation-delay: calc(4 * var(--arrival-step, var(--motion-stagger-row)));
+}
+:is([data-arrival="settle"], [data-arrival="stagger"])[data-live]
+	> :nth-child(6) {
+	animation-delay: calc(5 * var(--arrival-step, var(--motion-stagger-row)));
+}
+:is([data-arrival="settle"], [data-arrival="stagger"])[data-live]
+	> :nth-child(7) {
+	animation-delay: calc(6 * var(--arrival-step, var(--motion-stagger-row)));
+}
+:is([data-arrival="settle"], [data-arrival="stagger"])[data-live]
+	> :nth-child(8) {
+	animation-delay: calc(7 * var(--arrival-step, var(--motion-stagger-row)));
+}
+:is([data-arrival="settle"], [data-arrival="stagger"])[data-live]
+	> :nth-child(9) {
+	animation-delay: calc(8 * var(--arrival-step, var(--motion-stagger-row)));
+}
+:is([data-arrival="settle"], [data-arrival="stagger"])[data-live]
+	> :nth-child(10) {
+	animation-delay: calc(9 * var(--arrival-step, var(--motion-stagger-row)));
+}
+:is([data-arrival="settle"], [data-arrival="stagger"])[data-live]
+	> :nth-child(11) {
+	animation-delay: calc(10 * var(--arrival-step, var(--motion-stagger-row)));
+}
+:is([data-arrival="settle"], [data-arrival="stagger"])[data-live]
+	> :nth-child(12) {
+	animation-delay: calc(11 * var(--arrival-step, var(--motion-stagger-row)));
+}
+:is([data-arrival="settle"], [data-arrival="stagger"])[data-live]
+	> :nth-child(n + 13) {
+	animation-delay: calc(12 * var(--arrival-step, var(--motion-stagger-row)));
+}
+
+/* Streaming prose: each word is its own span, and only words that mount
+   while the text streams blur in, so a finished or loaded text renders still */
+[data-arrival="stream"][data-streaming] [data-word] {
+	animation: motion-blur-in var(--motion-blur-in) var(--motion-ease-settle) both;
+}
+
+/* A solid caret after the last streamed character, the stream's one state
+   indicator: on the last block, the last code line, or the deepest last list
+   item */
+:where([data-arrival="stream"][data-streaming]):empty::after,
+:where([data-arrival="stream"][data-streaming])
+	> :where(:not(ol):not(ul):not(pre)):last-child::after,
+:where([data-arrival="stream"][data-streaming]) > pre:last-child code::after,
+:where([data-arrival="stream"][data-streaming])
+	> :where(:is(ol, ul):last-child)
+	> :where(li:last-child:not(:has(* > li)))::after,
+:where([data-arrival="stream"][data-streaming])
+	> :where(:is(ol, ul):last-child)
+	> :where(li:last-child)
+	> :where(:is(ol, ul):last-child)
+	> :where(li:last-child:not(:has(* > li)))::after {
+	content: "";
+	display: inline-block;
+	width: 2px;
+	height: 1.05em;
+	margin-left: 2px;
+	border-radius: 1px;
+	background: currentColor;
+	vertical-align: text-bottom;
+}
+
+/* Data marks that play once when their message arrives live: bars grow from
+   their base, dots pop, spans draw out from the left. The caller sets each
+   mark's delay. */
+[data-arrival-mark="grow"][data-live] {
+	transform-origin: bottom;
+	animation: motion-grow var(--motion-grow) var(--motion-ease-settle) backwards;
+}
+[data-arrival-mark="pop"][data-live] {
+	animation: motion-pop var(--motion-pop) var(--motion-ease-settle) backwards;
+}
+[data-arrival-mark="draw-x"][data-live] {
+	transform-origin: left;
+	animation: motion-draw-x var(--motion-draw-x) var(--motion-ease-settle)
+		backwards;
+}
+[data-arrival-mark="fade"][data-live] {
+	animation: motion-fade var(--motion-fade) var(--motion-ease-settle) backwards;
+}
+/* An SVG mark scales from its own box, not the chart's */
+svg [data-arrival-mark] {
+	transform-box: fill-box;
+}
+
+/* A stack preview row that was just added grows into the list from no height, so the rows around it glide */
+@keyframes motion-row-grow {
+	from {
+		grid-template-rows: 0fr;
+		opacity: 0;
+	}
+}
+[data-slot="stack-preview-row"][data-live] {
+	animation: motion-row-grow var(--motion-fade-up) var(--motion-ease-settle)
+		backwards;
+	@variant motion-reduce {
+		animation: none !important;
+	}
+}
+
+/* Arrivals snap to their end state */
+[data-arrival="arrive"][data-live] > *,
+[data-arrival="cascade"][data-live] > *,
+[data-arrival="settle"][data-live] > *,
+[data-arrival="stream"][data-streaming] [data-word] {
+	@variant motion-reduce {
+		animation: none !important;
+		opacity: 1 !important;
+		filter: none !important;
+		transform: none !important;
+	}
+}
+[data-arrival-mark][data-live] {
+	@variant motion-reduce {
+		animation: none !important;
+	}
+}
+
+/* While a push-layout edge is dragged, the whole page shows the resize cursor
+   and no text gets selected along the way. */
+html[data-push-resizing],
+html[data-push-resizing] * {
+	cursor: col-resize !important;
+	user-select: none;
+}
+/* BotIcons dir-01 orb. Loops animate transform only, so they stay on the compositor and cost nothing
+   off-screen. Each loop runs in its own state; otherwise it holds its frame. */
+
+/* Per-instance band travel, set inline from the orb's radius */
+.orb-band:where([data-orb], [data-orb] *) {
+	--orb-band-from: 0%;
+	--orb-band-to: 0%;
+}
+
+.orb-spin:where([data-orb], [data-orb] *),
+.orb-core:where([data-orb], [data-orb] *),
+.orb-wobble:where([data-orb], [data-orb] *),
+.orb-band:where([data-orb], [data-orb] *),
+.orb-drift:where([data-orb], [data-orb] *),
+.orb-grain:where([data-orb], [data-orb] *),
+[class*="orb-blink-"]:where([data-orb], [data-orb] *) {
+	transform-origin: 50% 50%;
+}
+
+/* Working: the field turns (dir-01 spins 1.45 rad/s), the core orbits slower, the edge wobbles and the
+   band sweeps for 1.3 s of every 2 s. The band's resting place (translate 0) is the exported frame. */
+.orb-spin:where([data-orb], [data-orb] *) {
+	animation: orb-turn 4.33s linear infinite paused;
+}
+.orb-core:where([data-orb], [data-orb] *) {
+	animation: orb-turn 7.9s linear infinite paused;
+}
+.orb-wobble:where([data-orb], [data-orb] *) {
+	animation: orb-wobble 2.9s var(--motion-ease-emphasis) infinite paused;
+}
+.orb-band:where([data-orb], [data-orb] *) {
+	animation: orb-band 2s infinite paused;
+}
+/* The grain-gradient patches drift in every state; inside `.orb-spin` they also turn with the field */
+.orb-drift:where([data-orb], [data-orb] *) {
+	animation: orb-turn 48s linear infinite paused;
+}
+.orb-grain:where([data-orb], [data-orb] *) {
+	animation: orb-grain 0.5s steps(1) infinite paused;
+}
+
+/* Blink, every 4–9 s per instance; the 0.18 s closing matches dir-01 */
+.orb-blink-0:where([data-orb], [data-orb] *) {
+	animation: orb-blink-0 4.2s infinite paused;
+}
+.orb-blink-1:where([data-orb], [data-orb] *) {
+	animation: orb-blink-1 5.4s infinite paused;
+}
+.orb-blink-2:where([data-orb], [data-orb] *) {
+	animation: orb-blink-2 6.6s infinite paused;
+}
+.orb-blink-3:where([data-orb], [data-orb] *) {
+	animation: orb-blink-3 7.8s infinite paused;
+}
+.orb-blink-4:where([data-orb], [data-orb] *) {
+	animation: orb-blink-4 9s infinite paused;
+}
+
+[data-orb][data-state="working"]
+	:is(.orb-spin, .orb-core, .orb-wobble, .orb-band),
+[data-orb]:not([data-state="success"]) :is(.orb-drift, .orb-grain),
+[data-orb][data-state="default"] [class*="orb-blink-"] {
+	animation-play-state: running;
+}
+
+@keyframes orb-turn {
+	to {
+		transform: rotate(360deg);
+	}
+}
+@keyframes orb-wobble {
+	0%,
+	100% {
+		transform: scale(1, 1);
+	}
+	25% {
+		transform: scale(1.02, 0.985);
+	}
+	55% {
+		transform: scale(0.99, 1.015);
+	}
+	80% {
+		transform: scale(1.012, 1.004);
+	}
+}
+@keyframes orb-band {
+	0% {
+		transform: translateX(var(--orb-band-from));
+		animation-timing-function: var(--motion-ease-emphasis);
+	}
+	65%,
+	100% {
+		transform: translateX(var(--orb-band-to));
+	}
+}
+@keyframes orb-grain {
+	0% {
+		transform: translate(0, 0);
+	}
+	25% {
+		transform: translate(-3px, 2px);
+	}
+	50% {
+		transform: translate(2px, -3px);
+	}
+	75% {
+		transform: translate(-2px, -1px);
+	}
+}
+@keyframes orb-blink-0 {
+	0%,
+	95.71%,
+	100% {
+		transform: scaleY(1);
+	}
+	97.86% {
+		transform: scaleY(0.1);
+	}
+}
+@keyframes orb-blink-1 {
+	0%,
+	96.67%,
+	100% {
+		transform: scaleY(1);
+	}
+	98.33% {
+		transform: scaleY(0.1);
+	}
+}
+@keyframes orb-blink-2 {
+	0%,
+	97.27%,
+	100% {
+		transform: scaleY(1);
+	}
+	98.64% {
+		transform: scaleY(0.1);
+	}
+}
+@keyframes orb-blink-3 {
+	0%,
+	97.69%,
+	100% {
+		transform: scaleY(1);
+	}
+	98.85% {
+		transform: scaleY(0.1);
+	}
+}
+@keyframes orb-blink-4 {
+	0%,
+	98%,
+	100% {
+		transform: scaleY(1);
+	}
+	99% {
+		transform: scaleY(0.1);
+	}
+}
+
+/* Live texture: pale and deep patches, stronger while working like the shader's `calm` */
+.orb-mottle:where([data-orb], [data-orb] *) {
+	opacity: 0.55;
+	transition: opacity var(--motion-settle) var(--motion-ease-settle);
+}
+[data-orb][data-state="working"] .orb-mottle {
+	opacity: 1;
+}
+.orb-mottle:where([data-orb], [data-orb] *) > span {
+	mask-size: 100% 100%;
+	mask-repeat: no-repeat;
+}
+.orb-grain:where([data-orb], [data-orb] *) {
+	image-rendering: pixelated;
+	background-size: 24px 24px;
+}
+.orb-grain-wrap:where([data-orb], [data-orb] *) {
+	transition: opacity var(--motion-settle) var(--motion-ease-settle);
+}
+[data-orb][data-state="success"] .orb-grain-wrap {
+	opacity: 0.3;
+}
+
+/* Hover (default state only), on the orb or on a row marked `data-orb-host`: the rim lights up like dir-01, the round eyes squint into a smile (^ ^),
+   the orb does one squash-and-stretch hop, then the smile bobs gently while the pointer stays */
+.orb-hover:where([data-orb], [data-orb] *) {
+	opacity: 0;
+	transition: opacity var(--motion-feedback) var(--motion-ease-settle);
+}
+.orb-eyes:where([data-orb], [data-orb] *) {
+	transform-box: fill-box;
+	transform-origin: 50% 50%;
+	transition:
+		transform var(--motion-feedback) var(--motion-ease-settle),
+		opacity var(--motion-feedback) var(--motion-ease-settle);
+}
+.orb-lift:where([data-orb], [data-orb] *) {
+	transform-origin: 50% 50%;
+	transition: transform var(--motion-feedback) var(--motion-ease-settle);
+}
+.orb-joy:where([data-orb], [data-orb] *) {
+	opacity: 0;
+	transform-box: fill-box;
+	transform-origin: 50% 100%;
+	transform: translateY(15%) scaleY(0.2);
+	transition:
+		transform 90ms var(--motion-ease-settle),
+		opacity 90ms var(--motion-ease-settle);
+}
+.orb-joy-bob:where([data-orb], [data-orb] *) {
+	transform-box: fill-box;
+	transform-origin: 50% 50%;
+}
+/* Squash lands at the bottom, so the hop reads as a bounce, not a pulse */
+.orb-hop:where([data-orb], [data-orb] *) {
+	transform-box: view-box;
+	transform-origin: 50% 90%;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	:root:not([data-reduced-motion])
+		[data-orb][data-state="default"]:is(:hover, [data-orb-host]:hover *)
+		.orb-hover {
+		opacity: 1;
+	}
+	:root:not([data-reduced-motion])
+		[data-orb][data-state="default"]:is(:hover, [data-orb-host]:hover *)
+		.orb-eyes {
+		transform: scaleY(0.06);
+		opacity: 0;
+		transition-duration: 110ms;
+	}
+	:root:not([data-reduced-motion])
+		[data-orb][data-state="default"]:is(:hover, [data-orb-host]:hover *)
+		.orb-joy {
+		opacity: 1;
+		transform: none;
+		transition:
+			transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1) 70ms,
+			opacity 120ms var(--motion-ease-settle) 70ms;
+	}
+	:root:not([data-reduced-motion])
+		[data-orb][data-state="default"]:is(:hover, [data-orb-host]:hover *)
+		.orb-joy-bob {
+		animation: orb-joy-bob 1.8s cubic-bezier(0.45, 0, 0.55, 1) 480ms infinite;
+	}
+	:root:not([data-reduced-motion])
+		[data-orb][data-state="default"]:is(:hover, [data-orb-host]:hover *)
+		.orb-hop {
+		animation: orb-hop 480ms var(--motion-ease-settle);
+	}
+	:root:not([data-reduced-motion])
+		[data-orb][data-state="default"]:is(
+			:hover,
+			[data-orb-host]:hover *
+		).orb-lift,
+	:root:not([data-reduced-motion])
+		[data-orb][data-state="default"]:is(:hover, [data-orb-host]:hover *)
+		.orb-lift {
+		transform: translateY(-1.75%) scale(1.025);
+	}
+}
+
+@keyframes orb-hop {
+	0% {
+		transform: none;
+	}
+	30% {
+		transform: translateY(-5%) scale(0.95, 1.06);
+	}
+	62% {
+		transform: scale(1.06, 0.94);
+	}
+	82% {
+		transform: scale(0.99, 1.01);
+	}
+	100% {
+		transform: none;
+	}
+}
+@keyframes orb-joy-bob {
+	0%,
+	100% {
+		transform: none;
+	}
+	50% {
+		transform: translateY(-12%) rotate(-3deg);
+	}
+}
+
+/* Reduced motion: loops hold the exported frame */
+.orb-spin:where([data-orb], [data-orb] *),
+.orb-core:where([data-orb], [data-orb] *),
+.orb-wobble:where([data-orb], [data-orb] *),
+.orb-band:where([data-orb], [data-orb] *),
+.orb-drift:where([data-orb], [data-orb] *),
+.orb-grain:where([data-orb], [data-orb] *),
+[class*="orb-blink-"]:where([data-orb], [data-orb] *) {
+	@variant motion-reduce {
+		animation: none;
+	}
+}
+
+/* Kaizen tooltips: the prototype's Hint fades and scales up from .97 over
+   150 ms on the settle curve, with no slide, and only fades under reduced
+   motion. Unlayered, so it replaces the shared enter and exit animation */
+[data-app="kaizen"] [data-slot="tooltip-content"] {
+	animation: none;
+	transition-property: opacity, scale;
+	transition-duration: var(--motion-feedback);
+	transition-timing-function: var(--motion-ease-settle);
+}
+[data-app="kaizen"]
+	[data-slot="tooltip-content"]:is([data-starting-style], [data-ending-style]) {
+	opacity: 0;
+	scale: var(--motion-hint-scale);
+}
+[data-app="kaizen"] [data-slot="tooltip-content"] {
+	@variant motion-reduce {
+		transition-property: opacity;
+	}
+}
+
+/* Kaizen menus, popovers and hover cards: the prototype's popup fades and scales up from
+   .97 at its trigger over 150 ms on the settle curve, as the tooltip does, with
+   no slide, and only fades under reduced motion. Unlayered, so it replaces the
+   shared enter and exit animation */
+[data-app="kaizen"]
+	:where(
+		[data-slot="dropdown-menu-content"],
+		[data-slot="dropdown-menu-sub-content"],
+		[data-slot="popover-content"],
+		[data-slot="hover-card-content"]
+	) {
+	animation: none;
+	transform-origin: var(--transform-origin);
+	transition-property: opacity, scale;
+	transition-duration: var(--motion-feedback);
+	transition-timing-function: var(--motion-ease-settle);
+}
+[data-app="kaizen"]
+	:where(
+		[data-slot="dropdown-menu-content"],
+		[data-slot="dropdown-menu-sub-content"],
+		[data-slot="popover-content"],
+		[data-slot="hover-card-content"]
+	):is([data-starting-style], [data-ending-style]) {
+	opacity: 0;
+	scale: var(--motion-hint-scale);
+}
+[data-app="kaizen"]
+	:where(
+		[data-slot="dropdown-menu-content"],
+		[data-slot="dropdown-menu-sub-content"],
+		[data-slot="popover-content"],
+		[data-slot="hover-card-content"]
+	) {
+	@variant motion-reduce {
+		transition-property: opacity;
+	}
+}
+
+/* Kaizen dialogs: the prototype's sheet, palette and confirm fade and scale
+   up from .98 over 150 ms on the settle curve while the backdrop fades, and
+   only fade under reduced motion. Unlayered, so it replaces the shared zoom */
+[data-app="kaizen"]
+	:where([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) {
+	animation: none;
+	transition-property: opacity, scale;
+	transition-duration: var(--motion-feedback);
+	transition-timing-function: var(--motion-ease-settle);
+}
+[data-app="kaizen"]
+	:where([data-slot="dialog-content"], [data-slot="alert-dialog-content"]):is(
+		[data-starting-style],
+		[data-ending-style]
+	) {
+	opacity: 0;
+	scale: var(--motion-dialog-scale);
+}
+[data-app="kaizen"]
+	:where([data-slot="dialog-content"], [data-slot="alert-dialog-content"]) {
+	@variant motion-reduce {
+		transition-property: opacity;
+	}
+}
+[data-app="kaizen"]
+	:where([data-slot="dialog-overlay"], [data-slot="alert-dialog-overlay"]) {
+	animation: none;
+	transition-property: opacity;
+	transition-duration: var(--motion-feedback);
+}
+[data-app="kaizen"]
+	:where([data-slot="dialog-overlay"], [data-slot="alert-dialog-overlay"]):is(
+		[data-starting-style],
+		[data-ending-style]
+	) {
+	opacity: 0;
+}
+
+/* Kaizen drawer tabs: the underline glides to the open tab, moving its
+   translate and width over 200 ms on the glide curve as the prototype's
+   does, and jumps under reduced motion */
+[data-app="kaizen"] [data-slot="tabs-indicator"] {
+	transition-property: translate, width;
+	transition-duration: var(--motion-glide);
+	transition-timing-function: var(--motion-ease-glide);
+}
+[data-app="kaizen"] [data-slot="tabs-indicator"] {
+	@variant motion-reduce {
+		transition-property: none;
 	}
 }

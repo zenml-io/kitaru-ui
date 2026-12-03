@@ -5,6 +5,9 @@
  *   - --zen-brown-*  warm earth tones (porcelain → carbon)
  *   - --zen-green-*  sage / olive tones (porcelain → carbon)
  *
+ * The rebrand's secondary (orange, blue) and tertiary (purple, magenta)
+ * ramps follow, named by stop (50 → 900) as in the brand guidelines.
+ *
  * Each family has 10 stops named after the source SCSS variables. Family
  * prefixes resolve the name collisions in the source (`porcelain` and
  * `carbon-black` appear in both palettes); within a family, names are kept
@@ -45,4 +48,52 @@
 	--zen-green-dusty-olive: oklch(0.5457 0.0448 139.43); /* #63775E */
 	--zen-green-granite: oklch(0.3964 0.0387 139.44); /* #3C4C38 */
 	--zen-green-carbon: oklch(0.2243 0.0163 160.42); /* #151E19 */
+
+	/* Orange — secondary (light → dark) */
+	--zen-orange-50: oklch(0.9786 0.0085 67.73); /* #FCF7F2 */
+	--zen-orange-100: oklch(0.9427 0.0271 56.76); /* #FBE8DB */
+	--zen-orange-200: oklch(0.8932 0.0568 56.59); /* #FAD3B8 */
+	--zen-orange-300: oklch(0.8196 0.1021 56.53); /* #F7B382 */
+	--zen-orange-400: oklch(0.7511 0.1425 53.89); /* #F3934F */
+	--zen-orange-500: oklch(0.682 0.1744 49.17); /* #EB7119 */
+	--zen-orange-600: oklch(0.5682 0.1407 50.06); /* #B65916 */
+	--zen-orange-700: oklch(0.4569 0.1056 51.29); /* #844315 */
+	--zen-orange-800: oklch(0.3552 0.0754 52.33); /* #5A2F11 */
+	--zen-orange-900: oklch(0.2629 0.0466 54.43); /* #361E0D */
+
+	/* Blue — secondary (light → dark) */
+	--zen-blue-50: oklch(0.9794 0.0045 214.33); /* #F5F9FA */
+	--zen-blue-100: oklch(0.9471 0.0174 210.19); /* #E1F1F4 */
+	--zen-blue-200: oklch(0.9047 0.0375 209.09); /* #C4E7ED */
+	--zen-blue-300: oklch(0.8497 0.0614 211.83); /* #9FD9E5 */
+	--zen-blue-400: oklch(0.7986 0.0761 210.85); /* #81CBD9 */
+	--zen-blue-500: oklch(0.7334 0.1065 213.4); /* #47BAD1 */
+	--zen-blue-600: oklch(0.6495 0.1073 215.35); /* #239FB8 */
+	--zen-blue-700: oklch(0.5353 0.0897 215.4); /* #157A8E */
+	--zen-blue-800: oklch(0.4153 0.0688 214.83); /* #0D5563 */
+	--zen-blue-900: oklch(0.2903 0.0449 214.08); /* #093139 */
+
+	/* Purple — tertiary, use sparingly (light → dark) */
+	--zen-purple-50: oklch(0.9625 0.0168 304.8); /* #F5F0FC */
+	--zen-purple-100: oklch(0.9367 0.0197 305.26); /* #EDE7F5 */
+	--zen-purple-200: oklch(0.8702 0.0452 301.12); /* #D9CEEE */
+	--zen-purple-300: oklch(0.79 0.0751 300.53); /* #C2B0E4 */
+	--zen-purple-400: oklch(0.7085 0.0943 299.05); /* #A994D4 */
+	--zen-purple-500: oklch(0.618 0.1195 299.21); /* #9074C3 */
+	--zen-purple-600: oklch(0.5215 0.1371 296.37); /* #7255AE */
+	--zen-purple-700: oklch(0.4356 0.1329 293.89); /* #573E92 */
+	--zen-purple-800: oklch(0.3447 0.1187 292.49); /* #3D2870 */
+	--zen-purple-900: oklch(0.2683 0.0856 296.51); /* #2B1A4A */
+
+	/* Magenta — tertiary, use sparingly (light → dark) */
+	--zen-magenta-50: oklch(0.9737 0.0091 341.8); /* #FBF4F8 */
+	--zen-magenta-100: oklch(0.9266 0.0319 338.59); /* #F6DFEE */
+	--zen-magenta-200: oklch(0.8607 0.0703 338.52); /* #F1C0E1 */
+	--zen-magenta-300: oklch(0.7727 0.1268 340.33); /* #EB94CE */
+	--zen-magenta-400: oklch(0.6767 0.1865 342.5); /* #E160B6 */
+	--zen-magenta-500: oklch(0.6018 0.2233 345.21); /* #D5309E */
+	--zen-magenta-600: oklch(0.5015 0.1813 344.84); /* #A5277B */
+	--zen-magenta-700: oklch(0.4066 0.1384 344.35); /* #79205B */
+	--zen-magenta-800: oklch(0.3182 0.0975 343.21); /* #52193F */
+	--zen-magenta-900: oklch(0.2364 0.0605 342.63); /* #311126 */
 }

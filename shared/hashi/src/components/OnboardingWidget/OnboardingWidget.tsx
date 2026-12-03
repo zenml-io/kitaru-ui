@@ -64,7 +64,7 @@ export function OnboardingWidgetStepRow({
 			aria-hidden="true"
 		>
 			{state === "done" ? (
-				<Check className="text-success-foreground size-3" strokeWidth={3} />
+				<Check className="size-3 text-success-foreground" strokeWidth={3} />
 			) : state === "skipped" ? (
 				<Minus className="size-3" strokeWidth={3} />
 			) : null}
@@ -92,11 +92,11 @@ export function OnboardingWidgetStepRow({
 				)}
 			</span>
 			{state === "current" ? (
-				<span className="text-primary text-xs leading-tight font-medium">
+				<span className="text-xs leading-tight font-medium text-primary">
 					Up next
 				</span>
 			) : state === "skipped" ? (
-				<span className="text-muted-foreground text-xs leading-tight font-medium">
+				<span className="text-xs leading-tight font-medium text-muted-foreground">
 					Skipped
 				</span>
 			) : null}
@@ -159,9 +159,9 @@ export function OnboardingWidgetCard({
 		>
 			<div className="flex flex-col gap-2.5">
 				<div className="flex items-center justify-between gap-2">
-					<h2 className="text-foreground text-sm font-semibold">{title}</h2>
+					<h2 className="text-sm font-semibold text-foreground">{title}</h2>
 					<div className="flex items-center gap-1.5">
-						<span className="text-primary text-xs font-semibold tabular-nums">
+						<span className="text-xs font-semibold text-primary tabular-nums">
 							{safeDone} of {safeTotal}
 						</span>
 						{onCollapse ? (
@@ -191,7 +191,7 @@ export function OnboardingWidgetCard({
 			</ul>
 
 			{onDismiss || onResume ? (
-				<div className="border-border flex items-center justify-between border-t pt-3">
+				<div className="flex items-center justify-between border-t border-border pt-3">
 					{onDismiss ? (
 						<Button variant="ghost" size="sm" onClick={onDismiss}>
 							Dismiss
@@ -233,10 +233,10 @@ export function OnboardingWidgetPill({
 			)}
 		>
 			<OnboardingProgressRing value={percentage} decorative />
-			<span className="text-primary text-xs font-semibold tabular-nums">
+			<span className="text-xs font-semibold text-primary tabular-nums">
 				{safeDone} of {safeTotal}
 			</span>
-			<span className="text-foreground text-sm font-medium">{title}</span>
+			<span className="text-sm font-medium text-foreground">{title}</span>
 			<ChevronUp className="text-muted-foreground" aria-hidden="true" />
 		</Button>
 	);

@@ -20,7 +20,8 @@ import {
  *
  * The root is uncontrolled by default — pass `defaultValue` for the initial
  * selection or `value` + `onValueChange` to control it. `SelectValue` renders
- * the selected item's label; pass `placeholder` for the empty state.
+ * the raw value unless the root gets an `items` map of value to label, so pass
+ * `items` whenever the two differ; pass `placeholder` for the empty state.
  *
  * Only the `Open` story uses `defaultOpen`; all other stories render closed so
  * that the autodocs page does not portal multiple popups at once over the docs
@@ -40,6 +41,20 @@ const meta: Meta<typeof Select> = {
 export default meta;
 type Story = StoryObj<typeof Select>;
 
+const environments = {
+	production: "Production",
+	staging: "Staging",
+	development: "Development",
+	preview: "Preview",
+};
+
+const logLevels = {
+	all: "All levels",
+	info: "Info",
+	warning: "Warning",
+	error: "Error",
+};
+
 // ─── Default ─────────────────────────────────────────────────────────────────
 
 /**
@@ -49,7 +64,7 @@ type Story = StoryObj<typeof Select>;
  */
 export const Default: Story = {
 	render: () => (
-		<Select>
+		<Select items={environments}>
 			<SelectTrigger aria-label="Environment" className="w-56">
 				<SelectValue placeholder="Select an environment" />
 			</SelectTrigger>
@@ -71,7 +86,7 @@ export const Default: Story = {
 export const Sizes: Story = {
 	render: () => (
 		<div className="flex items-center gap-3">
-			<Select defaultValue="production">
+			<Select items={environments} defaultValue="production">
 				<SelectTrigger
 					size="default"
 					aria-label="Environment (default size)"
@@ -84,7 +99,7 @@ export const Sizes: Story = {
 					<SelectItem value="staging">Staging</SelectItem>
 				</SelectContent>
 			</Select>
-			<Select defaultValue="production">
+			<Select items={environments} defaultValue="production">
 				<SelectTrigger
 					size="sm"
 					aria-label="Environment (small size)"
@@ -109,7 +124,7 @@ export const Sizes: Story = {
  */
 export const WithDefaultValue: Story = {
 	render: () => (
-		<Select defaultValue="warning">
+		<Select items={logLevels} defaultValue="warning">
 			<SelectTrigger aria-label="Log level" className="w-44">
 				<SelectValue />
 			</SelectTrigger>
@@ -140,7 +155,7 @@ export const Open: Story = {
 	},
 	render: () => (
 		<div className="h-72">
-			<Select defaultOpen defaultValue="production">
+			<Select items={environments} defaultOpen defaultValue="production">
 				<SelectTrigger aria-label="Environment" className="w-56">
 					<SelectValue />
 				</SelectTrigger>
@@ -149,6 +164,53 @@ export const Open: Story = {
 					<SelectItem value="staging">Staging</SelectItem>
 					<SelectItem value="development">Development</SelectItem>
 					<SelectItem value="preview">Preview</SelectItem>
+				</SelectContent>
+			</Select>
+		</div>
+	),
+};
+
+// ─── With descriptions ─────────────────────────────────────────────────────
+
+/**
+ * Descriptions provide secondary context in the popup while the selected
+ * trigger continues to show only the item's label.
+ */
+export const WithDescriptions: Story = {
+	parameters: {
+		docs: {
+			story: {
+				inline: false,
+				iframeHeight: 380,
+			},
+		},
+	},
+	render: () => (
+		<div className="h-72">
+			<Select
+				items={{
+					administrator: "Organization administrator",
+					viewer: "Organization viewer",
+				}}
+				defaultOpen
+				defaultValue="administrator"
+			>
+				<SelectTrigger aria-label="Organization role" className="w-72">
+					<SelectValue />
+				</SelectTrigger>
+				<SelectContent>
+					<SelectItem
+						value="administrator"
+						description="Manage organization members, settings, and billing."
+					>
+						Organization administrator
+					</SelectItem>
+					<SelectItem
+						value="viewer"
+						description="View organization resources without making changes."
+					>
+						Organization viewer
+					</SelectItem>
 				</SelectContent>
 			</Select>
 		</div>
@@ -200,6 +262,11 @@ export const WithIcons: Story = {
 			repo: <FolderGit2 className="size-4" />,
 			branch: <GitBranch className="size-4" />,
 		};
+		const labels: Record<string, string> = {
+			postgres: "Postgres",
+			repo: "Repository",
+			branch: "Branch",
+		};
 		return (
 			<div className="h-72">
 				<Select defaultValue="postgres">
@@ -208,7 +275,7 @@ export const WithIcons: Story = {
 							{(value: string) => (
 								<>
 									{icons[value]}
-									<span className="capitalize">{value}</span>
+									<span>{labels[value]}</span>
 								</>
 							)}
 						</SelectValue>
@@ -239,7 +306,7 @@ export const WithIcons: Story = {
 export const States: Story = {
 	render: () => (
 		<div className="flex items-start gap-3">
-			<Select disabled defaultValue="production">
+			<Select items={environments} disabled defaultValue="production">
 				<SelectTrigger aria-label="Environment (disabled)" className="w-44">
 					<SelectValue />
 				</SelectTrigger>
@@ -248,7 +315,10 @@ export const States: Story = {
 				</SelectContent>
 			</Select>
 			<div className="h-64">
-				<Select defaultValue="info">
+				<Select
+					items={{ ...logLevels, error: "Error (no access)" }}
+					defaultValue="info"
+				>
 					<SelectTrigger aria-label="Log level" className="w-44">
 						<SelectValue />
 					</SelectTrigger>
@@ -274,7 +344,13 @@ export const States: Story = {
  */
 export const LongValues: Story = {
 	render: () => (
-		<Select defaultValue="full">
+		<Select
+			items={{
+				full: "production-traces-eu-central-customer-facing",
+				short: "prod",
+			}}
+			defaultValue="full"
+		>
 			<SelectTrigger aria-label="Trace name" className="w-56">
 				<SelectValue />
 			</SelectTrigger>
@@ -297,8 +373,16 @@ export const LongValues: Story = {
  */
 export const Composed: Story = {
 	render: () => (
-		<div className="border-border flex w-fit items-center gap-2.5 rounded-lg border px-3 py-2.5">
-			<Select defaultValue="all">
+		<div className="flex w-fit items-center gap-2.5 rounded-lg border border-border px-3 py-2.5">
+			<Select
+				items={{
+					all: "All sources",
+					llm: "LLM calls",
+					tools: "Tool calls",
+					system: "System",
+				}}
+				defaultValue="all"
+			>
 				<SelectTrigger size="sm" aria-label="Log source" className="w-32">
 					<SelectValue />
 				</SelectTrigger>
@@ -309,8 +393,8 @@ export const Composed: Story = {
 					<SelectItem value="system">System</SelectItem>
 				</SelectContent>
 			</Select>
-			<div className="bg-border h-5 w-px" />
-			<Select defaultValue="warning">
+			<div className="h-5 w-px bg-border" />
+			<Select items={{ ...logLevels, all: "All" }} defaultValue="warning">
 				<SelectTrigger size="sm" aria-label="Log level" className="w-28">
 					<SelectValue />
 				</SelectTrigger>

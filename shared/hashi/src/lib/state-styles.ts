@@ -21,6 +21,10 @@ export type ExecStatus =
 	| "stopping"
 	| "initializing"
 	| "provisioning"
+	// Added to production's ExecutionStatus after this union was first
+	// mirrored. Keeping them out made a real status unrepresentable.
+	| "queued"
+	| "cancelling"
 	| "waiting"
 	| "sleeping"
 	| "cancelled";
@@ -41,8 +45,9 @@ export type WorkspaceStatus = "running" | "degraded" | "idle";
 
 type StatusKey = FlowStatus | ExecStatus;
 
-// Mirrors kitaru-ui's StatusDot mapping. running/retrying use warning (not info)
-// to match production. waiting / sleeping / cancelled are prototype-only.
+// Mirrors kitaru-ui's StatusDot mapping. running/retrying read --status-running,
+// which aliases warning (not info) to match production; Kaizen sets it to sage.
+// waiting / sleeping / cancelled are prototype-only.
 const statusStyles: Record<
 	StatusKey,
 	{
@@ -72,15 +77,23 @@ const statusStyles: Record<
 		dot: "bg-accent-teal",
 		ring: "border-accent-teal",
 	},
+	// Production groups queued with initializing/provisioning/resuming and
+	// paints the family purple. Purple is not in this system, so the family
+	// reads teal here, exactly as its three siblings already do.
+	queued: {
+		badgeVariant: "teal",
+		dot: "bg-accent-teal",
+		ring: "border-accent-teal",
+	},
 	running: {
 		badgeVariant: "warning",
-		dot: "bg-warning",
-		ring: "border-warning",
+		dot: "bg-status-running",
+		ring: "border-status-running",
 	},
 	retrying: {
 		badgeVariant: "warning",
-		dot: "bg-warning",
-		ring: "border-warning",
+		dot: "bg-status-running",
+		ring: "border-status-running",
 	},
 	failed: {
 		badgeVariant: "destructive",
@@ -139,6 +152,11 @@ const statusStyles: Record<
 		ring: "border-muted-foreground",
 	},
 	cancelled: {
+		badgeVariant: "neutral",
+		dot: "bg-muted-foreground",
+		ring: "border-muted-foreground",
+	},
+	cancelling: {
 		badgeVariant: "neutral",
 		dot: "bg-muted-foreground",
 		ring: "border-muted-foreground",

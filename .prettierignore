@@ -1,6 +1,0 @@
-node_modules
-dist
-.devbox
-src/routeTree.gen.ts
-.venv
-pnpm-lock.yaml

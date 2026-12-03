@@ -128,7 +128,7 @@ export const LongName: Story = {
  */
 export const Composed: Story = {
 	render: () => (
-		<div className="border-border bg-card flex h-12 items-center gap-2 rounded-md border px-3">
+		<div className="flex h-12 items-center gap-2 rounded-md border border-border bg-card px-3">
 			<ProjectSwitcherPillView
 				items={items}
 				selected={items[1]}

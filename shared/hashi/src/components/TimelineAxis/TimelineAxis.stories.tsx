@@ -46,13 +46,13 @@ function AxisFrame({
 }) {
 	return (
 		<div className="w-[860px] max-w-full">
-			<p className="text-muted-foreground mb-2 text-xs font-medium tracking-wider uppercase">
+			<p className="mb-2 text-xs font-medium tracking-wider text-muted-foreground uppercase">
 				{label}
 			</p>
-			<div className="border-border bg-background overflow-hidden rounded-lg border">
-				<div className="border-border flex items-stretch border-b">
+			<div className="overflow-hidden rounded-lg border border-border bg-background">
+				<div className="flex items-stretch border-b border-border">
 					<div
-						className="border-border text-muted-foreground flex shrink-0 items-center border-r px-4 text-xs font-medium"
+						className="flex shrink-0 items-center border-r border-border px-4 text-xs font-medium text-muted-foreground"
 						style={{ width: NAME_COL_WIDTH }}
 					>
 						Span

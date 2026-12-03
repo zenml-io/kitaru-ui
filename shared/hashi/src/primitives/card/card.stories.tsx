@@ -38,7 +38,7 @@ export const Default: Story = {
 				<CardDescription>Supporting description text</CardDescription>
 			</CardHeader>
 			<CardContent>
-				<p className="text-muted-foreground text-sm">
+				<p className="text-sm text-muted-foreground">
 					Card body content goes here.
 				</p>
 			</CardContent>
@@ -64,12 +64,12 @@ export const Anatomy: Story = {
 				</CardAction>
 			</CardHeader>
 			<CardContent>
-				<p className="text-muted-foreground text-sm">
+				<p className="text-sm text-muted-foreground">
 					342 successful runs, 4 failures, 1 running.
 				</p>
 			</CardContent>
 			<CardFooter className="gap-2">
-				<span className="text-muted-foreground text-xs">Updated 2 min ago</span>
+				<span className="text-xs text-muted-foreground">Updated 2 min ago</span>
 			</CardFooter>
 		</Card>
 	),
@@ -94,7 +94,7 @@ export const WithAction: Story = {
 					</CardAction>
 				</CardHeader>
 				<CardContent>
-					<p className="text-muted-foreground text-sm">
+					<p className="text-sm text-muted-foreground">
 						Last execution completed in 4m 12s.
 					</p>
 				</CardContent>
@@ -105,13 +105,13 @@ export const WithAction: Story = {
 					<CardTitle>Cost Summary</CardTitle>
 					<CardDescription>Last 24 hours</CardDescription>
 					<CardAction>
-						<span className="text-muted-foreground text-xs tabular-nums">
+						<span className="text-xs text-muted-foreground tabular-nums">
 							$12.47
 						</span>
 					</CardAction>
 				</CardHeader>
 				<CardContent>
-					<p className="text-muted-foreground text-sm">+8.3% from yesterday</p>
+					<p className="text-sm text-muted-foreground">+8.3% from yesterday</p>
 				</CardContent>
 			</Card>
 		</div>
@@ -131,13 +131,13 @@ export const HeaderOnly: Story = {
 			].map((stat) => (
 				<Card key={stat.label} className="gap-2 p-4">
 					<CardHeader className="p-0">
-						<CardTitle className="text-muted-foreground text-sm font-medium">
+						<CardTitle className="text-sm font-medium text-muted-foreground">
 							{stat.label}
 						</CardTitle>
 					</CardHeader>
 					<CardContent className="p-0">
 						<div className="text-2xl font-bold tabular-nums">{stat.value}</div>
-						<p className="text-muted-foreground mt-1 text-xs">{stat.delta}</p>
+						<p className="mt-1 text-xs text-muted-foreground">{stat.delta}</p>
 					</CardContent>
 				</Card>
 			))}
@@ -187,7 +187,7 @@ export const WithFooter: Story = {
 					</Button>
 				</CardContent>
 				<CardFooter>
-					<span className="text-muted-foreground flex items-center gap-1 text-xs">
+					<span className="flex items-center gap-1 text-xs text-muted-foreground">
 						<Clock className="size-3" />
 						Last action 12 min ago
 					</span>
@@ -208,24 +208,24 @@ export const Interactive: Story = {
 					name: "feature-engineering",
 					workspace: "zenml-eu-central",
 					runs: 48,
-					icon: <Zap className="text-warning size-4" />,
+					icon: <Zap className="size-4 text-warning" />,
 				},
 				{
 					name: "model-evaluation",
 					workspace: "zenml-eu-central",
 					runs: 91,
-					icon: <BarChart2 className="text-success size-4" />,
+					icon: <BarChart2 className="size-4 text-success" />,
 				},
 				{
 					name: "data-ingestion",
 					workspace: "zenml-us-east",
 					runs: 217,
-					icon: <Search className="text-info size-4" />,
+					icon: <Search className="size-4 text-info" />,
 				},
 			].map((p) => (
 				<Card
 					key={p.name}
-					className="dark:hover:border-foreground/20 cursor-pointer hover:shadow-md"
+					className="cursor-pointer hover:shadow-md dark:hover:border-foreground/20"
 				>
 					<CardHeader>
 						<CardTitle className="flex items-center gap-2">
@@ -235,7 +235,7 @@ export const Interactive: Story = {
 						<CardDescription>{p.workspace}</CardDescription>
 					</CardHeader>
 					<CardContent>
-						<span className="text-muted-foreground text-sm tabular-nums">
+						<span className="text-sm text-muted-foreground tabular-nums">
 							{p.runs} runs
 						</span>
 					</CardContent>
@@ -262,7 +262,7 @@ export const LongText: Story = {
 				</CardDescription>
 			</CardHeader>
 			<CardContent>
-				<span className="text-muted-foreground text-sm">Last run: 6h ago</span>
+				<span className="text-sm text-muted-foreground">Last run: 6h ago</span>
 			</CardContent>
 		</Card>
 	),
@@ -275,7 +275,7 @@ export const BorderDashed: Story = {
 	render: () => (
 		<Card className="w-80 border-dashed p-8 text-center">
 			<CardContent className="p-0">
-				<p className="text-muted-foreground text-sm">
+				<p className="text-sm text-muted-foreground">
 					No pipelines yet. Connect a stack to get started.
 				</p>
 			</CardContent>
@@ -295,12 +295,12 @@ export const Composed: Story = {
 					<CardTitle>Cost Summary</CardTitle>
 					<CardDescription>Last 24 hours</CardDescription>
 					<CardAction>
-						<span className="text-muted-foreground text-xs">vs yesterday</span>
+						<span className="text-xs text-muted-foreground">vs yesterday</span>
 					</CardAction>
 				</CardHeader>
 				<CardContent>
 					<div className="text-3xl font-bold tabular-nums">$12.47</div>
-					<p className="text-muted-foreground mt-1 text-sm">+8.3%</p>
+					<p className="mt-1 text-sm text-muted-foreground">+8.3%</p>
 				</CardContent>
 			</Card>
 
@@ -326,7 +326,7 @@ export const Composed: Story = {
 					</div>
 				</CardContent>
 				<CardFooter>
-					<span className="text-muted-foreground text-xs">Last run 4m 12s</span>
+					<span className="text-xs text-muted-foreground">Last run 4m 12s</span>
 				</CardFooter>
 			</Card>
 
