@@ -534,6 +534,9 @@
 	--warning-border: var(--warning);
 	--warning-bar: var(--warning);
 	--destructive-border: var(--destructive);
+	--success-border: var(--success);
+	/* Text of something that can no longer be acted on. Kaizen quiets it further. */
+	--inactive-text: var(--muted-foreground-text);
 	--diff-del: var(--destructive-muted);
 	--diff-add: var(--success-muted);
 
@@ -899,6 +902,8 @@
 	--warning-bar: oklch(0.791 0.0899 80.4652); /* #d9b577 */
 	--destructive-muted: oklch(0.9501 0.0116 37.4205); /* #f6ece9 */
 	--destructive-border: oklch(0.8623 0.0351 15.6419); /* #e8c9ca */
+	--success-border: color-mix(in oklab, var(--success) 25%, transparent);
+	--inactive-text: var(--muted-foreground);
 	--diff-del: oklch(0.9459 0.0163 17.4459); /* #f8e9e9 */
 	--diff-add: oklch(0.9478 0.018 123.9761); /* #ebf0e3 */
 
@@ -1335,7 +1340,7 @@ html:not(.dark)
 	--warning-text: oklch(0.791 0.0899 80.4652); /* #d9b577 */
 	--destructive: oklch(0.4979 0.1392 22.5908); /* #a33a3c */
 	--destructive-foreground: oklch(1 0 0); /* #ffffff */
-	--destructive-text: oklch(0.8623 0.0351 15.6419); /* #e8c9ca */
+	--destructive-text: oklch(0.7 0.14 22.5908); /* #e97875 */
 	--info: oklch(0.4544 0.0813 217.294); /* #006174 */
 	--info-foreground: oklch(1 0 0); /* #ffffff */
 	--info-text: oklch(0.9255 0.0352 214.4945); /* #cdedf5 */
@@ -1385,6 +1390,8 @@ html:not(.dark)
 	--warning-bar: oklch(0.791 0.0899 80.4652); /* #d9b577 */
 	--destructive-muted: oklch(0.2868 0.0297 29.0613); /* #382522, wash 16% */
 	--destructive-border: oklch(0.3472 0.0653 23.714); /* #572b29, wash 40% */
+	--success-border: color-mix(in oklab, var(--success) 25%, transparent);
+	--inactive-text: var(--muted-foreground);
 	--diff-del: oklch(0.2868 0.0297 29.0613); /* #382522, wash 16% */
 	--diff-add: oklch(0.3099 0.0227 118.2982); /* #2f3225, wash 20% */
 
@@ -1733,6 +1740,8 @@ html:not(.dark)
 	--color-warning-border: var(--warning-border);
 	--color-warning-bar: var(--warning-bar);
 	--color-destructive-border: var(--destructive-border);
+	--color-success-border: var(--success-border);
+	--color-inactive-text: var(--inactive-text);
 	--color-diff-del: var(--diff-del);
 	--color-diff-add: var(--diff-add);
 

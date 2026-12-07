@@ -1,5 +1,9 @@
 import { ShellLayout } from "@/modules/root/ui/ShellLayout";
-import { SessionsRouteProvider } from "@zenml/shared-kitaru/modules/sessions";
+import {
+	DEFAULT_SESSIONS_SEARCH,
+	SessionsRouteProvider,
+} from "@zenml/shared-kitaru/modules/sessions";
+import { fromSessionsSearch } from "@/modules/sessions/business-logic/sessions-search-schema";
 import { CohortsRouteProvider } from "@zenml/shared-kitaru/modules/cohorts";
 import { ExperimentsRouteProvider } from "@zenml/shared-kitaru/modules/experiments";
 import { InsightsRouteProvider } from "@zenml/shared-kitaru/modules/insights";
@@ -16,6 +20,7 @@ import {
 	ImportProgressDockContainer,
 	ImportsRouteProvider,
 } from "@zenml/shared-kitaru/modules/imports";
+import { EvaluationProgressDockContainer } from "@zenml/shared-kitaru/modules/evaluations";
 import { JobsRouteProvider } from "@zenml/shared-kitaru/modules/jobs";
 import { LinkToCohort } from "@/shared/router/cohorts-route-adapter";
 import { LinkToJob, LinkToRunJobs } from "@/shared/router/jobs-route-adapter";
@@ -81,6 +86,18 @@ function NavbarRouteAdapter() {
 									{/* Floats above every screen. */}
 									<ImportProgressDockContainer
 										currentAgentId={currentAgentId}
+									/>
+									<EvaluationProgressDockContainer
+										onViewSessions={({ agentId, jobId }) =>
+											void navigate({
+												to: agentTabPaths.sessions,
+												params: { agentId },
+												search: fromSessionsSearch({
+													...DEFAULT_SESSIONS_SEARCH,
+													evaluationJobId: jobId,
+												}),
+											})
+										}
 									/>
 								</ImportsRouteProvider>
 							</JobsRouteProvider>

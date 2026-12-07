@@ -10,62 +10,66 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as PrivateRouteRouteImport } from './routes/_private/route'
-import { Route as PrivateIndexRouteImport } from './routes/_private/index'
-import { Route as PrivateSurveyRouteImport } from './routes/_private/survey'
-import { Route as PrivateNavbarRouteRouteImport } from './routes/_private/_navbar/route'
-import { Route as PrivateMeshRouteRouteImport } from './routes/_private/_mesh/route'
 import { Route as publicMeshRouteRouteImport } from './routes/(public)/_mesh/route'
-import { Route as publicMeshLoginRouteImport } from './routes/(public)/_mesh/login'
+import { Route as PrivateIndexRouteImport } from './routes/_private/index'
+import { Route as PrivateMeshRouteRouteImport } from './routes/_private/_mesh/route'
+import { Route as PrivateNavbarRouteRouteImport } from './routes/_private/_navbar/route'
+import { Route as PrivateSurveyRouteImport } from './routes/_private/survey'
 import { Route as publicMeshActivateUserRouteImport } from './routes/(public)/_mesh/activate-user'
-import { Route as PrivateNavbarWorkersRouteRouteImport } from './routes/_private/_navbar/workers/route'
-import { Route as PrivateNavbarSettingsRouteRouteImport } from './routes/_private/_navbar/settings/route'
-import { Route as PrivateNavbarSessionsRouteRouteImport } from './routes/_private/_navbar/sessions/route'
-import { Route as PrivateNavbarExperimentsRouteRouteImport } from './routes/_private/_navbar/experiments/route'
-import { Route as PrivateNavbarEvaluatorsRouteRouteImport } from './routes/_private/_navbar/evaluators/route'
+import { Route as publicMeshLoginRouteImport } from './routes/(public)/_mesh/login'
 import { Route as PrivateNavbarAgentsRouteRouteImport } from './routes/_private/_navbar/agents/route'
-import { Route as PrivateNavbarWorkersIndexRouteImport } from './routes/_private/_navbar/workers/index'
-import { Route as PrivateNavbarSettingsIndexRouteImport } from './routes/_private/_navbar/settings/index'
-import { Route as PrivateNavbarSessionsIndexRouteImport } from './routes/_private/_navbar/sessions/index'
-import { Route as PrivateNavbarJobsIndexRouteImport } from './routes/_private/_navbar/jobs/index'
-import { Route as PrivateNavbarExperimentsIndexRouteImport } from './routes/_private/_navbar/experiments/index'
-import { Route as PrivateNavbarEvaluatorsIndexRouteImport } from './routes/_private/_navbar/evaluators/index'
-import { Route as PrivateNavbarAgentsIndexRouteImport } from './routes/_private/_navbar/agents/index'
-import { Route as PrivateNavbarWorkersWorkerIdRouteImport } from './routes/_private/_navbar/workers/$workerId'
-import { Route as PrivateNavbarSettingsSecretsRouteImport } from './routes/_private/_navbar/settings/secrets'
-import { Route as PrivateNavbarSettingsProfileRouteImport } from './routes/_private/_navbar/settings/profile'
-import { Route as PrivateNavbarSettingsMembersRouteImport } from './routes/_private/_navbar/settings/members'
-import { Route as PrivateNavbarSettingsApiKeysRouteImport } from './routes/_private/_navbar/settings/api-keys'
-import { Route as PrivateNavbarSessionsCompareRouteImport } from './routes/_private/_navbar/sessions/compare'
-import { Route as PrivateNavbarSessionsSessionIdRouteImport } from './routes/_private/_navbar/sessions/$sessionId'
-import { Route as PrivateNavbarJobsJobIdRouteImport } from './routes/_private/_navbar/jobs/$jobId'
-import { Route as PrivateNavbarEvaluatorsEvaluatorIdRouteImport } from './routes/_private/_navbar/evaluators/$evaluatorId'
+import { Route as PrivateNavbarEvaluatorsRouteRouteImport } from './routes/_private/_navbar/evaluators/route'
+import { Route as PrivateNavbarExperimentsRouteRouteImport } from './routes/_private/_navbar/experiments/route'
+import { Route as PrivateNavbarSessionsRouteRouteImport } from './routes/_private/_navbar/sessions/route'
+import { Route as PrivateNavbarSettingsRouteRouteImport } from './routes/_private/_navbar/settings/route'
+import { Route as PrivateNavbarWorkersRouteRouteImport } from './routes/_private/_navbar/workers/route'
 import { Route as PrivateMeshDevicesVerifyRouteImport } from './routes/_private/_mesh/devices/verify'
-import { Route as PrivateNavbarExperimentsExperimentIdRouteRouteImport } from './routes/_private/_navbar/experiments/$experimentId/route'
+import { Route as PrivateNavbarAgentsIndexRouteImport } from './routes/_private/_navbar/agents/index'
 import { Route as PrivateNavbarAgentsAgentIdRouteRouteImport } from './routes/_private/_navbar/agents/$agentId/route'
-import { Route as PrivateNavbarSettingsSecretsIndexRouteImport } from './routes/_private/_navbar/settings/secrets/index'
-import { Route as PrivateNavbarExperimentsExperimentIdIndexRouteImport } from './routes/_private/_navbar/experiments/$experimentId/index'
+import { Route as PrivateNavbarEvaluatorsIndexRouteImport } from './routes/_private/_navbar/evaluators/index'
+import { Route as PrivateNavbarEvaluatorsEvaluatorIdRouteImport } from './routes/_private/_navbar/evaluators/$evaluatorId'
+import { Route as PrivateNavbarExperimentsIndexRouteImport } from './routes/_private/_navbar/experiments/index'
+import { Route as PrivateNavbarExperimentsExperimentIdRouteRouteImport } from './routes/_private/_navbar/experiments/$experimentId/route'
+import { Route as PrivateNavbarJobsIndexRouteImport } from './routes/_private/_navbar/jobs/index'
+import { Route as PrivateNavbarJobsJobIdRouteImport } from './routes/_private/_navbar/jobs/$jobId'
+import { Route as PrivateNavbarSessionsIndexRouteImport } from './routes/_private/_navbar/sessions/index'
+import { Route as PrivateNavbarSessionsSessionIdRouteImport } from './routes/_private/_navbar/sessions/$sessionId'
+import { Route as PrivateNavbarSessionsCompareRouteImport } from './routes/_private/_navbar/sessions/compare'
+import { Route as PrivateNavbarSettingsIndexRouteImport } from './routes/_private/_navbar/settings/index'
+import { Route as PrivateNavbarSettingsApiKeysRouteImport } from './routes/_private/_navbar/settings/api-keys'
+import { Route as PrivateNavbarSettingsMembersRouteImport } from './routes/_private/_navbar/settings/members'
+import { Route as PrivateNavbarSettingsProfileRouteImport } from './routes/_private/_navbar/settings/profile'
+import { Route as PrivateNavbarSettingsSecretsRouteImport } from './routes/_private/_navbar/settings/secrets'
+import { Route as PrivateNavbarWorkersIndexRouteImport } from './routes/_private/_navbar/workers/index'
+import { Route as PrivateNavbarWorkersWorkerIdRouteImport } from './routes/_private/_navbar/workers/$workerId'
 import { Route as PrivateNavbarAgentsAgentIdIndexRouteImport } from './routes/_private/_navbar/agents/$agentId/index'
-import { Route as PrivateNavbarSettingsSecretsSecretIdRouteImport } from './routes/_private/_navbar/settings/secrets/$secretId'
-import { Route as PrivateNavbarExperimentsExperimentIdRunRouteImport } from './routes/_private/_navbar/experiments/$experimentId/run'
-import { Route as PrivateNavbarExperimentsExperimentIdCompareRouteImport } from './routes/_private/_navbar/experiments/$experimentId/compare'
 import { Route as PrivateNavbarAgentsAgentIdSessionsRouteImport } from './routes/_private/_navbar/agents/$agentId/sessions'
-import { Route as PrivateNavbarAgentsAgentIdInvestigationsIndexRouteImport } from './routes/_private/_navbar/agents/$agentId/investigations/index'
-import { Route as PrivateNavbarAgentsAgentIdInsightsIndexRouteImport } from './routes/_private/_navbar/agents/$agentId/insights/index'
-import { Route as PrivateNavbarAgentsAgentIdExperimentsIndexRouteImport } from './routes/_private/_navbar/agents/$agentId/experiments/index'
+import { Route as PrivateNavbarExperimentsExperimentIdIndexRouteImport } from './routes/_private/_navbar/experiments/$experimentId/index'
+import { Route as PrivateNavbarExperimentsExperimentIdCompareRouteImport } from './routes/_private/_navbar/experiments/$experimentId/compare'
+import { Route as PrivateNavbarExperimentsExperimentIdRunRouteImport } from './routes/_private/_navbar/experiments/$experimentId/run'
+import { Route as PrivateNavbarSettingsSecretsIndexRouteImport } from './routes/_private/_navbar/settings/secrets/index'
+import { Route as PrivateNavbarSettingsSecretsSecretIdRouteImport } from './routes/_private/_navbar/settings/secrets/$secretId'
 import { Route as PrivateNavbarAgentsAgentIdCohortsIndexRouteImport } from './routes/_private/_navbar/agents/$agentId/cohorts/index'
-import { Route as PrivateNavbarAgentsAgentIdExperimentsNewRouteImport } from './routes/_private/_navbar/agents/$agentId/experiments/new'
-import { Route as PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRouteImport } from './routes/_private/_navbar/agents/$agentId/investigations/$investigationId/route'
-import { Route as PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRouteImport } from './routes/_private/_navbar/agents/$agentId/insights/$insightId/route'
 import { Route as PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRouteImport } from './routes/_private/_navbar/agents/$agentId/cohorts/$cohortId/route'
-import { Route as PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdIndexRouteImport } from './routes/_private/_navbar/agents/$agentId/investigations/$investigationId/index'
-import { Route as PrivateNavbarAgentsAgentIdInsightsInsightIdIndexRouteImport } from './routes/_private/_navbar/agents/$agentId/insights/$insightId/index'
+import { Route as PrivateNavbarAgentsAgentIdExperimentsIndexRouteImport } from './routes/_private/_navbar/agents/$agentId/experiments/index'
+import { Route as PrivateNavbarAgentsAgentIdExperimentsNewRouteImport } from './routes/_private/_navbar/agents/$agentId/experiments/new'
+import { Route as PrivateNavbarAgentsAgentIdInsightsIndexRouteImport } from './routes/_private/_navbar/agents/$agentId/insights/index'
+import { Route as PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRouteImport } from './routes/_private/_navbar/agents/$agentId/insights/$insightId/route'
+import { Route as PrivateNavbarAgentsAgentIdInvestigationsIndexRouteImport } from './routes/_private/_navbar/agents/$agentId/investigations/index'
+import { Route as PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRouteImport } from './routes/_private/_navbar/agents/$agentId/investigations/$investigationId/route'
 import { Route as PrivateNavbarAgentsAgentIdCohortsCohortIdIndexRouteImport } from './routes/_private/_navbar/agents/$agentId/cohorts/$cohortId/index'
-import { Route as PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdSummaryRouteImport } from './routes/_private/_navbar/agents/$agentId/investigations/$investigationId/summary'
-import { Route as PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdReviewRouteImport } from './routes/_private/_navbar/agents/$agentId/investigations/$investigationId/review'
 import { Route as PrivateNavbarAgentsAgentIdCohortsCohortIdTabRouteImport } from './routes/_private/_navbar/agents/$agentId/cohorts/$cohortId/$tab'
+import { Route as PrivateNavbarAgentsAgentIdInsightsInsightIdIndexRouteImport } from './routes/_private/_navbar/agents/$agentId/insights/$insightId/index'
+import { Route as PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdIndexRouteImport } from './routes/_private/_navbar/agents/$agentId/investigations/$investigationId/index'
+import { Route as PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdReviewRouteImport } from './routes/_private/_navbar/agents/$agentId/investigations/$investigationId/review'
+import { Route as PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdSummaryRouteImport } from './routes/_private/_navbar/agents/$agentId/investigations/$investigationId/summary'
 
 const PrivateRouteRoute = PrivateRouteRouteImport.update({
   id: '/_private',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const publicMeshRouteRoute = publicMeshRouteRouteImport.update({
+  id: '/(public)/_mesh',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivateIndexRoute = PrivateIndexRouteImport.update({
@@ -73,55 +77,33 @@ const PrivateIndexRoute = PrivateIndexRouteImport.update({
   path: '/',
   getParentRoute: () => PrivateRouteRoute,
 } as any)
-const PrivateSurveyRoute = PrivateSurveyRouteImport.update({
-  id: '/survey',
-  path: '/survey',
+const PrivateMeshRouteRoute = PrivateMeshRouteRouteImport.update({
+  id: '/_mesh',
   getParentRoute: () => PrivateRouteRoute,
 } as any)
 const PrivateNavbarRouteRoute = PrivateNavbarRouteRouteImport.update({
   id: '/_navbar',
   getParentRoute: () => PrivateRouteRoute,
 } as any)
-const PrivateMeshRouteRoute = PrivateMeshRouteRouteImport.update({
-  id: '/_mesh',
+const PrivateSurveyRoute = PrivateSurveyRouteImport.update({
+  id: '/survey',
+  path: '/survey',
   getParentRoute: () => PrivateRouteRoute,
-} as any)
-const publicMeshRouteRoute = publicMeshRouteRouteImport.update({
-  id: '/(public)/_mesh',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const publicMeshLoginRoute = publicMeshLoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => publicMeshRouteRoute,
 } as any)
 const publicMeshActivateUserRoute = publicMeshActivateUserRouteImport.update({
   id: '/activate-user',
   path: '/activate-user',
   getParentRoute: () => publicMeshRouteRoute,
 } as any)
-const PrivateNavbarWorkersRouteRoute =
-  PrivateNavbarWorkersRouteRouteImport.update({
-    id: '/workers',
-    path: '/workers',
-    getParentRoute: () => PrivateNavbarRouteRoute,
-  } as any)
-const PrivateNavbarSettingsRouteRoute =
-  PrivateNavbarSettingsRouteRouteImport.update({
-    id: '/settings',
-    path: '/settings',
-    getParentRoute: () => PrivateNavbarRouteRoute,
-  } as any)
-const PrivateNavbarSessionsRouteRoute =
-  PrivateNavbarSessionsRouteRouteImport.update({
-    id: '/sessions',
-    path: '/sessions',
-    getParentRoute: () => PrivateNavbarRouteRoute,
-  } as any)
-const PrivateNavbarExperimentsRouteRoute =
-  PrivateNavbarExperimentsRouteRouteImport.update({
-    id: '/experiments',
-    path: '/experiments',
+const publicMeshLoginRoute = publicMeshLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => publicMeshRouteRoute,
+} as any)
+const PrivateNavbarAgentsRouteRoute =
+  PrivateNavbarAgentsRouteRouteImport.update({
+    id: '/agents',
+    path: '/agents',
     getParentRoute: () => PrivateNavbarRouteRoute,
   } as any)
 const PrivateNavbarEvaluatorsRouteRoute =
@@ -130,46 +112,35 @@ const PrivateNavbarEvaluatorsRouteRoute =
     path: '/evaluators',
     getParentRoute: () => PrivateNavbarRouteRoute,
   } as any)
-const PrivateNavbarAgentsRouteRoute =
-  PrivateNavbarAgentsRouteRouteImport.update({
-    id: '/agents',
-    path: '/agents',
+const PrivateNavbarExperimentsRouteRoute =
+  PrivateNavbarExperimentsRouteRouteImport.update({
+    id: '/experiments',
+    path: '/experiments',
     getParentRoute: () => PrivateNavbarRouteRoute,
   } as any)
-const PrivateNavbarWorkersIndexRoute =
-  PrivateNavbarWorkersIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => PrivateNavbarWorkersRouteRoute,
+const PrivateNavbarSessionsRouteRoute =
+  PrivateNavbarSessionsRouteRouteImport.update({
+    id: '/sessions',
+    path: '/sessions',
+    getParentRoute: () => PrivateNavbarRouteRoute,
   } as any)
-const PrivateNavbarSettingsIndexRoute =
-  PrivateNavbarSettingsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => PrivateNavbarSettingsRouteRoute,
+const PrivateNavbarSettingsRouteRoute =
+  PrivateNavbarSettingsRouteRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => PrivateNavbarRouteRoute,
   } as any)
-const PrivateNavbarSessionsIndexRoute =
-  PrivateNavbarSessionsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => PrivateNavbarSessionsRouteRoute,
+const PrivateNavbarWorkersRouteRoute =
+  PrivateNavbarWorkersRouteRouteImport.update({
+    id: '/workers',
+    path: '/workers',
+    getParentRoute: () => PrivateNavbarRouteRoute,
   } as any)
-const PrivateNavbarJobsIndexRoute = PrivateNavbarJobsIndexRouteImport.update({
-  id: '/jobs/',
-  path: '/jobs/',
-  getParentRoute: () => PrivateNavbarRouteRoute,
-} as any)
-const PrivateNavbarExperimentsIndexRoute =
-  PrivateNavbarExperimentsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => PrivateNavbarExperimentsRouteRoute,
-  } as any)
-const PrivateNavbarEvaluatorsIndexRoute =
-  PrivateNavbarEvaluatorsIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => PrivateNavbarEvaluatorsRouteRoute,
+const PrivateMeshDevicesVerifyRoute =
+  PrivateMeshDevicesVerifyRouteImport.update({
+    id: '/devices/verify',
+    path: '/devices/verify',
+    getParentRoute: () => PrivateMeshRouteRoute,
   } as any)
 const PrivateNavbarAgentsIndexRoute =
   PrivateNavbarAgentsIndexRouteImport.update({
@@ -177,40 +148,50 @@ const PrivateNavbarAgentsIndexRoute =
     path: '/',
     getParentRoute: () => PrivateNavbarAgentsRouteRoute,
   } as any)
-const PrivateNavbarWorkersWorkerIdRoute =
-  PrivateNavbarWorkersWorkerIdRouteImport.update({
-    id: '/$workerId',
-    path: '/$workerId',
-    getParentRoute: () => PrivateNavbarWorkersRouteRoute,
+const PrivateNavbarAgentsAgentIdRouteRoute =
+  PrivateNavbarAgentsAgentIdRouteRouteImport.update({
+    id: '/$agentId',
+    path: '/$agentId',
+    getParentRoute: () => PrivateNavbarAgentsRouteRoute,
   } as any)
-const PrivateNavbarSettingsSecretsRoute =
-  PrivateNavbarSettingsSecretsRouteImport.update({
-    id: '/secrets',
-    path: '/secrets',
-    getParentRoute: () => PrivateNavbarSettingsRouteRoute,
+const PrivateNavbarEvaluatorsIndexRoute =
+  PrivateNavbarEvaluatorsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => PrivateNavbarEvaluatorsRouteRoute,
   } as any)
-const PrivateNavbarSettingsProfileRoute =
-  PrivateNavbarSettingsProfileRouteImport.update({
-    id: '/profile',
-    path: '/profile',
-    getParentRoute: () => PrivateNavbarSettingsRouteRoute,
+const PrivateNavbarEvaluatorsEvaluatorIdRoute =
+  PrivateNavbarEvaluatorsEvaluatorIdRouteImport.update({
+    id: '/$evaluatorId',
+    path: '/$evaluatorId',
+    getParentRoute: () => PrivateNavbarEvaluatorsRouteRoute,
   } as any)
-const PrivateNavbarSettingsMembersRoute =
-  PrivateNavbarSettingsMembersRouteImport.update({
-    id: '/members',
-    path: '/members',
-    getParentRoute: () => PrivateNavbarSettingsRouteRoute,
+const PrivateNavbarExperimentsIndexRoute =
+  PrivateNavbarExperimentsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => PrivateNavbarExperimentsRouteRoute,
   } as any)
-const PrivateNavbarSettingsApiKeysRoute =
-  PrivateNavbarSettingsApiKeysRouteImport.update({
-    id: '/api-keys',
-    path: '/api-keys',
-    getParentRoute: () => PrivateNavbarSettingsRouteRoute,
+const PrivateNavbarExperimentsExperimentIdRouteRoute =
+  PrivateNavbarExperimentsExperimentIdRouteRouteImport.update({
+    id: '/$experimentId',
+    path: '/$experimentId',
+    getParentRoute: () => PrivateNavbarExperimentsRouteRoute,
   } as any)
-const PrivateNavbarSessionsCompareRoute =
-  PrivateNavbarSessionsCompareRouteImport.update({
-    id: '/compare',
-    path: '/compare',
+const PrivateNavbarJobsIndexRoute = PrivateNavbarJobsIndexRouteImport.update({
+  id: '/jobs/',
+  path: '/jobs/',
+  getParentRoute: () => PrivateNavbarRouteRoute,
+} as any)
+const PrivateNavbarJobsJobIdRoute = PrivateNavbarJobsJobIdRouteImport.update({
+  id: '/jobs/$jobId',
+  path: '/jobs/$jobId',
+  getParentRoute: () => PrivateNavbarRouteRoute,
+} as any)
+const PrivateNavbarSessionsIndexRoute =
+  PrivateNavbarSessionsIndexRouteImport.update({
+    id: '/',
+    path: '/',
     getParentRoute: () => PrivateNavbarSessionsRouteRoute,
   } as any)
 const PrivateNavbarSessionsSessionIdRoute =
@@ -219,46 +200,53 @@ const PrivateNavbarSessionsSessionIdRoute =
     path: '/$sessionId',
     getParentRoute: () => PrivateNavbarSessionsRouteRoute,
   } as any)
-const PrivateNavbarJobsJobIdRoute = PrivateNavbarJobsJobIdRouteImport.update({
-  id: '/jobs/$jobId',
-  path: '/jobs/$jobId',
-  getParentRoute: () => PrivateNavbarRouteRoute,
-} as any)
-const PrivateNavbarEvaluatorsEvaluatorIdRoute =
-  PrivateNavbarEvaluatorsEvaluatorIdRouteImport.update({
-    id: '/$evaluatorId',
-    path: '/$evaluatorId',
-    getParentRoute: () => PrivateNavbarEvaluatorsRouteRoute,
+const PrivateNavbarSessionsCompareRoute =
+  PrivateNavbarSessionsCompareRouteImport.update({
+    id: '/compare',
+    path: '/compare',
+    getParentRoute: () => PrivateNavbarSessionsRouteRoute,
   } as any)
-const PrivateMeshDevicesVerifyRoute =
-  PrivateMeshDevicesVerifyRouteImport.update({
-    id: '/devices/verify',
-    path: '/devices/verify',
-    getParentRoute: () => PrivateMeshRouteRoute,
-  } as any)
-const PrivateNavbarExperimentsExperimentIdRouteRoute =
-  PrivateNavbarExperimentsExperimentIdRouteRouteImport.update({
-    id: '/$experimentId',
-    path: '/$experimentId',
-    getParentRoute: () => PrivateNavbarExperimentsRouteRoute,
-  } as any)
-const PrivateNavbarAgentsAgentIdRouteRoute =
-  PrivateNavbarAgentsAgentIdRouteRouteImport.update({
-    id: '/$agentId',
-    path: '/$agentId',
-    getParentRoute: () => PrivateNavbarAgentsRouteRoute,
-  } as any)
-const PrivateNavbarSettingsSecretsIndexRoute =
-  PrivateNavbarSettingsSecretsIndexRouteImport.update({
+const PrivateNavbarSettingsIndexRoute =
+  PrivateNavbarSettingsIndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => PrivateNavbarSettingsSecretsRoute,
+    getParentRoute: () => PrivateNavbarSettingsRouteRoute,
   } as any)
-const PrivateNavbarExperimentsExperimentIdIndexRoute =
-  PrivateNavbarExperimentsExperimentIdIndexRouteImport.update({
+const PrivateNavbarSettingsApiKeysRoute =
+  PrivateNavbarSettingsApiKeysRouteImport.update({
+    id: '/api-keys',
+    path: '/api-keys',
+    getParentRoute: () => PrivateNavbarSettingsRouteRoute,
+  } as any)
+const PrivateNavbarSettingsMembersRoute =
+  PrivateNavbarSettingsMembersRouteImport.update({
+    id: '/members',
+    path: '/members',
+    getParentRoute: () => PrivateNavbarSettingsRouteRoute,
+  } as any)
+const PrivateNavbarSettingsProfileRoute =
+  PrivateNavbarSettingsProfileRouteImport.update({
+    id: '/profile',
+    path: '/profile',
+    getParentRoute: () => PrivateNavbarSettingsRouteRoute,
+  } as any)
+const PrivateNavbarSettingsSecretsRoute =
+  PrivateNavbarSettingsSecretsRouteImport.update({
+    id: '/secrets',
+    path: '/secrets',
+    getParentRoute: () => PrivateNavbarSettingsRouteRoute,
+  } as any)
+const PrivateNavbarWorkersIndexRoute =
+  PrivateNavbarWorkersIndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => PrivateNavbarExperimentsExperimentIdRouteRoute,
+    getParentRoute: () => PrivateNavbarWorkersRouteRoute,
+  } as any)
+const PrivateNavbarWorkersWorkerIdRoute =
+  PrivateNavbarWorkersWorkerIdRouteImport.update({
+    id: '/$workerId',
+    path: '/$workerId',
+    getParentRoute: () => PrivateNavbarWorkersRouteRoute,
   } as any)
 const PrivateNavbarAgentsAgentIdIndexRoute =
   PrivateNavbarAgentsAgentIdIndexRouteImport.update({
@@ -266,16 +254,16 @@ const PrivateNavbarAgentsAgentIdIndexRoute =
     path: '/',
     getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
   } as any)
-const PrivateNavbarSettingsSecretsSecretIdRoute =
-  PrivateNavbarSettingsSecretsSecretIdRouteImport.update({
-    id: '/$secretId',
-    path: '/$secretId',
-    getParentRoute: () => PrivateNavbarSettingsSecretsRoute,
+const PrivateNavbarAgentsAgentIdSessionsRoute =
+  PrivateNavbarAgentsAgentIdSessionsRouteImport.update({
+    id: '/sessions',
+    path: '/sessions',
+    getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
   } as any)
-const PrivateNavbarExperimentsExperimentIdRunRoute =
-  PrivateNavbarExperimentsExperimentIdRunRouteImport.update({
-    id: '/run',
-    path: '/run',
+const PrivateNavbarExperimentsExperimentIdIndexRoute =
+  PrivateNavbarExperimentsExperimentIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
     getParentRoute: () => PrivateNavbarExperimentsExperimentIdRouteRoute,
   } as any)
 const PrivateNavbarExperimentsExperimentIdCompareRoute =
@@ -284,22 +272,34 @@ const PrivateNavbarExperimentsExperimentIdCompareRoute =
     path: '/compare',
     getParentRoute: () => PrivateNavbarExperimentsExperimentIdRouteRoute,
   } as any)
-const PrivateNavbarAgentsAgentIdSessionsRoute =
-  PrivateNavbarAgentsAgentIdSessionsRouteImport.update({
-    id: '/sessions',
-    path: '/sessions',
+const PrivateNavbarExperimentsExperimentIdRunRoute =
+  PrivateNavbarExperimentsExperimentIdRunRouteImport.update({
+    id: '/run',
+    path: '/run',
+    getParentRoute: () => PrivateNavbarExperimentsExperimentIdRouteRoute,
+  } as any)
+const PrivateNavbarSettingsSecretsIndexRoute =
+  PrivateNavbarSettingsSecretsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => PrivateNavbarSettingsSecretsRoute,
+  } as any)
+const PrivateNavbarSettingsSecretsSecretIdRoute =
+  PrivateNavbarSettingsSecretsSecretIdRouteImport.update({
+    id: '/$secretId',
+    path: '/$secretId',
+    getParentRoute: () => PrivateNavbarSettingsSecretsRoute,
+  } as any)
+const PrivateNavbarAgentsAgentIdCohortsIndexRoute =
+  PrivateNavbarAgentsAgentIdCohortsIndexRouteImport.update({
+    id: '/cohorts/',
+    path: '/cohorts/',
     getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
   } as any)
-const PrivateNavbarAgentsAgentIdInvestigationsIndexRoute =
-  PrivateNavbarAgentsAgentIdInvestigationsIndexRouteImport.update({
-    id: '/investigations/',
-    path: '/investigations/',
-    getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
-  } as any)
-const PrivateNavbarAgentsAgentIdInsightsIndexRoute =
-  PrivateNavbarAgentsAgentIdInsightsIndexRouteImport.update({
-    id: '/insights/',
-    path: '/insights/',
+const PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRoute =
+  PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRouteImport.update({
+    id: '/cohorts/$cohortId',
+    path: '/cohorts/$cohortId',
     getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
   } as any)
 const PrivateNavbarAgentsAgentIdExperimentsIndexRoute =
@@ -308,16 +308,28 @@ const PrivateNavbarAgentsAgentIdExperimentsIndexRoute =
     path: '/experiments/',
     getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
   } as any)
-const PrivateNavbarAgentsAgentIdCohortsIndexRoute =
-  PrivateNavbarAgentsAgentIdCohortsIndexRouteImport.update({
-    id: '/cohorts/',
-    path: '/cohorts/',
-    getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
-  } as any)
 const PrivateNavbarAgentsAgentIdExperimentsNewRoute =
   PrivateNavbarAgentsAgentIdExperimentsNewRouteImport.update({
     id: '/experiments/new',
     path: '/experiments/new',
+    getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
+  } as any)
+const PrivateNavbarAgentsAgentIdInsightsIndexRoute =
+  PrivateNavbarAgentsAgentIdInsightsIndexRouteImport.update({
+    id: '/insights/',
+    path: '/insights/',
+    getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
+  } as any)
+const PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRoute =
+  PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRouteImport.update({
+    id: '/insights/$insightId',
+    path: '/insights/$insightId',
+    getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
+  } as any)
+const PrivateNavbarAgentsAgentIdInvestigationsIndexRoute =
+  PrivateNavbarAgentsAgentIdInvestigationsIndexRouteImport.update({
+    id: '/investigations/',
+    path: '/investigations/',
     getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
   } as any)
 const PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRoute =
@@ -328,44 +340,29 @@ const PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRoute =
       getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
     } as any,
   )
-const PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRoute =
-  PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRouteImport.update({
-    id: '/insights/$insightId',
-    path: '/insights/$insightId',
-    getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
-  } as any)
-const PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRoute =
-  PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRouteImport.update({
-    id: '/cohorts/$cohortId',
-    path: '/cohorts/$cohortId',
-    getParentRoute: () => PrivateNavbarAgentsAgentIdRouteRoute,
-  } as any)
-const PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdIndexRoute =
-  PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdIndexRouteImport.update(
-    {
-      id: '/',
-      path: '/',
-      getParentRoute: () =>
-        PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRoute,
-    } as any,
-  )
-const PrivateNavbarAgentsAgentIdInsightsInsightIdIndexRoute =
-  PrivateNavbarAgentsAgentIdInsightsInsightIdIndexRouteImport.update({
-    id: '/',
-    path: '/',
-    getParentRoute: () => PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRoute,
-  } as any)
 const PrivateNavbarAgentsAgentIdCohortsCohortIdIndexRoute =
   PrivateNavbarAgentsAgentIdCohortsCohortIdIndexRouteImport.update({
     id: '/',
     path: '/',
     getParentRoute: () => PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRoute,
   } as any)
-const PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdSummaryRoute =
-  PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdSummaryRouteImport.update(
+const PrivateNavbarAgentsAgentIdCohortsCohortIdTabRoute =
+  PrivateNavbarAgentsAgentIdCohortsCohortIdTabRouteImport.update({
+    id: '/$tab',
+    path: '/$tab',
+    getParentRoute: () => PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRoute,
+  } as any)
+const PrivateNavbarAgentsAgentIdInsightsInsightIdIndexRoute =
+  PrivateNavbarAgentsAgentIdInsightsInsightIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRoute,
+  } as any)
+const PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdIndexRoute =
+  PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdIndexRouteImport.update(
     {
-      id: '/summary',
-      path: '/summary',
+      id: '/',
+      path: '/',
       getParentRoute: () =>
         PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRoute,
     } as any,
@@ -379,12 +376,15 @@ const PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdReviewRoute =
         PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRoute,
     } as any,
   )
-const PrivateNavbarAgentsAgentIdCohortsCohortIdTabRoute =
-  PrivateNavbarAgentsAgentIdCohortsCohortIdTabRouteImport.update({
-    id: '/$tab',
-    path: '/$tab',
-    getParentRoute: () => PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRoute,
-  } as any)
+const PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdSummaryRoute =
+  PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdSummaryRouteImport.update(
+    {
+      id: '/summary',
+      path: '/summary',
+      getParentRoute: () =>
+        PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRoute,
+    } as any,
+  )
 
 export interface FileRoutesByFullPath {
   '/': typeof PrivateIndexRoute
@@ -700,25 +700,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/(public)/_mesh': {
+      id: '/(public)/_mesh'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof publicMeshRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_private/': {
       id: '/_private/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof PrivateIndexRouteImport
-      parentRoute: typeof PrivateRouteRoute
-    }
-    '/_private/survey': {
-      id: '/_private/survey'
-      path: '/survey'
-      fullPath: '/survey'
-      preLoaderRoute: typeof PrivateSurveyRouteImport
-      parentRoute: typeof PrivateRouteRoute
-    }
-    '/_private/_navbar': {
-      id: '/_private/_navbar'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof PrivateNavbarRouteRouteImport
       parentRoute: typeof PrivateRouteRoute
     }
     '/_private/_mesh': {
@@ -728,19 +721,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateMeshRouteRouteImport
       parentRoute: typeof PrivateRouteRoute
     }
-    '/(public)/_mesh': {
-      id: '/(public)/_mesh'
+    '/_private/_navbar': {
+      id: '/_private/_navbar'
       path: ''
-      fullPath: ''
-      preLoaderRoute: typeof publicMeshRouteRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/'
+      preLoaderRoute: typeof PrivateNavbarRouteRouteImport
+      parentRoute: typeof PrivateRouteRoute
     }
-    '/(public)/_mesh/login': {
-      id: '/(public)/_mesh/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof publicMeshLoginRouteImport
-      parentRoute: typeof publicMeshRouteRoute
+    '/_private/survey': {
+      id: '/_private/survey'
+      path: '/survey'
+      fullPath: '/survey'
+      preLoaderRoute: typeof PrivateSurveyRouteImport
+      parentRoute: typeof PrivateRouteRoute
     }
     '/(public)/_mesh/activate-user': {
       id: '/(public)/_mesh/activate-user'
@@ -749,32 +742,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof publicMeshActivateUserRouteImport
       parentRoute: typeof publicMeshRouteRoute
     }
-    '/_private/_navbar/workers': {
-      id: '/_private/_navbar/workers'
-      path: '/workers'
-      fullPath: '/workers'
-      preLoaderRoute: typeof PrivateNavbarWorkersRouteRouteImport
-      parentRoute: typeof PrivateNavbarRouteRoute
+    '/(public)/_mesh/login': {
+      id: '/(public)/_mesh/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof publicMeshLoginRouteImport
+      parentRoute: typeof publicMeshRouteRoute
     }
-    '/_private/_navbar/settings': {
-      id: '/_private/_navbar/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof PrivateNavbarSettingsRouteRouteImport
-      parentRoute: typeof PrivateNavbarRouteRoute
-    }
-    '/_private/_navbar/sessions': {
-      id: '/_private/_navbar/sessions'
-      path: '/sessions'
-      fullPath: '/sessions'
-      preLoaderRoute: typeof PrivateNavbarSessionsRouteRouteImport
-      parentRoute: typeof PrivateNavbarRouteRoute
-    }
-    '/_private/_navbar/experiments': {
-      id: '/_private/_navbar/experiments'
-      path: '/experiments'
-      fullPath: '/experiments'
-      preLoaderRoute: typeof PrivateNavbarExperimentsRouteRouteImport
+    '/_private/_navbar/agents': {
+      id: '/_private/_navbar/agents'
+      path: '/agents'
+      fullPath: '/agents'
+      preLoaderRoute: typeof PrivateNavbarAgentsRouteRouteImport
       parentRoute: typeof PrivateNavbarRouteRoute
     }
     '/_private/_navbar/evaluators': {
@@ -784,54 +763,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateNavbarEvaluatorsRouteRouteImport
       parentRoute: typeof PrivateNavbarRouteRoute
     }
-    '/_private/_navbar/agents': {
-      id: '/_private/_navbar/agents'
-      path: '/agents'
-      fullPath: '/agents'
-      preLoaderRoute: typeof PrivateNavbarAgentsRouteRouteImport
+    '/_private/_navbar/experiments': {
+      id: '/_private/_navbar/experiments'
+      path: '/experiments'
+      fullPath: '/experiments'
+      preLoaderRoute: typeof PrivateNavbarExperimentsRouteRouteImport
       parentRoute: typeof PrivateNavbarRouteRoute
     }
-    '/_private/_navbar/workers/': {
-      id: '/_private/_navbar/workers/'
-      path: '/'
-      fullPath: '/workers/'
-      preLoaderRoute: typeof PrivateNavbarWorkersIndexRouteImport
-      parentRoute: typeof PrivateNavbarWorkersRouteRoute
-    }
-    '/_private/_navbar/settings/': {
-      id: '/_private/_navbar/settings/'
-      path: '/'
-      fullPath: '/settings/'
-      preLoaderRoute: typeof PrivateNavbarSettingsIndexRouteImport
-      parentRoute: typeof PrivateNavbarSettingsRouteRoute
-    }
-    '/_private/_navbar/sessions/': {
-      id: '/_private/_navbar/sessions/'
-      path: '/'
-      fullPath: '/sessions/'
-      preLoaderRoute: typeof PrivateNavbarSessionsIndexRouteImport
-      parentRoute: typeof PrivateNavbarSessionsRouteRoute
-    }
-    '/_private/_navbar/jobs/': {
-      id: '/_private/_navbar/jobs/'
-      path: '/jobs'
-      fullPath: '/jobs/'
-      preLoaderRoute: typeof PrivateNavbarJobsIndexRouteImport
+    '/_private/_navbar/sessions': {
+      id: '/_private/_navbar/sessions'
+      path: '/sessions'
+      fullPath: '/sessions'
+      preLoaderRoute: typeof PrivateNavbarSessionsRouteRouteImport
       parentRoute: typeof PrivateNavbarRouteRoute
     }
-    '/_private/_navbar/experiments/': {
-      id: '/_private/_navbar/experiments/'
-      path: '/'
-      fullPath: '/experiments/'
-      preLoaderRoute: typeof PrivateNavbarExperimentsIndexRouteImport
-      parentRoute: typeof PrivateNavbarExperimentsRouteRoute
+    '/_private/_navbar/settings': {
+      id: '/_private/_navbar/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof PrivateNavbarSettingsRouteRouteImport
+      parentRoute: typeof PrivateNavbarRouteRoute
     }
-    '/_private/_navbar/evaluators/': {
-      id: '/_private/_navbar/evaluators/'
-      path: '/'
-      fullPath: '/evaluators/'
-      preLoaderRoute: typeof PrivateNavbarEvaluatorsIndexRouteImport
-      parentRoute: typeof PrivateNavbarEvaluatorsRouteRoute
+    '/_private/_navbar/workers': {
+      id: '/_private/_navbar/workers'
+      path: '/workers'
+      fullPath: '/workers'
+      preLoaderRoute: typeof PrivateNavbarWorkersRouteRouteImport
+      parentRoute: typeof PrivateNavbarRouteRoute
+    }
+    '/_private/_mesh/devices/verify': {
+      id: '/_private/_mesh/devices/verify'
+      path: '/devices/verify'
+      fullPath: '/devices/verify'
+      preLoaderRoute: typeof PrivateMeshDevicesVerifyRouteImport
+      parentRoute: typeof PrivateMeshRouteRoute
     }
     '/_private/_navbar/agents/': {
       id: '/_private/_navbar/agents/'
@@ -840,46 +805,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateNavbarAgentsIndexRouteImport
       parentRoute: typeof PrivateNavbarAgentsRouteRoute
     }
-    '/_private/_navbar/workers/$workerId': {
-      id: '/_private/_navbar/workers/$workerId'
-      path: '/$workerId'
-      fullPath: '/workers/$workerId'
-      preLoaderRoute: typeof PrivateNavbarWorkersWorkerIdRouteImport
-      parentRoute: typeof PrivateNavbarWorkersRouteRoute
+    '/_private/_navbar/agents/$agentId': {
+      id: '/_private/_navbar/agents/$agentId'
+      path: '/$agentId'
+      fullPath: '/agents/$agentId'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdRouteRouteImport
+      parentRoute: typeof PrivateNavbarAgentsRouteRoute
     }
-    '/_private/_navbar/settings/secrets': {
-      id: '/_private/_navbar/settings/secrets'
-      path: '/secrets'
-      fullPath: '/settings/secrets'
-      preLoaderRoute: typeof PrivateNavbarSettingsSecretsRouteImport
-      parentRoute: typeof PrivateNavbarSettingsRouteRoute
+    '/_private/_navbar/evaluators/': {
+      id: '/_private/_navbar/evaluators/'
+      path: '/'
+      fullPath: '/evaluators/'
+      preLoaderRoute: typeof PrivateNavbarEvaluatorsIndexRouteImport
+      parentRoute: typeof PrivateNavbarEvaluatorsRouteRoute
     }
-    '/_private/_navbar/settings/profile': {
-      id: '/_private/_navbar/settings/profile'
-      path: '/profile'
-      fullPath: '/settings/profile'
-      preLoaderRoute: typeof PrivateNavbarSettingsProfileRouteImport
-      parentRoute: typeof PrivateNavbarSettingsRouteRoute
+    '/_private/_navbar/evaluators/$evaluatorId': {
+      id: '/_private/_navbar/evaluators/$evaluatorId'
+      path: '/$evaluatorId'
+      fullPath: '/evaluators/$evaluatorId'
+      preLoaderRoute: typeof PrivateNavbarEvaluatorsEvaluatorIdRouteImport
+      parentRoute: typeof PrivateNavbarEvaluatorsRouteRoute
     }
-    '/_private/_navbar/settings/members': {
-      id: '/_private/_navbar/settings/members'
-      path: '/members'
-      fullPath: '/settings/members'
-      preLoaderRoute: typeof PrivateNavbarSettingsMembersRouteImport
-      parentRoute: typeof PrivateNavbarSettingsRouteRoute
+    '/_private/_navbar/experiments/': {
+      id: '/_private/_navbar/experiments/'
+      path: '/'
+      fullPath: '/experiments/'
+      preLoaderRoute: typeof PrivateNavbarExperimentsIndexRouteImport
+      parentRoute: typeof PrivateNavbarExperimentsRouteRoute
     }
-    '/_private/_navbar/settings/api-keys': {
-      id: '/_private/_navbar/settings/api-keys'
-      path: '/api-keys'
-      fullPath: '/settings/api-keys'
-      preLoaderRoute: typeof PrivateNavbarSettingsApiKeysRouteImport
-      parentRoute: typeof PrivateNavbarSettingsRouteRoute
+    '/_private/_navbar/experiments/$experimentId': {
+      id: '/_private/_navbar/experiments/$experimentId'
+      path: '/$experimentId'
+      fullPath: '/experiments/$experimentId'
+      preLoaderRoute: typeof PrivateNavbarExperimentsExperimentIdRouteRouteImport
+      parentRoute: typeof PrivateNavbarExperimentsRouteRoute
     }
-    '/_private/_navbar/sessions/compare': {
-      id: '/_private/_navbar/sessions/compare'
-      path: '/compare'
-      fullPath: '/sessions/compare'
-      preLoaderRoute: typeof PrivateNavbarSessionsCompareRouteImport
+    '/_private/_navbar/jobs/': {
+      id: '/_private/_navbar/jobs/'
+      path: '/jobs'
+      fullPath: '/jobs/'
+      preLoaderRoute: typeof PrivateNavbarJobsIndexRouteImport
+      parentRoute: typeof PrivateNavbarRouteRoute
+    }
+    '/_private/_navbar/jobs/$jobId': {
+      id: '/_private/_navbar/jobs/$jobId'
+      path: '/jobs/$jobId'
+      fullPath: '/jobs/$jobId'
+      preLoaderRoute: typeof PrivateNavbarJobsJobIdRouteImport
+      parentRoute: typeof PrivateNavbarRouteRoute
+    }
+    '/_private/_navbar/sessions/': {
+      id: '/_private/_navbar/sessions/'
+      path: '/'
+      fullPath: '/sessions/'
+      preLoaderRoute: typeof PrivateNavbarSessionsIndexRouteImport
       parentRoute: typeof PrivateNavbarSessionsRouteRoute
     }
     '/_private/_navbar/sessions/$sessionId': {
@@ -889,54 +868,61 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateNavbarSessionsSessionIdRouteImport
       parentRoute: typeof PrivateNavbarSessionsRouteRoute
     }
-    '/_private/_navbar/jobs/$jobId': {
-      id: '/_private/_navbar/jobs/$jobId'
-      path: '/jobs/$jobId'
-      fullPath: '/jobs/$jobId'
-      preLoaderRoute: typeof PrivateNavbarJobsJobIdRouteImport
-      parentRoute: typeof PrivateNavbarRouteRoute
+    '/_private/_navbar/sessions/compare': {
+      id: '/_private/_navbar/sessions/compare'
+      path: '/compare'
+      fullPath: '/sessions/compare'
+      preLoaderRoute: typeof PrivateNavbarSessionsCompareRouteImport
+      parentRoute: typeof PrivateNavbarSessionsRouteRoute
     }
-    '/_private/_navbar/evaluators/$evaluatorId': {
-      id: '/_private/_navbar/evaluators/$evaluatorId'
-      path: '/$evaluatorId'
-      fullPath: '/evaluators/$evaluatorId'
-      preLoaderRoute: typeof PrivateNavbarEvaluatorsEvaluatorIdRouteImport
-      parentRoute: typeof PrivateNavbarEvaluatorsRouteRoute
-    }
-    '/_private/_mesh/devices/verify': {
-      id: '/_private/_mesh/devices/verify'
-      path: '/devices/verify'
-      fullPath: '/devices/verify'
-      preLoaderRoute: typeof PrivateMeshDevicesVerifyRouteImport
-      parentRoute: typeof PrivateMeshRouteRoute
-    }
-    '/_private/_navbar/experiments/$experimentId': {
-      id: '/_private/_navbar/experiments/$experimentId'
-      path: '/$experimentId'
-      fullPath: '/experiments/$experimentId'
-      preLoaderRoute: typeof PrivateNavbarExperimentsExperimentIdRouteRouteImport
-      parentRoute: typeof PrivateNavbarExperimentsRouteRoute
-    }
-    '/_private/_navbar/agents/$agentId': {
-      id: '/_private/_navbar/agents/$agentId'
-      path: '/$agentId'
-      fullPath: '/agents/$agentId'
-      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdRouteRouteImport
-      parentRoute: typeof PrivateNavbarAgentsRouteRoute
-    }
-    '/_private/_navbar/settings/secrets/': {
-      id: '/_private/_navbar/settings/secrets/'
+    '/_private/_navbar/settings/': {
+      id: '/_private/_navbar/settings/'
       path: '/'
-      fullPath: '/settings/secrets/'
-      preLoaderRoute: typeof PrivateNavbarSettingsSecretsIndexRouteImport
-      parentRoute: typeof PrivateNavbarSettingsSecretsRoute
+      fullPath: '/settings/'
+      preLoaderRoute: typeof PrivateNavbarSettingsIndexRouteImport
+      parentRoute: typeof PrivateNavbarSettingsRouteRoute
     }
-    '/_private/_navbar/experiments/$experimentId/': {
-      id: '/_private/_navbar/experiments/$experimentId/'
+    '/_private/_navbar/settings/api-keys': {
+      id: '/_private/_navbar/settings/api-keys'
+      path: '/api-keys'
+      fullPath: '/settings/api-keys'
+      preLoaderRoute: typeof PrivateNavbarSettingsApiKeysRouteImport
+      parentRoute: typeof PrivateNavbarSettingsRouteRoute
+    }
+    '/_private/_navbar/settings/members': {
+      id: '/_private/_navbar/settings/members'
+      path: '/members'
+      fullPath: '/settings/members'
+      preLoaderRoute: typeof PrivateNavbarSettingsMembersRouteImport
+      parentRoute: typeof PrivateNavbarSettingsRouteRoute
+    }
+    '/_private/_navbar/settings/profile': {
+      id: '/_private/_navbar/settings/profile'
+      path: '/profile'
+      fullPath: '/settings/profile'
+      preLoaderRoute: typeof PrivateNavbarSettingsProfileRouteImport
+      parentRoute: typeof PrivateNavbarSettingsRouteRoute
+    }
+    '/_private/_navbar/settings/secrets': {
+      id: '/_private/_navbar/settings/secrets'
+      path: '/secrets'
+      fullPath: '/settings/secrets'
+      preLoaderRoute: typeof PrivateNavbarSettingsSecretsRouteImport
+      parentRoute: typeof PrivateNavbarSettingsRouteRoute
+    }
+    '/_private/_navbar/workers/': {
+      id: '/_private/_navbar/workers/'
       path: '/'
-      fullPath: '/experiments/$experimentId/'
-      preLoaderRoute: typeof PrivateNavbarExperimentsExperimentIdIndexRouteImport
-      parentRoute: typeof PrivateNavbarExperimentsExperimentIdRouteRoute
+      fullPath: '/workers/'
+      preLoaderRoute: typeof PrivateNavbarWorkersIndexRouteImport
+      parentRoute: typeof PrivateNavbarWorkersRouteRoute
+    }
+    '/_private/_navbar/workers/$workerId': {
+      id: '/_private/_navbar/workers/$workerId'
+      path: '/$workerId'
+      fullPath: '/workers/$workerId'
+      preLoaderRoute: typeof PrivateNavbarWorkersWorkerIdRouteImport
+      parentRoute: typeof PrivateNavbarWorkersRouteRoute
     }
     '/_private/_navbar/agents/$agentId/': {
       id: '/_private/_navbar/agents/$agentId/'
@@ -945,18 +931,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateNavbarAgentsAgentIdIndexRouteImport
       parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
     }
-    '/_private/_navbar/settings/secrets/$secretId': {
-      id: '/_private/_navbar/settings/secrets/$secretId'
-      path: '/$secretId'
-      fullPath: '/settings/secrets/$secretId'
-      preLoaderRoute: typeof PrivateNavbarSettingsSecretsSecretIdRouteImport
-      parentRoute: typeof PrivateNavbarSettingsSecretsRoute
+    '/_private/_navbar/agents/$agentId/sessions': {
+      id: '/_private/_navbar/agents/$agentId/sessions'
+      path: '/sessions'
+      fullPath: '/agents/$agentId/sessions'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdSessionsRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
     }
-    '/_private/_navbar/experiments/$experimentId/run': {
-      id: '/_private/_navbar/experiments/$experimentId/run'
-      path: '/run'
-      fullPath: '/experiments/$experimentId/run'
-      preLoaderRoute: typeof PrivateNavbarExperimentsExperimentIdRunRouteImport
+    '/_private/_navbar/experiments/$experimentId/': {
+      id: '/_private/_navbar/experiments/$experimentId/'
+      path: '/'
+      fullPath: '/experiments/$experimentId/'
+      preLoaderRoute: typeof PrivateNavbarExperimentsExperimentIdIndexRouteImport
       parentRoute: typeof PrivateNavbarExperimentsExperimentIdRouteRoute
     }
     '/_private/_navbar/experiments/$experimentId/compare': {
@@ -966,60 +952,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateNavbarExperimentsExperimentIdCompareRouteImport
       parentRoute: typeof PrivateNavbarExperimentsExperimentIdRouteRoute
     }
-    '/_private/_navbar/agents/$agentId/sessions': {
-      id: '/_private/_navbar/agents/$agentId/sessions'
-      path: '/sessions'
-      fullPath: '/agents/$agentId/sessions'
-      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdSessionsRouteImport
-      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
+    '/_private/_navbar/experiments/$experimentId/run': {
+      id: '/_private/_navbar/experiments/$experimentId/run'
+      path: '/run'
+      fullPath: '/experiments/$experimentId/run'
+      preLoaderRoute: typeof PrivateNavbarExperimentsExperimentIdRunRouteImport
+      parentRoute: typeof PrivateNavbarExperimentsExperimentIdRouteRoute
     }
-    '/_private/_navbar/agents/$agentId/investigations/': {
-      id: '/_private/_navbar/agents/$agentId/investigations/'
-      path: '/investigations'
-      fullPath: '/agents/$agentId/investigations/'
-      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsIndexRouteImport
-      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
+    '/_private/_navbar/settings/secrets/': {
+      id: '/_private/_navbar/settings/secrets/'
+      path: '/'
+      fullPath: '/settings/secrets/'
+      preLoaderRoute: typeof PrivateNavbarSettingsSecretsIndexRouteImport
+      parentRoute: typeof PrivateNavbarSettingsSecretsRoute
     }
-    '/_private/_navbar/agents/$agentId/insights/': {
-      id: '/_private/_navbar/agents/$agentId/insights/'
-      path: '/insights'
-      fullPath: '/agents/$agentId/insights/'
-      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInsightsIndexRouteImport
-      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
-    }
-    '/_private/_navbar/agents/$agentId/experiments/': {
-      id: '/_private/_navbar/agents/$agentId/experiments/'
-      path: '/experiments'
-      fullPath: '/agents/$agentId/experiments/'
-      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdExperimentsIndexRouteImport
-      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
+    '/_private/_navbar/settings/secrets/$secretId': {
+      id: '/_private/_navbar/settings/secrets/$secretId'
+      path: '/$secretId'
+      fullPath: '/settings/secrets/$secretId'
+      preLoaderRoute: typeof PrivateNavbarSettingsSecretsSecretIdRouteImport
+      parentRoute: typeof PrivateNavbarSettingsSecretsRoute
     }
     '/_private/_navbar/agents/$agentId/cohorts/': {
       id: '/_private/_navbar/agents/$agentId/cohorts/'
       path: '/cohorts'
       fullPath: '/agents/$agentId/cohorts/'
       preLoaderRoute: typeof PrivateNavbarAgentsAgentIdCohortsIndexRouteImport
-      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
-    }
-    '/_private/_navbar/agents/$agentId/experiments/new': {
-      id: '/_private/_navbar/agents/$agentId/experiments/new'
-      path: '/experiments/new'
-      fullPath: '/agents/$agentId/experiments/new'
-      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdExperimentsNewRouteImport
-      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
-    }
-    '/_private/_navbar/agents/$agentId/investigations/$investigationId': {
-      id: '/_private/_navbar/agents/$agentId/investigations/$investigationId'
-      path: '/investigations/$investigationId'
-      fullPath: '/agents/$agentId/investigations/$investigationId'
-      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRouteImport
-      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
-    }
-    '/_private/_navbar/agents/$agentId/insights/$insightId': {
-      id: '/_private/_navbar/agents/$agentId/insights/$insightId'
-      path: '/insights/$insightId'
-      fullPath: '/agents/$agentId/insights/$insightId'
-      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRouteImport
       parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
     }
     '/_private/_navbar/agents/$agentId/cohorts/$cohortId': {
@@ -1029,19 +987,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRouteImport
       parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
     }
-    '/_private/_navbar/agents/$agentId/investigations/$investigationId/': {
-      id: '/_private/_navbar/agents/$agentId/investigations/$investigationId/'
-      path: '/'
-      fullPath: '/agents/$agentId/investigations/$investigationId/'
-      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdIndexRouteImport
-      parentRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRoute
+    '/_private/_navbar/agents/$agentId/experiments/': {
+      id: '/_private/_navbar/agents/$agentId/experiments/'
+      path: '/experiments'
+      fullPath: '/agents/$agentId/experiments/'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdExperimentsIndexRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
     }
-    '/_private/_navbar/agents/$agentId/insights/$insightId/': {
-      id: '/_private/_navbar/agents/$agentId/insights/$insightId/'
-      path: '/'
-      fullPath: '/agents/$agentId/insights/$insightId/'
-      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInsightsInsightIdIndexRouteImport
-      parentRoute: typeof PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRoute
+    '/_private/_navbar/agents/$agentId/experiments/new': {
+      id: '/_private/_navbar/agents/$agentId/experiments/new'
+      path: '/experiments/new'
+      fullPath: '/agents/$agentId/experiments/new'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdExperimentsNewRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
+    }
+    '/_private/_navbar/agents/$agentId/insights/': {
+      id: '/_private/_navbar/agents/$agentId/insights/'
+      path: '/insights'
+      fullPath: '/agents/$agentId/insights/'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInsightsIndexRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
+    }
+    '/_private/_navbar/agents/$agentId/insights/$insightId': {
+      id: '/_private/_navbar/agents/$agentId/insights/$insightId'
+      path: '/insights/$insightId'
+      fullPath: '/agents/$agentId/insights/$insightId'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
+    }
+    '/_private/_navbar/agents/$agentId/investigations/': {
+      id: '/_private/_navbar/agents/$agentId/investigations/'
+      path: '/investigations'
+      fullPath: '/agents/$agentId/investigations/'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsIndexRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
+    }
+    '/_private/_navbar/agents/$agentId/investigations/$investigationId': {
+      id: '/_private/_navbar/agents/$agentId/investigations/$investigationId'
+      path: '/investigations/$investigationId'
+      fullPath: '/agents/$agentId/investigations/$investigationId'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdRouteRoute
     }
     '/_private/_navbar/agents/$agentId/cohorts/$cohortId/': {
       id: '/_private/_navbar/agents/$agentId/cohorts/$cohortId/'
@@ -1050,11 +1036,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateNavbarAgentsAgentIdCohortsCohortIdIndexRouteImport
       parentRoute: typeof PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRoute
     }
-    '/_private/_navbar/agents/$agentId/investigations/$investigationId/summary': {
-      id: '/_private/_navbar/agents/$agentId/investigations/$investigationId/summary'
-      path: '/summary'
-      fullPath: '/agents/$agentId/investigations/$investigationId/summary'
-      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdSummaryRouteImport
+    '/_private/_navbar/agents/$agentId/cohorts/$cohortId/$tab': {
+      id: '/_private/_navbar/agents/$agentId/cohorts/$cohortId/$tab'
+      path: '/$tab'
+      fullPath: '/agents/$agentId/cohorts/$cohortId/$tab'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdCohortsCohortIdTabRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRoute
+    }
+    '/_private/_navbar/agents/$agentId/insights/$insightId/': {
+      id: '/_private/_navbar/agents/$agentId/insights/$insightId/'
+      path: '/'
+      fullPath: '/agents/$agentId/insights/$insightId/'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInsightsInsightIdIndexRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdInsightsInsightIdRouteRoute
+    }
+    '/_private/_navbar/agents/$agentId/investigations/$investigationId/': {
+      id: '/_private/_navbar/agents/$agentId/investigations/$investigationId/'
+      path: '/'
+      fullPath: '/agents/$agentId/investigations/$investigationId/'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdIndexRouteImport
       parentRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRoute
     }
     '/_private/_navbar/agents/$agentId/investigations/$investigationId/review': {
@@ -1064,12 +1064,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdReviewRouteImport
       parentRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRoute
     }
-    '/_private/_navbar/agents/$agentId/cohorts/$cohortId/$tab': {
-      id: '/_private/_navbar/agents/$agentId/cohorts/$cohortId/$tab'
-      path: '/$tab'
-      fullPath: '/agents/$agentId/cohorts/$cohortId/$tab'
-      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdCohortsCohortIdTabRouteImport
-      parentRoute: typeof PrivateNavbarAgentsAgentIdCohortsCohortIdRouteRoute
+    '/_private/_navbar/agents/$agentId/investigations/$investigationId/summary': {
+      id: '/_private/_navbar/agents/$agentId/investigations/$investigationId/summary'
+      path: '/summary'
+      fullPath: '/agents/$agentId/investigations/$investigationId/summary'
+      preLoaderRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdSummaryRouteImport
+      parentRoute: typeof PrivateNavbarAgentsAgentIdInvestigationsInvestigationIdRouteRoute
     }
   }
 }

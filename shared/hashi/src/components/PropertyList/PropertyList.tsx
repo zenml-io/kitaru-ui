@@ -205,6 +205,8 @@ type PropertyOwnProps = {
 	/** The label is a key from code or config: mono, with the whole key on hover */
 	labelMono?: boolean;
 	variant?: PropertyVariant;
+	/** Classes for the label cell, for a surface that sets its own label color or width */
+	labelClassName?: string;
 	/** Drawn after the value, outside its column */
 	trailing?: ReactNode;
 	/** A button row is pressable as a whole, with the screen's own hover and focus classes */
@@ -223,6 +225,7 @@ export function Property({
 	wrap,
 	labelMono,
 	variant,
+	labelClassName,
 	trailing,
 	as = "div",
 	onClick,
@@ -251,7 +254,7 @@ export function Property({
 				className
 			)}
 		>
-			<Term className={look.label}>
+			<Term className={cn(look.label, labelClassName)}>
 				{labelMono && typeof label === "string" ? (
 					<span className="block truncate font-mono" title={label}>
 						{label}

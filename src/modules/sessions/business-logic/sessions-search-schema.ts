@@ -17,6 +17,7 @@ export const sessionsSearchSchema = z.object({
 	version: z.string().catch(ALL_VERSIONS),
 	c: z.array(z.string()).catch([]),
 	q: z.string().catch(DEFAULT_SESSIONS_SEARCH.search),
+	evaluation_job: z.string().optional().catch(undefined),
 });
 
 type SessionsSearchParams = z.infer<typeof sessionsSearchSchema>;
@@ -37,6 +38,7 @@ export function toSessionsSearch(params: SessionsSearchParams): SessionsSearch {
 		version: params.version,
 		conditions: decodeSessionConditions(params.c),
 		search: params.q,
+		evaluationJobId: params.evaluation_job,
 	};
 }
 
@@ -47,6 +49,7 @@ export function fromSessionsSearch(
 		version: search.version,
 		c: encodeSessionConditions(search.conditions),
 		q: search.search,
+		evaluation_job: search.evaluationJobId,
 	};
 }
 

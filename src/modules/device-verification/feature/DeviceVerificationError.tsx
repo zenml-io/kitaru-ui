@@ -10,7 +10,7 @@ export function DeviceVerificationError({ error }: ErrorComponentProps) {
 		<MeshFormCard>
 			<DeviceStatePage
 				title="Something went wrong!"
-				body={error.message}
+				body={error instanceof Error ? error.message : ""}
 				tone="error"
 			>
 				{/* Invalidating reruns the loader that threw, and resets this boundary. */}

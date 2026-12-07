@@ -136,6 +136,27 @@ export const VariantOverride: Story = {
 	},
 };
 
+export const LabelClassName: Story = {
+	render: () => (
+		<PropertyList variant="inline" className="flex w-96 flex-col gap-2">
+			<Property label="Pipeline" value="churn_scoring" />
+			<Property
+				label="Stack"
+				labelClassName="text-destructive-text"
+				value="gcp-prod"
+			/>
+		</PropertyList>
+	),
+	play: async ({ canvas }) => {
+		await expect(canvas.getByText("Stack")).toHaveClass(
+			"text-destructive-text"
+		);
+		await expect(canvas.getByText("Pipeline")).not.toHaveClass(
+			"text-destructive-text"
+		);
+	},
+};
+
 export const Composed: Story = {
 	render: () => (
 		<section className="w-96 rounded-sm border border-border bg-card p-4">

@@ -1,5 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { CommandIcon, CornerDownLeftIcon } from "lucide-react";
+
+import { Button } from "@zenml/hashi/primitives/button";
+
 import { Keycap, Keys } from "./Keycap";
 
 const meta: Meta<typeof Keycap> = {
@@ -61,5 +65,30 @@ export const KaizenDefault: Story = {
 		<span data-crop="keycap">
 			<Keycap variant="soft">⌘K</Keycap>
 		</span>
+	),
+};
+
+/** Icon keys after a button label: one 16 px cap per key, in the button's own color. */
+export const OnButton: Story = {
+	render: () => (
+		<div className="flex items-center gap-3">
+			<Button size="sm">
+				Send answer
+				<Keys
+					keys={[<CommandIcon key="cmd" />, <CornerDownLeftIcon key="enter" />]}
+					variant="inverse"
+					size="sm"
+					className="gap-0.5"
+				/>
+			</Button>
+			<Button size="sm" variant="outline">
+				Not now
+				<Keys
+					keys={[<CornerDownLeftIcon key="enter" />]}
+					variant="inverse"
+					size="sm"
+				/>
+			</Button>
+		</div>
 	),
 };

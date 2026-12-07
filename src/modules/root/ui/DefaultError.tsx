@@ -12,6 +12,7 @@ import type { ErrorComponentProps } from "@tanstack/react-router";
 import { AlertCircle, RefreshCcw } from "lucide-react";
 
 export function DefaultErrorPage({ error, reset }: ErrorComponentProps) {
+	const message = error instanceof Error ? error.message : "";
 	return (
 		<Empty>
 			<EmptyHeader className="max-w-md">
@@ -29,13 +30,13 @@ export function DefaultErrorPage({ error, reset }: ErrorComponentProps) {
 			</EmptyHeader>
 			<EmptyContent>
 				<div className="w-full max-w-lg rounded-lg border border-border bg-muted/30 px-5 py-4 text-left font-mono text-xs text-pretty text-muted-foreground">
-					{error.message}
+					{message}
 				</div>
 				<Button onClick={reset}>
 					<RefreshCcw className="size-4" />
 					Try again
 				</Button>
-				<ErrorSupportActions details={error.message} />
+				<ErrorSupportActions details={message} />
 			</EmptyContent>
 		</Empty>
 	);
