@@ -131,6 +131,11 @@ export function VersionRail({
 									variant="stage"
 									tone={item.stage.tone}
 									label={item.stage.label}
+									className={
+										selected && item.stage.tone === "off"
+											? "bg-background"
+											: undefined
+									}
 								/>
 							)}
 						</>

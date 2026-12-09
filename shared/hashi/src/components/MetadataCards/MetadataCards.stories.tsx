@@ -115,6 +115,67 @@ export const LongValues: Story = {
 	},
 };
 
+/** A model version's metadata: plain values, a link, and structured values */
+const MODEL_METADATA = {
+	accuracy: 0.9412,
+	framework: "xgboost",
+	is_production_ready: true,
+	model_registry_url:
+		"https://mlflow.internal.example.com/#/models/churn_scoring/versions/14",
+	feature_columns: ["tenure_months", "monthly_charges", "contract_type"],
+	data_split: { train: 0.7, validation: 0.15, test: 0.15 },
+	hyperparameters: {
+		booster: "gbtree",
+		max_depth: 6,
+		learning_rate: 0.05,
+		n_estimators: 400,
+		regularization: { alpha: 0.1, lambda: 1.0, gamma: 0 },
+		early_stopping: { rounds: 25, metric: "logloss", min_delta: 0.0001 },
+		checkpoint: {
+			every_n_rounds: 50,
+			uri: "gs://zenml-artifacts/churn_scoring/checkpoints/2f6c1a9e-4b7d-4f1e-9c3a-8d2b5e7f0a11/epoch_400.ubj",
+		},
+	},
+	confusion_matrix: [
+		[1834, 112],
+		[97, 957],
+	],
+	Evaluation: {
+		dataset: "holdout_2025_03",
+		sample_count: 3000,
+		per_class: {
+			churned: {
+				precision: 0.8952,
+				recall: 0.908,
+				f1: 0.9016,
+				support: 1054,
+			},
+			retained: {
+				precision: 0.9498,
+				recall: 0.9424,
+				f1: 0.9461,
+				support: 1946,
+			},
+		},
+		thresholds: [
+			{ threshold: 0.3, precision: 0.82, recall: 0.96 },
+			{ threshold: 0.5, precision: 0.9, recall: 0.91 },
+			{ threshold: 0.7, precision: 0.95, recall: 0.79 },
+		],
+		feature_importance: Object.fromEntries(
+			Array.from({ length: 76 }, (_, index) => [
+				`feature_${String(index + 1).padStart(2, "0")}_${["tenure", "charges", "support_tickets", "contract", "payment_method"][index % 5]}`,
+				Number((0.3 / (index + 1)).toFixed(4)),
+			])
+		),
+	},
+};
+
+/** Objects and nested lists show as a collapsible JSON tree under their key; big nodes start collapsed */
+export const StructuredValues: Story = {
+	args: { metadata: MODEL_METADATA },
+};
+
 export const Empty: Story = {
 	args: { metadata: {} },
 	play: async ({ canvas }) => {

@@ -70,6 +70,19 @@ export const Following: Story = {
 	},
 };
 
+/** Suggested, but left out of the message: the page's own context the Bot
+ * cannot reach */
+export const Unavailable: Story = {
+	args: {
+		icon: MapPinIcon,
+		label: "This agent",
+		tone: "unavailable",
+		onOpen: fn(),
+		openLabel: "Keep This agent",
+		remove: { label: "Hide This agent", onRemove: fn() },
+	},
+};
+
 export const Uploading: Story = {
 	args: { pending: true },
 };

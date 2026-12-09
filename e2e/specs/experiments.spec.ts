@@ -4,6 +4,7 @@ import {
 	experimentsMocks,
 	experiment,
 	AGENT_ID,
+	COHORT_VERSION_ID,
 	EXPERIMENT_ID,
 	runs,
 } from "../helpers/experiments";
@@ -65,6 +66,33 @@ test("run selection, linked views, evaluation panel and comparison survive navig
 	await expect(
 		page.getByRole("combobox", { name: "Selected run" })
 	).toBeVisible();
+	// Overview skips replays, cohort evaluations, and full cohort-list fan-out
+	// until the user opens the evaluation drawer or Sessions tab.
+	const overviewRequests = getRequests(page);
+	expect(
+		overviewRequests.some((req) => req.template === "/api/v1/replays")
+	).toBe(false);
+	expect(
+		overviewRequests.some(
+			(req) =>
+				req.template === "/api/v1/cohorts" ||
+				req.template === "/api/v1/cohorts/{cohort_id}/versions"
+		)
+	).toBe(false);
+	expect(
+		overviewRequests.some(
+			(req) =>
+				req.template === "/api/v1/ui/sessions" &&
+				(req.query.filter ?? "").includes(COHORT_VERSION_ID)
+		)
+	).toBe(false);
+	expect(
+		overviewRequests.some(
+			(req) =>
+				req.template === "/api/v1/sessions" &&
+				(req.query.filter ?? "").includes(COHORT_VERSION_ID)
+		)
+	).toBe(true);
 	await page
 		.getByRole("button", { name: "Open the policy_adherence evaluation" })
 		.click();

@@ -78,14 +78,26 @@ function baselineSession(
 }
 
 /**
- * The run screen asks `/api/v1/ui/sessions` twice — once for what the run
- * produced, once for the cohort it replayed — and only the second answers this
- * band, so the two are told apart by the cohort version in the filter.
+ * The Overview tab reads cohort recordings from `/api/v1/sessions` without
+ * evaluations, and the Sessions tab / evaluation drawer reads them from
+ * `/api/v1/ui/sessions` with evaluations.
  */
 function cohortScopedSessions(...agentVersionIds: (string | null)[]) {
 	return (req: CapturedRequest) =>
 		(req.query.filter ?? "").includes(COHORT_VERSION_ID)
 			? { next_cursor: null, items: agentVersionIds.map(baselineSession) }
+			: { next_cursor: null, items: [] };
+}
+
+function cohortScopedPlainSessions(...agentVersionIds: (string | null)[]) {
+	return (req: CapturedRequest) =>
+		(req.query.filter ?? "").includes(COHORT_VERSION_ID)
+			? {
+					next_cursor: null,
+					items: agentVersionIds.map(
+						(versionId, index) => baselineSession(versionId, index).session
+					),
+				}
 			: { next_cursor: null, items: [] };
 }
 
@@ -132,6 +144,29 @@ function baseMocks(agentVersions: AgentVersionResponse[]): Mocks {
 						latest_version: 1,
 					},
 				],
+			},
+		},
+		"/api/v1/cohorts/{cohort_id}": {
+			get: {
+				...stamps,
+				id: COHORT_ID,
+				owner_id: ACCOUNT_ID,
+				agent_id: AGENT_ID,
+				name: "refund regressions",
+				description: null,
+				metadata: {},
+				latest_version: 1,
+			},
+		},
+		"/api/v1/cohort-versions/{cohort_version_id}": {
+			get: {
+				...stamps,
+				id: COHORT_VERSION_ID,
+				owner_id: ACCOUNT_ID,
+				cohort_id: COHORT_ID,
+				version: 1,
+				display_version: null,
+				session_count: 1,
 			},
 		},
 		"/api/v1/cohorts/{cohort_id}/versions": {
@@ -254,6 +289,7 @@ test("the band names what moved between the recordings and the run", async ({
 				},
 			}),
 		]),
+		"/api/v1/sessions": { get: cohortScopedPlainSessions(BASELINE_VERSION_ID) },
 		"/api/v1/ui/sessions": { get: cohortScopedSessions(BASELINE_VERSION_ID) },
 	});
 
@@ -354,6 +390,13 @@ test("a mixed cohort scopes the rows, and the picker reaches the other version",
 		]),
 		// Two on v1, one on the spike — so v1 is the default and the rows must
 		// say they speak for two of the three.
+		"/api/v1/sessions": {
+			get: cohortScopedPlainSessions(
+				BASELINE_VERSION_ID,
+				BASELINE_VERSION_ID,
+				OTHER_BASELINE_VERSION_ID
+			),
+		},
 		"/api/v1/ui/sessions": {
 			get: cohortScopedSessions(
 				BASELINE_VERSION_ID,
@@ -408,6 +451,7 @@ test("recordings that name no agent version say so instead of diffing", async ({
 }) => {
 	await mockApi({
 		...baseMocks([agentVersion(RUN_VERSION_ID, 2)]),
+		"/api/v1/sessions": { get: cohortScopedPlainSessions(null) },
 		"/api/v1/ui/sessions": { get: cohortScopedSessions(null) },
 	});
 

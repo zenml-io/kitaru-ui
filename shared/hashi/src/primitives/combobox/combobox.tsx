@@ -133,7 +133,9 @@ function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
 		<ComboboxPrimitive.Empty
 			data-slot="combobox-empty"
 			className={cn(
-				"text-muted-foreground px-2 py-6 text-center text-sm",
+				// Base UI always mounts Empty (it is the live region that announces
+				// "no results"), so it must collapse while it has nothing to say.
+				"text-muted-foreground px-2 py-6 text-center text-sm empty:p-0",
 				className
 			)}
 			{...props}

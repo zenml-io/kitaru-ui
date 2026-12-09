@@ -127,6 +127,29 @@ export function baseMocks(agentVersions: AgentVersionResponse[]): Mocks {
 				],
 			},
 		},
+		"/api/v1/cohorts/{cohort_id}": {
+			get: {
+				...stamps,
+				id: COHORT_ID,
+				owner_id: ACCOUNT_ID,
+				agent_id: AGENT_ID,
+				name: "refund regressions",
+				description: null,
+				metadata: {},
+				latest_version: 1,
+			},
+		},
+		"/api/v1/cohort-versions/{cohort_version_id}": {
+			get: {
+				...stamps,
+				id: COHORT_VERSION_ID,
+				owner_id: ACCOUNT_ID,
+				cohort_id: COHORT_ID,
+				version: 1,
+				display_version: null,
+				session_count: 1,
+			},
+		},
 		"/api/v1/cohorts/{cohort_id}/versions": {
 			get: {
 				next_cursor: null,
@@ -332,6 +355,14 @@ export function experimentsMocks(): Mocks {
 			post: { ...runs[0]!, status: "canceling" },
 		},
 		"/api/v1/evaluators": { get: { items: [evaluator], next_cursor: null } },
+		"/api/v1/sessions": {
+			get: ({ query }) => ({
+				items: (query.filter ?? "").includes(COHORT_VERSION_ID)
+					? [recorded.session]
+					: [],
+				next_cursor: null,
+			}),
+		},
 		"/api/v1/ui/sessions": {
 			get: ({ query }) => ({
 				items: (query.filter ?? "").includes(COHORT_VERSION_ID)

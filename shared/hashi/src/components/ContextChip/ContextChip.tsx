@@ -1,4 +1,5 @@
 import {
+	CircleSlashIcon,
 	GitPullRequestIcon,
 	LinkIcon,
 	LoaderCircleIcon,
@@ -11,7 +12,11 @@ import {
 import { cn } from "@zenml/hashi/lib/utils";
 
 export type ContextChipKind = "attachment" | "url" | "github";
-export type ContextChipTone = "default" | "following" | "destructive";
+export type ContextChipTone =
+	| "default"
+	| "following"
+	| "unavailable"
+	| "destructive";
 
 const icons = {
 	attachment: PaperclipIcon,
@@ -26,6 +31,8 @@ const tones = {
 	default: "bg-muted text-foreground",
 	following:
 		"text-muted-foreground hover:bg-muted hover:text-foreground outline-chip-border -outline-offset-1 outline-1 outline-dashed transition-colors duration-(--motion-feedback)",
+	unavailable:
+		"text-tertiary-foreground line-through hover:bg-muted outline-chip-border -outline-offset-1 outline-1 outline-dashed transition-colors duration-(--motion-feedback)",
 	destructive:
 		"bg-destructive-muted text-destructive-text ring-destructive ring-1 ring-inset",
 } satisfies Record<ContextChipTone, string>;
@@ -40,6 +47,8 @@ export type ContextChipProps = (
 ) & {
 	label: string;
 	/** `following`: suggested, not attached yet (it follows the page).
+	 * `unavailable`: suggested, but left out of the message; a slashed circle
+	 * stands in for the icon.
 	 * `destructive`: the context cannot be used; a warning stands in for the icon */
 	tone?: ContextChipTone;
 	/** Still uploading: a spinner stands in for the icon */
@@ -72,7 +81,9 @@ export function ContextChip({
 		? LoaderCircleIcon
 		: tone === "destructive"
 			? TriangleAlertIcon
-			: (icon ?? icons[kind as ContextChipKind]);
+			: tone === "unavailable"
+				? CircleSlashIcon
+				: (icon ?? icons[kind as ContextChipKind]);
 	const chipClass = cn(chip, tones[tone], className);
 	const body = (
 		<>
