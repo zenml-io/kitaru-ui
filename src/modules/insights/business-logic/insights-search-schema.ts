@@ -17,6 +17,8 @@ export const insightsSearchSchema = z.object({
 	name: z.array(z.string()).catch([]),
 	title: z.array(z.string()).catch([]),
 	import_id: z.array(z.string()).catch([]),
+	experiment_id: z.array(z.string()).catch([]),
+	experiment_run_id: z.array(z.string()).catch([]),
 });
 
 type InsightsSearchParams = z.infer<typeof insightsSearchSchema>;

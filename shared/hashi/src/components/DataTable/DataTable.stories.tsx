@@ -2,11 +2,18 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect } from "storybook/test";
 
-import { Badge } from "@zenml/hashi/primitives/badge";
+import { Ellipsis } from "lucide-react";
+
 import { Button } from "@zenml/hashi/primitives/button";
 import { Checkbox } from "@zenml/hashi/primitives/checkbox";
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuTrigger,
+} from "@zenml/hashi/primitives/dropdown-menu";
+import { IconButton } from "@zenml/hashi/primitives/icon-button";
 import { Label } from "@zenml/hashi/primitives/label";
-import { StatusDot } from "@zenml/hashi/components/StatusDot";
 import { StatusMark } from "@zenml/hashi/components/StatusMark";
 import type { StatusMarkStatus } from "@zenml/hashi/components/StatusMark";
 import { TableIdentityCell } from "@zenml/hashi/components/TableIdentityCell";
@@ -14,8 +21,6 @@ import { TableToolbar } from "@zenml/hashi/components/TableToolbar";
 import { SelectionBar } from "@zenml/hashi/components/SelectionBar";
 import { TableFooter } from "@zenml/hashi/components/TableFooter";
 import { KAIZEN_TABLE_RUNS } from "../../storybook/fixtures";
-import type { ExecStatus } from "@zenml/hashi/lib/state-styles";
-import { getStatusBadgeVariant } from "@zenml/hashi/lib/state-styles";
 
 import { DataTable } from "./DataTable";
 import type {
@@ -44,7 +49,7 @@ interface PipelineRun {
 	id: string;
 	name: string;
 	runId: string;
-	status: ExecStatus;
+	status: StatusMarkStatus;
 	stack: string;
 	duration: string;
 	cost: string;
@@ -93,24 +98,30 @@ const RUNS: PipelineRun[] = [
  * consuming app's `use-column-visibility`-style hook, not the component. */
 const noopResizeHandler = () => () => {};
 
+// The row's status is a mark in its identity cell, never a Status column
+function pipelineIdentity(row: PipelineRun) {
+	return (
+		<TableIdentityCell
+			media={
+				<StatusMark
+					status={row.status}
+					size={16}
+					label={row.status.charAt(0).toUpperCase() + row.status.slice(1)}
+				/>
+			}
+			title={row.name}
+			subtitle={row.runId}
+		/>
+	);
+}
+
 const COLUMNS: DataColumnDef<PipelineRun>[] = [
 	{
 		key: "name",
 		label: "Pipeline",
 		defaultVisible: true,
 		defaultWidth: 220,
-		render: (row) => (
-			<span className="font-medium text-foreground">{row.name}</span>
-		),
-	},
-	{
-		key: "status",
-		label: "Status",
-		defaultVisible: true,
-		defaultWidth: 120,
-		render: (row) => (
-			<Badge variant={getStatusBadgeVariant(row.status)}>{row.status}</Badge>
-		),
+		render: pipelineIdentity,
 	},
 	{
 		key: "stack",
@@ -367,21 +378,18 @@ const COMPOSED_COLUMNS: DataColumnDef<PipelineRun>[] = [
 		defaultWidth: 280,
 		render: (row) => (
 			<TableIdentityCell
-				media={<StatusDot status={row.status} />}
+				media={
+					<StatusMark
+						status={row.status}
+						size={16}
+						label={row.status.charAt(0).toUpperCase() + row.status.slice(1)}
+					/>
+				}
 				title={row.name}
 				titleCopyText={row.name}
 				subtitle={row.runId}
 				subtitleCopyText={row.runId}
 			/>
-		),
-	},
-	{
-		key: "status",
-		label: "Status",
-		defaultVisible: true,
-		defaultWidth: 120,
-		render: (row) => (
-			<Badge variant={getStatusBadgeVariant(row.status)}>{row.status}</Badge>
 		),
 	},
 	{
@@ -433,18 +441,7 @@ const GROUPED_COLUMNS: DataColumnDef<PipelineRun>[] = [
 		label: "Pipeline",
 		defaultVisible: true,
 		defaultWidth: 220,
-		render: (row) => (
-			<span className="font-medium text-foreground">{row.name}</span>
-		),
-	},
-	{
-		key: "status",
-		label: "Status",
-		defaultVisible: true,
-		defaultWidth: 120,
-		render: (row) => (
-			<Badge variant={getStatusBadgeVariant(row.status)}>{row.status}</Badge>
-		),
+		render: pipelineIdentity,
 	},
 	{
 		key: "duration",
@@ -618,9 +615,7 @@ const BANDED_COLUMNS: DataColumnDef<PipelineRun>[] = [
 		label: "Pipeline",
 		defaultVisible: true,
 		defaultWidth: 220,
-		render: (row) => (
-			<span className="font-medium text-foreground">{row.name}</span>
-		),
+		render: pipelineIdentity,
 	},
 	{
 		key: "duration",
@@ -686,9 +681,7 @@ const LONG_HEADER_COLUMNS: DataColumnDef<PipelineRun>[] = [
 		label: "Pipeline",
 		defaultVisible: true,
 		defaultWidth: 220,
-		render: (row) => (
-			<span className="font-medium text-foreground">{row.name}</span>
-		),
+		render: pipelineIdentity,
 	},
 	...LONG_HEADER_KEYS.map((key, index): DataColumnDef<PipelineRun> => ({
 		key,
@@ -957,7 +950,7 @@ export const GroupedHeaders: Story = {
 // LongText — the reason the table is `table-fixed`. Nobody writes a pipeline
 // name or a description to fit a column, and under the browser's default
 // `auto` layout a column is as wide as its content: one long value used to
-// widen its own column until Status, Duration and Cost sat off the right edge,
+// widen its own column until Duration and Cost sat off the right edge,
 // for every row in the table. Fixed layout hands each column the width it
 // declares in `defaultWidth`, so the long value clips instead of shoving.
 //
@@ -981,7 +974,7 @@ const LONG_RUNS: PipelineRun[] = [
 
 // The two free-text columns truncate; the rest are the shared fixtures. Both
 // halves of the story matter: Pipeline and Stack end in an ellipsis, and
-// Status, Duration and Cost are still on screen, which is the part that used
+// Duration and Cost are still on screen, which is the part that used
 // not to be true.
 const LONG_TEXT_COLUMNS: DataColumnDef<PipelineRun>[] = COLUMNS.map((column) =>
 	column.key === "name" || column.key === "stack"
@@ -1306,4 +1299,153 @@ export const SelectionLabels: Story = {
 		await userEvent.click(first);
 		await expect(first).toBeChecked();
 	},
+};
+
+// ---------------------------------------------------------------------------
+// Pinned — the row menu stays at the right edge while the table scrolls
+// sideways, in a spilling list and in the table's own overflow container
+// ---------------------------------------------------------------------------
+
+const PINNED_ROWS = [...RUNS, ...RUNS, ...RUNS].map((row, i) => ({
+	...row,
+	id: `${row.id}-${i}`,
+}));
+
+const PINNED_COLUMNS: DataColumnDef<PipelineRun>[] = [
+	...COLUMNS,
+	{
+		key: "actions",
+		label: "Actions",
+		labelHidden: true,
+		defaultVisible: true,
+		defaultWidth: 48,
+		resizable: false,
+		pinned: "end",
+		render: () => (
+			<DropdownMenu>
+				<DropdownMenuTrigger
+					render={
+						<IconButton
+							icon={<Ellipsis className="size-4" />}
+							label="Row actions"
+							variant="ghost"
+							size="icon"
+						/>
+					}
+				/>
+				<DropdownMenuContent align="end" className="w-40">
+					{ROW_ACTIONS.map((item) => (
+						<DropdownMenuItem
+							key={item.action}
+							variant={item.destructive ? "destructive" : undefined}
+						>
+							{item.label}
+						</DropdownMenuItem>
+					))}
+				</DropdownMenuContent>
+			</DropdownMenu>
+		),
+	},
+];
+
+// The last header and body cells sit flush with the scroller's right edge
+async function expectPinnedAtRightEdge(scroller: HTMLElement) {
+	scroller.scrollLeft = 0;
+	const edge = scroller.getBoundingClientRect().right - scroller.clientLeft;
+	const head = scroller.querySelector("thead tr:last-child th:last-child")!;
+	const cell = scroller.querySelector("tbody tr td:last-child")!;
+	await expect(scroller.scrollWidth).toBeGreaterThan(scroller.clientWidth);
+	await expect(Math.round(head.getBoundingClientRect().right)).toBe(
+		Math.round(edge)
+	);
+	await expect(Math.round(cell.getBoundingClientRect().right)).toBe(
+		Math.round(edge)
+	);
+}
+
+export const PinnedColumn: Story = {
+	render: function Render() {
+		const [picked, setPicked] = useState(new Set([PINNED_ROWS[1]!.id]));
+		return (
+			<div
+				data-testid="scroller"
+				tabIndex={0}
+				className="h-60 w-[420px] overflow-auto rounded-lg border bg-card"
+			>
+				<DataTable
+					rows={PINNED_ROWS}
+					rowKey={(row) => row.id}
+					columns={PINNED_COLUMNS}
+					visibleColumns={new Set(PINNED_COLUMNS.map((c) => c.key))}
+					columnWidths={columnWidthsFor(PINNED_COLUMNS)}
+					headerRowClassName="bg-secondary"
+					rowClassName={() =>
+						"data-[selected]:bg-selected data-[selected]:hover:bg-selected"
+					}
+					selection={{
+						isSelected: (row) => picked.has(row.id),
+						onToggleRow: (row, selected) =>
+							setPicked((current) => {
+								const next = new Set(current);
+								if (selected) next.add(row.id);
+								else next.delete(row.id);
+								return next;
+							}),
+						onToggleAll: (selected) =>
+							setPicked(
+								new Set(selected ? PINNED_ROWS.map((row) => row.id) : [])
+							),
+						allSelected: picked.size === PINNED_ROWS.length,
+						someSelected: picked.size > 0 && picked.size < PINNED_ROWS.length,
+					}}
+					stickyHeader
+					spill
+					emptyState={{ title: "No pipeline runs yet", description: "" }}
+				/>
+			</div>
+		);
+	},
+	play: async ({ canvas }) => {
+		await expectPinnedAtRightEdge(canvas.getByTestId("scroller"));
+	},
+};
+
+export const PinnedRowActions: Story = {
+	render: () => (
+		<div data-testid="frame" className="w-[420px]">
+			<DataTable
+				rows={RUNS}
+				rowKey={(row) => row.id}
+				columns={COLUMNS}
+				visibleColumns={ALL_COLUMN_KEYS}
+				columnWidths={columnWidthsFor(COLUMNS)}
+				rowActions={ROW_ACTIONS}
+				onRowAction={() => {}}
+				emptyState={{ title: "No pipeline runs yet", description: "" }}
+				framed
+			/>
+		</div>
+	),
+	play: async ({ canvas }) => {
+		const scroller = canvas
+			.getByTestId("frame")
+			.querySelector<HTMLElement>('[data-slot="table-container"]')!;
+		await expectPinnedAtRightEdge(scroller);
+	},
+};
+
+export const CapsHeader: Story = {
+	render: () => (
+		<DataTable
+			rows={RUNS}
+			rowKey={(row) => row.id}
+			columns={COLUMNS}
+			visibleColumns={ALL_COLUMN_KEYS}
+			columnWidths={columnWidthsFor(COLUMNS)}
+			headerRowClassName="bg-muted"
+			headerVariant="caps"
+			emptyState={{ title: "No pipeline runs yet", description: "" }}
+			framed
+		/>
+	),
 };

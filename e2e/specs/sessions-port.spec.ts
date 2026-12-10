@@ -211,8 +211,9 @@ test("session links keep their URL tabs and node details remain available", asyn
 	).toBeVisible();
 	await tabs.getByRole("tab", { name: "Evaluations", exact: true }).click();
 	await expect(
-		page.getByRole("link", { name: "policy_check v2", exact: true })
+		page.getByRole("link", { name: "policy_check", exact: true })
 	).toBeVisible();
+	await expect(page.getByText("v2", { exact: true }).first()).toBeVisible();
 	await page.reload();
 	await expect(
 		tabs.getByRole("tab", { name: "Evaluations", exact: true })
@@ -356,8 +357,9 @@ test("a failed session tab retries below the persistent header", async ({
 	failing = false;
 	await page.getByRole("button", { name: "Retry", exact: true }).click();
 	await expect(
-		page.getByRole("link", { name: "policy_check v2", exact: true })
+		page.getByRole("link", { name: "policy_check", exact: true })
 	).toBeVisible();
+	await expect(page.getByText("v2", { exact: true }).first()).toBeVisible();
 });
 
 test("a replay pair keeps the original on the left", async ({ page }) => {

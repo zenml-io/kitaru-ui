@@ -30,3 +30,12 @@ export function secondsToTimeString(seconds: number): string {
 		parts.push(`${remainingSeconds}s`);
 	return parts.join(" ");
 }
+
+/** "1 run", "3 runs"; pass `pluralNoun` for nouns that don't just take an "s" */
+export function pluralize(
+	count: number,
+	noun: string,
+	pluralNoun = `${noun}s`
+): string {
+	return `${count} ${count === 1 ? noun : pluralNoun}`;
+}

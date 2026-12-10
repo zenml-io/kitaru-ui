@@ -1,0 +1,8 @@
+/* ZenML Pro's stylesheet: Hashi, Kitaru, Kaizen and ZenML in one, on the
+   Kaizen theme every product host sets. The Kitaru SPA adds shared-kitaru's
+   shadcn.css on top; no table depends on its variants. */
+@import "../../zenml-pro-ui/src/styles/globals.css";
+@source "../../zenml-pro-ui/src";
+@source "../../../shared/hashi/src/storybook";
+@source "../../../shared/hashi/src/components/DataTable/DataTable.stories.tsx";
+@source "../../../shared/hashi/src/components/Timestamp/Timestamp.stories.tsx";

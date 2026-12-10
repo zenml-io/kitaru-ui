@@ -299,3 +299,36 @@ export function StatusMark({
 		</Tooltip>
 	);
 }
+
+/**
+ * A row's 16px status mark as a button that filters its list by that status.
+ * It sits above the row's link, so it takes the press.
+ */
+export function StatusMarkFilter({
+	status,
+	label,
+	onFilter,
+}: {
+	status: StatusMarkStatus;
+	/** The status as words: the tooltip and name read "Filter by {label}". */
+	label: string;
+	onFilter: () => void;
+}) {
+	return (
+		<Tooltip>
+			<TooltipTrigger
+				render={
+					<button
+						type="button"
+						aria-label={`Filter by ${label}`}
+						onClick={onFilter}
+						className="pointer-events-auto relative z-10 flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+					/>
+				}
+			>
+				<StatusMark status={status} size={16} />
+			</TooltipTrigger>
+			<TooltipContent>Filter by {label}</TooltipContent>
+		</Tooltip>
+	);
+}

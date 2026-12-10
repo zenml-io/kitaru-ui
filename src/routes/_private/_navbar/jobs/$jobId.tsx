@@ -8,6 +8,7 @@ import {
 	JobDetailLoading,
 } from "@zenml/shared-kitaru/modules/jobs";
 import { shortId } from "@zenml/shared-kitaru/utils/short-id";
+import { LinkToWorker } from "@/shared/router/workers-route-adapter";
 import { ensureQueryDataOr404 } from "@/shared/router/utils/ensure-query-data-or-404";
 import { buildPageTitles } from "@/shared/utils/build-page-titles";
 
@@ -39,7 +40,11 @@ export const Route = createFileRoute("/_private/_navbar/jobs/$jobId")({
 function JobDetailRoute() {
 	const { jobId } = Route.useParams();
 	return (
-		<JobDetailContainer jobId={jobId} onPageHeaderChange={useSetPageHeader()} />
+		<JobDetailContainer
+			jobId={jobId}
+			LinkToWorker={LinkToWorker}
+			onPageHeaderChange={useSetPageHeader()}
+		/>
 	);
 }
 

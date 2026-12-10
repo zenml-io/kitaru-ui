@@ -10,8 +10,8 @@ that (see Enforcement below).
 ### Kaizen
 
 `[data-app="kaizen"]` in `src/styles/globals.css` is the Kaizen brand: warm
-stone and sage with Rethink Sans. It is light-only until its dark palette
-lands, so the Storybook decorator removes `.dark` when it is selected. It sets
+stone and sage with Rethink Sans, in light and dark; dark is the
+`[data-app="kaizen"].dark, .dark [data-app="kaizen"]` block. It sets
 the existing semantic tokens plus the semantic tokens in the table below, as
 `oklch()` with the source hex in a comment. Convert hex by script and check
 that each value round-trips to the same 8-bit sRGB. Tokens the prototype never
@@ -100,6 +100,11 @@ token.
 
 ## Adding a component
 
+A component that replaces ad-hoc implementations starts with an audit: grep
+every existing usage in `apps/zenml-pro-ui`, `shared/kitaru` and
+`shared/zenml`, and put a table in the plan mapping each one to the new API,
+with an explicit out-of-scope verdict for any that don't fit.
+
 1. **Place the source.** Every component lives in its own folder, named after
    the component, alongside its stories:
    - `src/primitives/<name>/<name>.tsx` — shadcn-style primitives, kebab-case
@@ -149,25 +154,27 @@ token.
      — never hand-roll approximations of them.
    - A global decorator already applies brand (`data-app`) / mode (`.dark`)
      and a `TooltipProvider`; never set those per story.
-3. **Verify in all four combos.** `pnpm --filter @zenml/hashi storybook`
-   (port 6007) and flip the Brand and Mode toolbars: ZenML/Kitaru ×
-   light/dark, plus Kaizen (light only). A component is not done until all
+3. **Verify in every combo.** `pnpm --filter @zenml/hashi storybook`
+   (port 6007) and flip the Brand and Mode toolbars: ZenML/Kitaru/Kaizen ×
+   light/dark. A component is not done until all
    of them read well.
 4. **Run the gates.**
    - `pnpm --filter @zenml/hashi typecheck` — type-checks the package AND the
      stories + `.storybook/` config (`tsconfig.storybook.json`).
-   - `pnpm --filter @zenml/hashi test` — runs the node guards (including
-     story coverage) and the `*.browser.spec.tsx` component specs.
+   - `pnpm --filter @zenml/hashi exec vitest run --project unit` — runs the
+     node guards (including story coverage). Run only the
+     `*.browser.spec.tsx` specs for the parts you changed; CI runs the full
+     browser suite.
 
 ## Definition of done
 
 - [ ] Colocated `X.stories.tsx` with Default + variants + composed example
-- [ ] All four brand × mode combos verified in the Storybook toolbar
-- [ ] `pnpm test` green
+- [ ] All six brand × mode combos verified in the Storybook toolbar
+- [ ] Unit guards (`--project unit`) and the changed parts' browser specs green
 - [ ] No violations in the Storybook Accessibility panel
 - [ ] `pnpm typecheck` green
 - [ ] No `react-router`, store, data-client, or app-code imports (pure UI)
-- [ ] Component colors use `oklch()` theme tokens with no hex/rgb/hsl.
+- [ ] Component colors use Hashi theme tokens; no color literals.
 - [ ] Text contrast ≥ 4.5:1 (3:1 for large text) on the surfaces it renders on
 - [ ] Icon-only buttons have `aria-label`; images/labeled spans have a role
 
@@ -218,8 +225,11 @@ optional and carries no code link. If you build one:
    fastest path is cloning an existing templated page and rewriting the
    copy). Rules that keep builds consistent:
    - Bind every fill/stroke to a library variable and every text node to a
-     text style — no raw hex, no raw fonts. Audit `textStyleId === ""`
-     before finishing.
+     text style — no raw hex, no raw fonts. Read the ramp with
+     `getLocalTextStylesAsync` and map each text role before creating text; if
+     no style fits, add a named one (`text/<size>[-<weight>]`, `mono/…`,
+     `label/<purpose>`, `heading/<purpose>`) rather than detaching. Audit
+     `textStyleId === ""` before finishing.
    - Variant axes mirror what the stories enumerate — never invent axes the
      code cannot express, and verify visual claims against the component's
      actual CSS, not story labels or comments.
@@ -228,6 +238,15 @@ optional and carries no code link. If you build one:
    - Overlay components (dialogs, sheets, popovers) are built as static
      content surfaces only — portals, backdrops, and animations are
      runtime-only and are not drawn.
+   - Paint opacity on a variable-bound fill does not reach instances: bind
+     tinted fills and strokes to alpha companion variables (`tint/<token>-15`
+     fills, `-30` strokes) instead.
+   - When a build fills a slot (`footerSlot`, `actionsSlot`), build the real
+     component the consumer renders there as its own set, and grep every
+     consumer's className for extra appearances to add as variants.
+   - Before structural edits to the library (slots, restructures), save a
+     named Figma version; publish with a changelog and a team heads-up,
+     without bundling unrelated backlog.
 2. **Add a `parameters.design` link** in the component's stories pointing at the
    set's node URL — embeds the Figma component in Storybook's Design tab
    (`@storybook/addon-designs`).

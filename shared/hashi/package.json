@@ -12,6 +12,7 @@
 		"./components/*": "./src/components/*/*.tsx",
 		"./hooks/*": "./src/hooks/*.ts",
 		"./lib/*": "./src/lib/*.ts",
+		"./storybook/table-review": "./src/storybook/table-review.tsx",
 		"./assets/service-logos/*.svg": "./assets/service-logos/*.svg"
 	},
 	"dependencies": {

@@ -113,6 +113,10 @@ export const Dot: Story = {
 			<StatusPill variant="dot" tone="active" label="Active" />
 			<StatusPill variant="dot" tone="running" label="Running" />
 			<StatusPill variant="dot" tone="stopped" label="Stopped" />
+			<StatusPill variant="dot" tone="success" label="Allocated" />
+			<StatusPill variant="dot" tone="info" label="Waiting" />
+			<StatusPill variant="dot" tone="warning" label="Pending" />
+			<StatusPill variant="dot" tone="error" label="Error" />
 		</div>
 	),
 };

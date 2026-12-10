@@ -390,10 +390,12 @@ test.describe("cohort page", () => {
 		await mockApi(cohortMocks());
 		await page.goto(`${cohortUrl}/experiments`);
 
-		await expect(
-			page.getByRole("link", { name: "policy-retry · run 2" })
-		).toBeVisible();
-		await expect(page.getByText("returns-resolver · v2")).toBeVisible();
+		const runRow = page.getByRole("row").filter({
+			has: page.getByRole("link", { name: "policy-retry · run 2" }),
+		});
+		await expect(runRow).toBeVisible();
+		await expect(runRow.getByText("returns-resolver")).toBeVisible();
+		await expect(runRow.getByText("v2", { exact: true })).toBeVisible();
 		await expect(page.getByRole("button", { name: "Columns" })).toHaveCount(0);
 	});
 

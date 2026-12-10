@@ -32,6 +32,7 @@ const meta: Meta<typeof TableIdentityCell> = {
 		subtitle: { control: "text" },
 		titleCopyText: { control: "text" },
 		subtitleCopyText: { control: "text" },
+		subtitleMeta: { control: "text" },
 	},
 };
 
@@ -177,6 +178,49 @@ export const FullTwoLine: Story = {
 				</TableCell>
 				<TableCell>
 					<Badge variant="warning">Paused</Badge>
+				</TableCell>
+			</TableRow>
+		</DemoTable>
+	),
+};
+
+// ---------------------------------------------------------------------------
+// SubtitleMeta — sans text on the secondary line
+// ---------------------------------------------------------------------------
+
+/**
+ * `subtitleMeta` adds sans text to the secondary line, such as a schedule or a
+ * description. It can stand alone (a scheduled trigger reads by its schedule)
+ * or follow the mono id, which then keeps its width while the meta truncates.
+ */
+export const SubtitleMeta: Story = {
+	render: () => (
+		<DemoTable className="w-xl">
+			<TableRow>
+				<TableCell className="w-full max-w-0">
+					<TableIdentityCell
+						media={<StatusDot status="active" />}
+						title="nightly_retrain"
+						titleCopyText="nightly_retrain"
+						subtitleMeta="Every day at 02:00"
+					/>
+				</TableCell>
+				<TableCell>
+					<Badge variant="success">Active</Badge>
+				</TableCell>
+			</TableRow>
+			<TableRow>
+				<TableCell className="w-full max-w-0">
+					<TableIdentityCell
+						media={<StatusDot status="active" />}
+						title="ci-deploy-key"
+						subtitle="3f2a81c9"
+						subtitleCopyText="3f2a81c9-44d2-4b7e-9c1a-8e5f6a7b8c9d"
+						subtitleMeta="Used by the release workflow to deploy production pipelines"
+					/>
+				</TableCell>
+				<TableCell>
+					<Badge variant="success">Active</Badge>
 				</TableCell>
 			</TableRow>
 		</DemoTable>

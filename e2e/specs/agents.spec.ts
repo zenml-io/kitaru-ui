@@ -83,7 +83,10 @@ test.describe("agents list", () => {
 			page.getByRole("link", { name: "Open agent support-agent" })
 		).toBeVisible();
 		await expect(page.getByText("Forecasts the weather.")).toBeVisible();
-		await expect(page.getByText("No description")).toBeVisible();
+		// No version: a dash stands in for Latest version (empty description is omitted)
+		await expect(
+			page.getByRole("row").filter({ hasText: "support-agent" }).getByText("—")
+		).toHaveCount(1);
 		await expect(page.getByText("v3")).toBeVisible();
 	});
 

@@ -29,15 +29,17 @@ export default defineConfig({
 		],
 	},
 	test: {
+		...(process.env.CI === "true" ? { maxWorkers: 2 } : {}),
 		projects: [
 			{
 				// Component browser specs (*.browser.spec.tsx) in real Chromium.
 				test: {
 					name: "client",
+					...(process.env.CI === "true" ? { maxWorkers: 2 } : {}),
 					expect: { requireAssertions: true },
 					browser: {
 						enabled: true,
-						fileParallelism: false,
+						fileParallelism: process.env.CI === "true",
 						provider: playwright(),
 						instances: [{ browser: "chromium", headless: true }],
 					},
@@ -50,6 +52,7 @@ export default defineConfig({
 				// must ship colocated stories — see src/storybook/story-coverage.test.ts).
 				test: {
 					name: "unit",
+					...(process.env.CI === "true" ? { maxWorkers: 2 } : {}),
 					environment: "node",
 					expect: { requireAssertions: true },
 					include: ["src/**/*.{test,spec}.{js,ts}"],

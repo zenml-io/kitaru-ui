@@ -7,8 +7,7 @@ import {
 import { TableIdentityCell } from "@zenml/hashi/components/TableIdentityCell";
 import { useResizableColumns } from "@zenml/hashi/hooks/use-resizable-columns";
 import { fitListColumns } from "@zenml/hashi/lib/fit-list-columns";
-import { useElementWidth } from "@zenml/hashi/lib/layout-motion";
-import { formatDate } from "@zenml/shared-kitaru/utils/time";
+import { Timestamp } from "@zenml/hashi/components/Timestamp";
 import { shortId } from "@zenml/shared-kitaru/utils/short-id";
 import type { ApiKey } from "../domain/api-key";
 import { apiKeyColumns, type ApiKeyColumnKey } from "./api-key-columns";
@@ -37,7 +36,6 @@ export function ApiKeysTable({
 	renderActive,
 	renderActions,
 }: ApiKeysTableProps) {
-	const [ref, width] = useElementWidth<HTMLDivElement>();
 	const { columnWidths, getResizeHandler } = useResizableColumns(apiKeyColumns);
 	// The API's order until a column is picked.
 	const [sort, setSort] = useState<Sort | null>(null);
@@ -50,21 +48,17 @@ export function ApiKeysTable({
 
 	const { shown, slack } = fitListColumns(apiKeyColumns, {
 		hidden: new Set(),
-		width,
 		columnWidths,
-		lanes: 40 + ACTIONS_WIDTH,
 	});
 	const columns: DataColumnDef<ApiKey>[] = shown.map((column, index) => ({
 		...column,
 		defaultVisible: true,
 		sortable: true,
-		resizable: index > 0 && column.key !== "active",
-		headerClassName: `px-0 pr-3 text-label font-normal normal-case tracking-normal text-tertiary-foreground ${index === 0 ? "pl-5" : ""} ${column === slack ? "w-auto!" : ""} ${sort?.key === column.key ? "font-medium text-foreground" : ""}`,
+		resizable: column !== slack || columnWidths[column.key] === undefined,
+		headerClassName: `px-0 pr-3 ${index === 0 ? "pl-5" : ""} ${column === slack ? "w-auto!" : ""}`,
 		cellClassName: `p-0 pr-3 ${index === 0 ? "pl-5" : ""}`,
 		render: (apiKey) => (
-			<div
-				className={`flex max-w-full min-w-0 items-center overflow-hidden ${index === 0 ? "text-cell-lead text-foreground" : "text-value"}`}
-			>
+			<div className="flex max-w-full min-w-0 items-center overflow-hidden">
 				{column.key === "name" ? (
 					<TableIdentityCell
 						className="max-w-full min-w-0"
@@ -75,22 +69,17 @@ export function ApiKeysTable({
 							/>
 						}
 						title={
-							<span className="truncate font-mono" title={apiKey.name}>
+							<span className="truncate" title={apiKey.name}>
 								{apiKey.name}
 							</span>
 						}
-						subtitle={<span title={apiKey.id}>{shortId(apiKey.id)}</span>}
+						subtitle={shortId(apiKey.id)}
+						subtitleCopyText={apiKey.id}
 					/>
 				) : column.key === "active" ? (
 					renderActive(apiKey)
-				) : apiKey.lastUsedAt ? (
-					<span className="truncate text-label text-muted-foreground">
-						{formatDate(apiKey.lastUsedAt)}
-					</span>
 				) : (
-					<span className="truncate text-label text-tertiary-foreground">
-						Never
-					</span>
+					<Timestamp value={apiKey.lastUsedAt} never />
 				)}
 			</div>
 		),
@@ -102,38 +91,36 @@ export function ApiKeysTable({
 		defaultWidth: ACTIONS_WIDTH,
 		defaultVisible: true,
 		resizable: false,
+		pinned: "end",
 		cellClassName: "p-0 pr-5",
-		render: (apiKey) => (
-			<span className="flex justify-end">{renderActions(apiKey)}</span>
-		),
+		render: renderActions,
 	});
 
 	return (
-		<div ref={ref} className="[&_table]:min-w-0!">
-			<DataTable
-				rows={rows}
-				rowKey={(apiKey) => apiKey.id}
-				columns={columns}
-				visibleColumns={new Set(columns.map((column) => column.key))}
-				columnWidths={columnWidths}
-				getResizeHandler={getResizeHandler}
-				sort={{
-					key: sort?.key ?? null,
-					direction: sort?.direction ?? "asc",
-					onSortChange: (next) =>
-						setSort((current) => ({
-							key: next as ApiKeyColumnKey,
-							direction:
-								current?.key === next && current.direction === "asc"
-									? "desc"
-									: "asc",
-						})),
-				}}
-				headerRowClassName="bg-secondary [&>th]:h-8 [&>th]:after:bg-muted"
-				rowClassName={() => "relative h-14 border-muted"}
-				// The list shows its own empty state in place of the table.
-				emptyState={{ title: "No API keys on this page.", description: "" }}
-			/>
-		</div>
+		<DataTable
+			rows={rows}
+			rowKey={(apiKey) => apiKey.id}
+			columns={columns}
+			visibleColumns={new Set(columns.map((column) => column.key))}
+			columnWidths={columnWidths}
+			getResizeHandler={getResizeHandler}
+			spill
+			sort={{
+				key: sort?.key ?? null,
+				direction: sort?.direction ?? "asc",
+				onSortChange: (next) =>
+					setSort((current) => ({
+						key: next as ApiKeyColumnKey,
+						direction:
+							current?.key === next && current.direction === "asc"
+								? "desc"
+								: "asc",
+					})),
+			}}
+			headerRowClassName="bg-secondary [&>th]:h-8 [&>th]:after:bg-muted"
+			rowClassName={() => "relative h-14 border-muted"}
+			// The list shows its own empty state in place of the table.
+			emptyState={{ title: "No API keys on this page.", description: "" }}
+		/>
 	);
 }

@@ -10,11 +10,9 @@
 
 ## Colors
 
-- ALL color values MUST use oklch() format — never hex, rgb, or hsl
-- This applies to CSS variables, inline values, and any new tokens
+- Reuse an existing Hashi token for every color; never add a new color literal (hex, oklch or rgb) in app code. A missing color is a token request in `shared/hashi`, per `shared/hashi/DESIGN.md`
 - Design tokens live in Hashi, `shared/hashi/src/styles/globals.css`, scoped by `[data-app="kaizen"]`, which `index.html` sets on `<html>`
-- When adding a new color, convert it to oklch first
-- Use existing theme tokens (e.g., `text-foreground`, `bg-card`) before introducing new values
+- Use existing theme tokens (e.g., `text-foreground`, `bg-card`)
 
 ## Component Rules
 
@@ -44,10 +42,10 @@
 
 - NEVER use gradients unless explicitly requested
 - NEVER use glow effects as primary affordances
-- NEVER use purple or multicolor gradients
-- Floating cards and popovers use a border, no shadow
+- Purple follows the Hashi rule (`shared/hashi/DESIGN.md`, Color): never a UI accent, chrome or status color
+- Cards, floating ones included, use a border and no shadow; overlays (popovers, menus, dialogs) take the Hashi overlay shadows (`shared/hashi/DESIGN.md`, Shape and lines)
 - One accent per view, except charts, which follow the chart layers in the Hashi DESIGN.md
-- Use existing theme/Tailwind color tokens before introducing new hex values
+- Use existing theme/Tailwind color tokens
 - `tabular-nums` for all numeric data displays
 - `text-balance` for headings, `text-pretty` for body text
 - Use `truncate` or `line-clamp` for dense UI

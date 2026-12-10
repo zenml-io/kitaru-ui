@@ -21,12 +21,15 @@ interface TableIdentityCellProps {
 	subtitle?: ReactNode;
 	/** Hover-revealed copy button after the subtitle. */
 	subtitleCopyText?: string;
+	/** Sans text after the id on the secondary line (a description, a schedule). */
+	subtitleMeta?: ReactNode;
 	className?: string;
 }
 
 function IdentityCopy({ text, label }: { text: string; label: string }) {
 	return (
-		// The wrapper keeps the press from reaching the row
+		// The wrapper keeps the press from reaching the row; the button sits
+		// above a row's stretched link
 		<span className="contents" onClick={(event) => event.stopPropagation()}>
 			<CopyButton
 				text={text}
@@ -34,7 +37,7 @@ function IdentityCopy({ text, label }: { text: string; label: string }) {
 				copiedLabel="Copied"
 				variant="ghost"
 				size="icon-xs"
-				className="size-(--identity-copy-size) opacity-0 transition-opacity group-hover/identity:opacity-100 focus-visible:opacity-100 data-[popup-open]:opacity-100 [&_svg]:size-(--identity-copy-icon) [tr:hover_&]:opacity-100"
+				className="pointer-events-auto relative z-10 size-(--identity-copy-size) transition-opacity group-hover/identity:opacity-100 focus-visible:opacity-100 data-[popup-open]:opacity-100 [&_svg]:size-(--identity-copy-icon) [@media(hover:hover)]:opacity-0 [tr:hover_&]:opacity-100"
 			/>
 		</span>
 	);
@@ -48,6 +51,7 @@ function TableIdentityCell({
 	meta,
 	subtitle,
 	subtitleCopyText,
+	subtitleMeta,
 	className,
 }: TableIdentityCellProps) {
 	const titleElement = useRender({
@@ -57,6 +61,8 @@ function TableIdentityCell({
 			{ children: title }
 		),
 	});
+
+	const hasSubtitleMeta = subtitleMeta != null && subtitleMeta !== false;
 
 	return (
 		<div
@@ -74,13 +80,25 @@ function TableIdentityCell({
 						<IdentityCopy text={titleCopyText} label="Copy name" />
 					)}
 				</div>
-				{subtitle != null && (
+				{(subtitle != null || hasSubtitleMeta) && (
 					<div className="flex min-w-0 items-center gap-1.5">
-						<span className="truncate font-mono text-(length:--identity-subtitle-size) leading-(--identity-subtitle-leading) text-muted-foreground">
-							{subtitle}
-						</span>
+						{subtitle != null && (
+							<span
+								className={cn(
+									"truncate font-mono text-(length:--identity-subtitle-size) leading-(--identity-subtitle-leading) text-muted-foreground",
+									hasSubtitleMeta && "shrink-0"
+								)}
+							>
+								{subtitle}
+							</span>
+						)}
 						{subtitleCopyText != null && (
 							<IdentityCopy text={subtitleCopyText} label="Copy id" />
+						)}
+						{hasSubtitleMeta && (
+							<span className="min-w-0 truncate text-label text-muted-foreground">
+								{subtitleMeta}
+							</span>
 						)}
 					</div>
 				)}

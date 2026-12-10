@@ -674,14 +674,18 @@
 	/* Completed and failed marks; Kaizen dark lifts them off its dark ground. */
 	--status-mark-success: var(--success);
 	--status-mark-failed: var(--destructive);
-	/* Table text: DataTable cells after the first, and TableIdentityCell's ID
-	   line and its hover copy button. Today's sizes; hosts can set smaller ones.
-	   --identity-subtitle-leading is left unset, so the ID line inherits its
-	   line height as it always has; hosts set it alongside a smaller size. */
-	--data-table-cell-size: var(--text-sm);
-	--identity-subtitle-size: var(--text-2xs);
-	--identity-copy-size: var(--control-height-xs);
-	--identity-copy-icon: 0.875rem;
+	/* Table text: DataTable cells after the first (12px), and
+	   TableIdentityCell's ID line (12px) and its hover copy button. */
+	--data-table-cell-size: var(--text-xs);
+	--data-table-cell-leading: var(--text-xs--line-height);
+	--identity-subtitle-size: var(--text-xs);
+	--identity-subtitle-leading: var(--text-xs--line-height);
+	--identity-copy-size: 1.25rem;
+	--identity-copy-icon: 0.75rem;
+	/* What a pinned DataTable column paints under the row's own colour, so
+	   cells scrolling beneath it stay hidden. Set it to the surface the table
+	   sits on when that is not a card. */
+	--table-pin-ground: var(--card);
 	--tooltip-shadow: 0 0 #0000;
 	/* The note sits on the inverted foreground ground, where the muted text
 	   tokens fail contrast; a dimmed background stays readable in both modes. */

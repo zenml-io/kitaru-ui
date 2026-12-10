@@ -3,6 +3,7 @@ import { expect, waitFor } from "storybook/test";
 
 import {
 	StatusMark,
+	StatusMarkFilter,
 	type StatusMarkSize,
 	type StatusMarkStatus,
 } from "./StatusMark";
@@ -113,6 +114,23 @@ export const WithTooltip: Story = {
 			expect(
 				document.querySelector('[data-slot="tooltip-content"]')
 			).toHaveTextContent("Running")
+		);
+	},
+};
+
+/** In a list that filters by status, the row's mark is the control that sets the filter. */
+export const Filter: Story = {
+	render: () => (
+		<StatusMarkFilter status="failed" label="Failed" onFilter={() => {}} />
+	),
+	play: async ({ canvas, userEvent }) => {
+		await userEvent.hover(
+			canvas.getByRole("button", { name: "Filter by Failed" })
+		);
+		await waitFor(() =>
+			expect(
+				document.querySelector('[data-slot="tooltip-content"]')
+			).toHaveTextContent("Filter by Failed")
 		);
 	},
 };

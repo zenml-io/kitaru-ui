@@ -23,7 +23,7 @@ export function LinkToExperiment({
 			params={{ experimentId }}
 			search={{
 				run: runNumber,
-				tab: view === "sessions" ? "sessions" : undefined,
+				tab: view === "sessions" || view === "insights" ? view : undefined,
 			}}
 			className={className}
 		>

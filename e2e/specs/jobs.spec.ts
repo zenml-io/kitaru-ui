@@ -43,7 +43,7 @@ test.describe("jobs list filters", () => {
 
 	/** Types a run id into the toolbar's filter, adding the Experiment run rule first when it is not there. */
 	async function filterByRun(page: Page, value: string) {
-		await page.getByRole("button", { name: /^Filter/ }).click();
+		await page.getByRole("button", { name: /^Filter(:|$)/ }).click();
 		const field = page.getByRole("option", { name: "Experiment run" });
 		if (await field.isVisible()) await field.click();
 		await page.getByRole("textbox", { name: "Value" }).fill(value);
@@ -157,7 +157,7 @@ test.describe("jobs list filters", () => {
 
 		// A deep link arrives with both applied — the thing local state could not do.
 		await page.goto(`/jobs?run=${RUN_ID}&status=failed`);
-		await page.getByRole("button", { name: /^Filter/ }).click();
+		await page.getByRole("button", { name: /^Filter(:|$)/ }).click();
 		await expect(page.getByRole("textbox", { name: "Value" })).toHaveValue(
 			RUN_ID
 		);
@@ -206,7 +206,7 @@ test.describe("jobs list filters", () => {
 		await expect(page.getByRole("link", { name: "0000a01" })).toBeVisible();
 
 		// Typed and cleared inside the debounce: the held id has to be dropped.
-		await page.getByRole("button", { name: /^Filter/ }).click();
+		await page.getByRole("button", { name: /^Filter(:|$)/ }).click();
 		await page.getByRole("option", { name: "Experiment run" }).click();
 		const value = page.getByRole("textbox", { name: "Value" });
 		await value.fill(RUN_ID);
@@ -720,10 +720,10 @@ test.describe("failed run job link", () => {
 		).toBeVisible();
 
 		// And a row still opens the job's own page, with its failure unfolded.
-		// At the row's start: the status cell's filter sits above the row link.
+		// Past the leading status mark filter in the identity cell.
 		await page
 			.getByRole("link", { name: "8e4a5f33" })
-			.click({ position: { x: 24, y: 24 } });
+			.click({ position: { x: 80, y: 24 } });
 		await expect(page).toHaveURL(`/jobs/${JOB_ID}`);
 		await expect(
 			page.getByText('File "<frozen runpy>", line 198, in _run_module_as_main')
@@ -771,7 +771,7 @@ test.describe("failed run job link", () => {
 				"This experiment run has no matching jobs, or no run has this id."
 			)
 		).toBeVisible();
-		await page.getByRole("button", { name: /^Filter/ }).click();
+		await page.getByRole("button", { name: /^Filter(:|$)/ }).click();
 		await expect(page.getByRole("textbox", { name: "Value" })).toHaveValue(
 			RUN_ID
 		);

@@ -7,6 +7,7 @@ import {
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { FilterInput } from "@zenml/hashi/components/FilterInput";
 import { CopyButton } from "@zenml/hashi/components/CopyButton";
+import { pluralize } from "@zenml/hashi/lib/format";
 import { cn } from "@zenml/hashi/lib/utils";
 
 export function isSafeUrl(value: unknown): value is string {
@@ -65,9 +66,6 @@ function JsonLeaf({ value }: { value: unknown }) {
 		</span>
 	);
 }
-
-const plural = (count: number, noun: string) =>
-	`${count} ${noun}${count === 1 ? "" : "s"}`;
 
 /** One value of a JSON tree; objects and lists open to their children, the first two levels and small ones open at first */
 function JsonNode({
@@ -130,7 +128,7 @@ function JsonNode({
 					) : (
 						<span className="rounded-sm bg-muted px-1 text-(--code-muted) group-hover/json:text-foreground">
 							{opening}
-							{plural(entries.length, list ? "item" : "key")}
+							{pluralize(entries.length, list ? "item" : "key")}
 							{closing}
 						</span>
 					)}

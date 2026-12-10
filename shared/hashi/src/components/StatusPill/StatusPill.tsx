@@ -36,7 +36,14 @@ type StageOwnProps = {
 
 type DotOwnProps = {
 	variant: "dot";
-	tone: "active" | "running" | "stopped";
+	tone:
+		| "active"
+		| "running"
+		| "stopped"
+		| "success"
+		| "info"
+		| "warning"
+		| "error";
 	label: string;
 	className?: string;
 };
@@ -60,11 +67,16 @@ const chatTones = {
 	error: "text-destructive-text",
 };
 
+// Each dot tone's badge fill and dot colour, from the status tokens
 const dotTones = {
-	active: "bg-success",
-	running: "bg-primary",
-	stopped: "bg-faint-foreground",
-};
+	active: { variant: "success", dot: "bg-success" },
+	running: { variant: "success", dot: "bg-primary" },
+	stopped: { variant: "neutral", dot: "bg-faint-foreground" },
+	success: { variant: "success", dot: "bg-success" },
+	info: { variant: "info", dot: "bg-info" },
+	warning: { variant: "warning", dot: "bg-warning" },
+	error: { variant: "destructive", dot: "bg-destructive" },
+} as const;
 
 /** Chat, execution, stage and deployment statuses using Hashi's pill recipes. */
 export function StatusPill(props: StatusPillProps) {
@@ -111,7 +123,7 @@ export function StatusPill(props: StatusPillProps) {
 			<Badge
 				{...rest}
 				data-status-pill="dot"
-				variant={tone === "stopped" ? "neutral" : "success"}
+				variant={dotTones[tone].variant}
 				emphasis="light"
 				className={cn(
 					"gap-1.5 font-medium",
@@ -123,7 +135,7 @@ export function StatusPill(props: StatusPillProps) {
 					aria-hidden
 					shape="round"
 					size="xs"
-					className={dotTones[tone]}
+					className={dotTones[tone].dot}
 				/>
 				{label}
 			</Badge>

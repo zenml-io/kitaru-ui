@@ -33,8 +33,8 @@ The token values Kaizen sets are listed in `CONTRIBUTING.md`.
 
 ZenML is the default brand at `:root`, with light and dark modes. Kitaru
 overrides the shared semantic tokens under `[data-app="kitaru"]`. Kaizen does
-the same under `[data-app="kaizen"]`: warm stone and sage, Rethink Sans, light
-mode only until its dark palette lands. Its tokens are generated from the
+the same under `[data-app="kaizen"]`: warm stone and sage, Rethink Sans, in
+light and dark (dark is the `[data-app="kaizen"].dark, .dark [data-app="kaizen"]` block). Its tokens are generated from the
 prototype's hex values, which stay in comments next to each oklch.
 
 ## Conventions

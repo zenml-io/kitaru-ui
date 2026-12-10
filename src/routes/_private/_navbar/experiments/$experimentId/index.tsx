@@ -16,7 +16,7 @@ import { z } from "zod";
  */
 const searchSchema = z.object({
 	run: z.coerce.number().int().positive().optional(),
-	tab: z.literal("sessions").optional(),
+	tab: z.enum(["sessions", "insights"]).optional(),
 	eval: z.string().optional(),
 });
 
@@ -47,7 +47,10 @@ function ExperimentDetailRoute() {
 			params: { experimentId },
 			search: {
 				run: next.run,
-				tab: next.view === "sessions" ? "sessions" : undefined,
+				tab:
+					next.view === "sessions" || next.view === "insights"
+						? next.view
+						: undefined,
 				eval: next.evaluation,
 			},
 			// Picking a run is not a place you go back to.
@@ -61,7 +64,7 @@ function ExperimentDetailRoute() {
 			onPageHeaderChange={useSetPageHeader()}
 			selection={{
 				run,
-				view: tab === "sessions" ? "sessions" : undefined,
+				view: tab === "sessions" || tab === "insights" ? tab : undefined,
 				evaluation,
 			}}
 			onSelectionChange={selectionChanged}

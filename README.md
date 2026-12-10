@@ -1,14 +1,10 @@
 # Kitaru UI
 
-Kitaru UI is the web dashboard for [Kitaru](https://kitaru.ai) — a durable agent infrastructure framework for Python that enables reliable agent execution with built-in crash recovery, human-in-the-loop approval, and cost tracking. It is a single-page application built with React 19 and Vite.
+Kitaru UI is the open-source web UI for [Kitaru](https://kitaru.ai), model choice and replay-based evals for AI agents. It is a single-page application built with React 19 and Vite.
 
 ## Current Scope
 
-The app currently supports:
-
-- **Server activation** — first-run setup flow when the ZenML server has not yet been activated
-- **Login / session management** — cookie-based authentication with the ZenML backend
-- **Private area shell** — authenticated layout with a placeholder home page
+The app hosts the shared Kitaru screens from `@zenml/shared-kitaru` (agents with their insights, sessions, investigations, cohorts and experiments; evaluators; jobs; workers) plus its own login, API keys and settings, built on Hashi with the Kaizen theme.
 
 ## Tech Stack
 

@@ -112,7 +112,7 @@ All API interactions follow a consistent pattern. Request definitions belong to 
 
 **API ↔ domain mappers** — for any non-trivial transformation between API shape (OpenAPI types) and frontend domain shape, extract the transformation into a dedicated mapper function in `domain/*` using the naming convention:
 
-- `<entity>FromApiToDomain` — e.g. `checkpointFromApiToDomain`, `logsFromApiToDomain`
+- `<entity>FromApiToDomain` — e.g. `sessionFromApiToDomain`, `apiKeyFromApiToDomain`
 - `<entity>FromDomainToApi` — used when sending a domain object back to the API (mirror of `FromApiToDomain`; add when a real write path needs it)
 
 Trivial pass-throughs don't need a mapper — e.g. returning the API array unchanged, or renaming a single field — those can stay inline in the fetch function. Only extract when there's real shape change, enrichment, or normalization.
@@ -172,7 +172,7 @@ See the login form at `src/modules/session/feature/LoginFormContainer.tsx` for t
 - Interface icons come from `lucide-react`. Brand, provider and service logos come from Hashi's service-logo set as SVGR components (`import SlackLogo from "@zenml/hashi/assets/service-logos/slack.svg?react"`); add a logo Hashi lacks there with the `add-service-logo` skill
 - Keep Tailwind utility classes; oxfmt's Tailwind sorting orders them
 - Prefer focused components over overly generic abstractions
-- Keep cross-module `ui/` primitives placement-agnostic: if a shared component is consumed by a different module (for example, a `logs/ui/` primitive used from `executions/feature/`), its props shouldn't name the caller — expose a generic composition slot (`leading?: ReactNode`, `children`, etc.) instead. Module-local `ui/` components used only within their own module can stay module-specific in their props
+- Keep cross-module `ui/` primitives placement-agnostic: if a shared component is consumed by a different module (for example, `sessions/ui/SessionVersionMenu` used from `agents/feature/`), its props shouldn't name the caller — expose a generic composition slot (`leading?: ReactNode`, `children`, etc.) instead. Module-local `ui/` components used only within their own module can stay module-specific in their props
 
 See [DESIGN.md](./DESIGN.md) for design-related guidelines.
 
@@ -182,8 +182,8 @@ See [DESIGN.md](./DESIGN.md) for design-related guidelines.
 - Stick to strict typing: no `any`, prefer `type` aliases, and colocate types near usage
 - Do not use type assertions to hide incompatible or unvalidated data; narrow or validate it instead. `as const` for literal query keys and other immutable literal values is allowed.
 - Use PascalCase for React component and context files (e.g. `Dashboard.tsx`, `DashboardContainer.tsx`, `AuthContext.tsx`)
-- Suffix feature-layer smart components (stateful containers) with `Container` (e.g. `ExecutionContainer.tsx`, `LoginFormContainer.tsx`)
-- Use kebab-case for hook files and start them with `use-` (e.g. `use-flow.tsx`, `use-download-artifact.ts`)
+- Suffix feature-layer smart components (stateful containers) with `Container` (e.g. `ApiKeysPageContainer.tsx`, `LoginFormContainer.tsx`)
+- Use kebab-case for hook files and start them with `use-` (e.g. `use-debounced-value.ts`, `use-investigations-navigation.ts`)
 - Use kebab-case for utilities, API calls, domain-layer files, and business-logic files (e.g. `api-client.ts`, `fetch-device.ts`, `device-queries.ts`)
 - Exception: route files should follow TanStack Router naming requirements when those differ (e.g. pathless/layout route conventions)
 - Use `selectedId?: string` when omission is meaningful. Preserve explicit `null` when the API or state model distinguishes it from an omitted value; do not change those semantics for style.

@@ -3,13 +3,14 @@ import {
 	DataTable,
 	type DataColumnDef,
 } from "@zenml/hashi/components/DataTable";
-import { StatusDot } from "@zenml/hashi/components/StatusDot";
+import { StatusPill } from "@zenml/hashi/components/StatusPill";
 import { TableIdentityCell } from "@zenml/hashi/components/TableIdentityCell";
 import { useResizableColumns } from "@zenml/hashi/hooks/use-resizable-columns";
 import { fitListColumns } from "@zenml/hashi/lib/fit-list-columns";
-import { useElementWidth } from "@zenml/hashi/lib/layout-motion";
 import { Avatar, AvatarFallback } from "@zenml/hashi/primitives/avatar";
-import { formatDate } from "@zenml/shared-kitaru/utils/time";
+import { Badge } from "@zenml/hashi/primitives/badge";
+import { Timestamp } from "@zenml/hashi/components/Timestamp";
+import { shortId } from "@zenml/shared-kitaru/utils/short-id";
 import type { KitaruUser } from "../domain/users";
 import { memberColumns, type MemberColumnKey } from "./member-columns";
 import { initials } from "../domain/initials";
@@ -38,7 +39,6 @@ export function MembersTable({
 	currentUserId,
 	renderActions,
 }: MembersTableProps) {
-	const [ref, width] = useElementWidth<HTMLDivElement>();
 	const { columnWidths, getResizeHandler } = useResizableColumns(memberColumns);
 	const [sort, setSort] = useState<Sort>({
 		key: "createdAt",
@@ -52,21 +52,17 @@ export function MembersTable({
 
 	const { shown, slack } = fitListColumns(memberColumns, {
 		hidden: new Set(),
-		width,
 		columnWidths,
-		lanes: 40 + ACTIONS_WIDTH,
 	});
 	const columns: DataColumnDef<KitaruUser>[] = shown.map((column, index) => ({
 		...column,
 		defaultVisible: true,
 		sortable: true,
-		resizable: index > 0,
-		headerClassName: `px-0 pr-3 text-label font-normal normal-case tracking-normal text-tertiary-foreground ${index === 0 ? "pl-5" : ""} ${column === slack ? "w-auto!" : ""} ${sort.key === column.key ? "font-medium text-foreground" : ""}`,
+		resizable: column !== slack || columnWidths[column.key] === undefined,
+		headerClassName: `px-0 pr-3 ${index === 0 ? "pl-5" : ""} ${column === slack ? "w-auto!" : ""}`,
 		cellClassName: `p-0 pr-3 ${index === 0 ? "pl-5" : ""}`,
 		render: (user) => (
-			<div
-				className={`flex max-w-full min-w-0 items-center overflow-hidden ${index === 0 ? "text-cell-lead text-foreground" : "text-value"}`}
-			>
+			<div className="flex max-w-full min-w-0 items-center overflow-hidden">
 				<MemberCell
 					user={user}
 					column={column.key}
@@ -82,41 +78,37 @@ export function MembersTable({
 		defaultWidth: ACTIONS_WIDTH,
 		defaultVisible: true,
 		resizable: false,
+		pinned: "end",
 		cellClassName: "p-0 pr-5",
-		render: (user) => (
-			<span className="flex justify-end opacity-0 focus-within:opacity-100 has-[[data-popup-open]]:opacity-100 [tr:hover_&]:opacity-100">
-				{renderActions(user)}
-			</span>
-		),
+		render: renderActions,
 	});
 
 	return (
-		<div ref={ref} className="[&_table]:min-w-0!">
-			<DataTable
-				rows={rows}
-				rowKey={(user) => user.id}
-				columns={columns}
-				visibleColumns={new Set(columns.map((column) => column.key))}
-				columnWidths={columnWidths}
-				getResizeHandler={getResizeHandler}
-				sort={{
-					key: sort.key,
-					direction: sort.direction,
-					onSortChange: (next) =>
-						setSort((current) => ({
-							key: next as MemberColumnKey,
-							direction:
-								current.key === next && current.direction === "asc"
-									? "desc"
-									: "asc",
-						})),
-				}}
-				headerRowClassName="bg-secondary [&>th]:h-8 [&>th]:after:bg-muted"
-				rowClassName={() => "relative h-14 border-muted"}
-				// The list shows its own empty state in place of the table.
-				emptyState={{ title: "No members on this page.", description: "" }}
-			/>
-		</div>
+		<DataTable
+			rows={rows}
+			rowKey={(user) => user.id}
+			columns={columns}
+			visibleColumns={new Set(columns.map((column) => column.key))}
+			columnWidths={columnWidths}
+			getResizeHandler={getResizeHandler}
+			spill
+			sort={{
+				key: sort.key,
+				direction: sort.direction,
+				onSortChange: (next) =>
+					setSort((current) => ({
+						key: next as MemberColumnKey,
+						direction:
+							current.key === next && current.direction === "asc"
+								? "desc"
+								: "asc",
+					})),
+			}}
+			headerRowClassName="bg-secondary [&>th]:h-8 [&>th]:after:bg-muted"
+			rowClassName={() => "relative h-14 border-muted"}
+			// The list shows its own empty state in place of the table.
+			emptyState={{ title: "No members on this page.", description: "" }}
+		/>
 	);
 }
 
@@ -145,30 +137,22 @@ function MemberCell({
 				}
 				meta={
 					isCurrentUser && (
-						<span className="shrink-0 rounded-sm bg-muted px-1.5 text-label leading-5 text-muted-foreground-text">
+						<Badge variant="neutral" radius="sm" className="shrink-0">
 							You
-						</span>
+						</Badge>
 					)
 				}
+				subtitle={shortId(user.id)}
+				subtitleCopyText={user.id}
 			/>
 		);
 	if (column === "status")
 		return (
-			<span className="flex items-center gap-1.5 text-label text-keycap">
-				{user.isActive ? (
-					<StatusDot status="completed" />
-				) : (
-					<span
-						aria-hidden
-						className="size-[7px] shrink-0 rounded-full border border-tertiary-foreground"
-					/>
-				)}
-				{user.isActive ? "Active" : "Inactive"}
-			</span>
+			<StatusPill
+				variant="dot"
+				tone={user.isActive ? "active" : "stopped"}
+				label={user.isActive ? "Active" : "Inactive"}
+			/>
 		);
-	return (
-		<span className="truncate text-label text-muted-foreground">
-			{formatDate(user.createdAt)}
-		</span>
-	);
+	return <Timestamp value={user.createdAt} />;
 }
