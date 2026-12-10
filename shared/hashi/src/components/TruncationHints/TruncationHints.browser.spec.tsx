@@ -1,8 +1,9 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it } from "vitest";
-import { userEvent } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 
+import { tableRowLinkClass } from "../DataTable/DataTable";
 import { TooltipProvider } from "../../primitives/tooltip/tooltip";
 import { TruncationHints } from "./TruncationHints";
 
@@ -59,6 +60,28 @@ function render() {
 									}}
 								>
 									Answers support tickets and issues refunds
+								</span>
+							</td>
+						</tr>
+						<tr style={{ position: "relative" }}>
+							<td style={{ width: 120 }}>
+								{/* A DataTable row link, found by its classes alone */}
+								<a
+									href="#row"
+									className={tableRowLinkClass}
+									aria-label="Open linked row"
+									style={{ position: "absolute", inset: 0 }}
+								/>
+								<span
+									style={{
+										display: "block",
+										overflow: "hidden",
+										textOverflow: "ellipsis",
+										whiteSpace: "nowrap",
+										pointerEvents: "none",
+									}}
+								>
+									Escalates billing disputes to a human reviewer
 								</span>
 							</td>
 						</tr>
@@ -154,5 +177,14 @@ describe("TruncationHints", () => {
 		await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
 		await wait(400);
 		expect(hint()).toBeNull();
+	});
+
+	it("reads a clipped cell through a DataTable row link, after the shared delay", async () => {
+		render();
+		await page.getByRole("link", { name: "Open linked row" }).hover();
+		await wait(150);
+		expect(hint()).toBeNull();
+		await wait(300);
+		expect(hint()).toBe("Escalates billing disputes to a human reviewer");
 	});
 });

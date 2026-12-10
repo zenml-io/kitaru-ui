@@ -7,8 +7,8 @@ import { IdValue } from "./IdValue";
 const RUN_ID = "4f2a9c1e-8b7d-4e3a-9f6c-2d1b0a9e8c7f";
 
 /**
- * A resource's ID as a Property value: the full ID in mono, truncating with
- * the whole ID as its title, then a Copy ID button.
+ * A resource's ID as a Property value: the full ID in mono, truncating
+ * (TruncationHints shows it whole), then a Copy ID button.
  */
 const meta = {
 	title: "Components/IdValue",
@@ -29,7 +29,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
 	play: async ({ canvas }) => {
-		await expect(canvas.getByText(RUN_ID)).toHaveAttribute("title", RUN_ID);
+		await expect(canvas.getByText(RUN_ID)).toBeVisible();
 		await expect(canvas.getByRole("button", { name: "Copy ID" })).toBeVisible();
 	},
 };
@@ -37,7 +37,7 @@ export const Default: Story = {
 /** The dense drawer's button */
 export const ExtraSmall: Story = { args: { size: "icon-xs" } };
 
-/** A narrow row truncates the ID; its title keeps the whole */
+/** A narrow row truncates the ID; TruncationHints shows it whole */
 export const Truncated: Story = {
 	render: (args) => (
 		<div className="flex w-48 items-center gap-1">

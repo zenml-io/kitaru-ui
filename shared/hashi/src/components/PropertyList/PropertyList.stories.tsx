@@ -229,9 +229,7 @@ export const Values: Story = {
 		await expect(canvas.getByText("No")).toBeVisible();
 		await expect(canvas.getByText("Yes")).toBeVisible();
 		await expect(canvas.getByText("64, 32, 256")).toBeVisible();
-		await expect(
-			canvas.getByText("ttl_seconds_after_finished")
-		).toHaveAttribute("title", "ttl_seconds_after_finished");
+		await expect(canvas.getByText("ttl_seconds_after_finished")).toBeVisible();
 		await expect(
 			canvas.getByRole("button", { name: "Copy" })
 		).toBeInTheDocument();

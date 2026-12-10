@@ -43,9 +43,7 @@ function TableReference({
 				children: (
 					<>
 						{icon}
-						<span className="truncate" title={children}>
-							{children}
-						</span>
+						<span className="truncate">{children}</span>
 					</>
 				),
 			}

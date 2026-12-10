@@ -9,7 +9,7 @@ import { cn } from "../../lib/utils";
  * sizing, typography, and file:* tokens — compose those per element.
  */
 const inputFieldClassName =
-	"border-input dark:bg-input/30 selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground w-full min-w-0 rounded-(--field-radius) border bg-white transition-[color,box-shadow] outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 focus-visible:border-ring focus-visible:ring-[color:var(--field-ring,color-mix(in_oklab,var(--ring)_50%,transparent))] focus-visible:ring-3 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40";
+	"border-input dark:bg-input/30 selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground w-full min-w-0 rounded-(--field-radius) border bg-white transition-[color,box-shadow] outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 focus-visible:border-ring focus-visible:ring-[color:var(--field-ring,color-mix(in_oklab,var(--ring)_50%,transparent))] focus-visible:ring-3 aria-invalid:border-(--field-invalid-border,var(--destructive)) aria-invalid:ring-[color:var(--field-invalid-ring,color-mix(in_oklab,var(--destructive)_20%,transparent))] dark:aria-invalid:ring-[color:var(--field-invalid-ring,color-mix(in_oklab,var(--destructive)_40%,transparent))]";
 
 function Input({ className, type, ...props }: React.ComponentProps<"input">) {
 	return (

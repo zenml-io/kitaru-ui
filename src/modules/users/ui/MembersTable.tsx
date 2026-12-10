@@ -130,11 +130,7 @@ function MemberCell({
 						<AvatarFallback>{initials(user.name)}</AvatarFallback>
 					</Avatar>
 				}
-				title={
-					<span className="truncate" title={user.name}>
-						{user.name}
-					</span>
-				}
+				title={<span className="truncate">{user.name}</span>}
 				meta={
 					isCurrentUser && (
 						<Badge variant="neutral" radius="sm" className="shrink-0">

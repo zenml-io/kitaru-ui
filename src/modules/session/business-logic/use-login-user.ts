@@ -3,7 +3,11 @@ import { loginUser as loginUserRequest } from "@/modules/session/domain/login-us
 import { type LoginSuccessResponse } from "@/modules/session/domain/types";
 import type { FetchError } from "@zenml/shared-kitaru/api/domain";
 import { useKitaruApiRuntime } from "@zenml/shared-kitaru/contexts";
-import { useMutation, type UseMutationOptions } from "@tanstack/react-query";
+import {
+	useMutation,
+	useQueryClient,
+	type UseMutationOptions,
+} from "@tanstack/react-query";
 
 export function useLoginUser(
 	options?: Omit<
@@ -12,9 +16,16 @@ export function useLoginUser(
 	>
 ) {
 	const { kitaruApiClient } = useKitaruApiRuntime();
+	const queryClient = useQueryClient();
 	const mutation = useMutation({
 		...options,
-		mutationFn: (payload) => loginUserRequest(payload, { kitaruApiClient }),
+		mutationFn: async (payload) => {
+			const response = await loginUserRequest(payload, { kitaruApiClient });
+			// Logout keeps the cache, so drop the previous account's data before
+			// this one's private pages (and its recent places) read it
+			queryClient.clear();
+			return response;
+		},
 	});
 
 	return {

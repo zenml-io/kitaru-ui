@@ -41,6 +41,7 @@ import {
 
 import { useResizableColumns } from "@zenml/hashi/hooks/use-resizable-columns";
 import { cn } from "@zenml/hashi/lib/utils";
+import { ROW_LINK_SELECTOR } from "@zenml/hashi/lib/row-link";
 
 export interface ColumnDef {
 	key: string;
@@ -56,8 +57,8 @@ export interface ColumnDef {
 	 * ("relevance" under "answer-grade"). Renders smaller, regular weight and
 	 * normal-case regardless of the header row's own uppercase/tracking, in
 	 * the header's own colour, so a qualifier reads as prose not another
-	 * kicker. Clips to the column width like the label above it, and repeats as
-	 * its `title` so a clipped one stays readable. */
+	 * kicker. Clips to the column width like the label above it; TruncationHints
+	 * shows a clipped one in full. */
 	headerHint?: string;
 	/** Draws a left border on this column's th + td — marks a column-group
 	 * boundary (e.g. fixed columns vs evaluator columns). */
@@ -230,9 +231,6 @@ export interface DataTableProps<T> {
  */
 export const tableRowLinkClass =
 	"pointer-events-auto absolute inset-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
-
-/** Finds a row's stretched link by the classes `tableRowLinkClass` gives it. */
-const ROW_LINK_SELECTOR = ":is(a, button).absolute.inset-0";
 
 /**
  * For something raised above a row's link only to show a tooltip: hands its
@@ -665,10 +663,7 @@ export function DataTable<T>({
 											    qualifier is part of the same heading, and a second
 											    colour in the header row reads as a second rank.
 											    Size, weight and case carry the hierarchy instead. */}
-											<span
-												className="truncate text-2xs font-normal tracking-normal normal-case"
-												title={c.headerHint}
-											>
+											<span className="truncate text-2xs font-normal tracking-normal normal-case">
 												{c.headerHint}
 											</span>
 										</span>
@@ -863,15 +858,11 @@ function SortableLabel<T>({
 }) {
 	if (column.labelHidden)
 		return <span className="sr-only">{column.label}</span>;
-	// The cell clips; the label carries the ellipsis that says it was cut, and a
-	// `title` so a clipped header stays readable — callers ship non-resizable
-	// columns, so there is otherwise no way back to the full text.
+	// The cell clips; the label carries the ellipsis that says it was cut, and
+	// TruncationHints shows a clipped header in full — callers ship
+	// non-resizable columns, so there is otherwise no way back to the full text.
 	if (!column.sortable || !sort)
-		return (
-			<span className="block truncate" title={column.label}>
-				{column.label}
-			</span>
-		);
+		return <span className="block truncate">{column.label}</span>;
 
 	const active = sort.key === column.key;
 	const SortIcon = !active
@@ -905,7 +896,6 @@ function SortableLabel<T>({
 					"truncate",
 					active && (caps ? "font-bold" : "font-medium")
 				)}
-				title={column.label}
 			>
 				{column.label}
 			</span>

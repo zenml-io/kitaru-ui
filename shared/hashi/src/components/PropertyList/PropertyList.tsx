@@ -161,7 +161,6 @@ function PlainValue({
 	if (!mono && !copy && !wrap) return text;
 	const shown = (
 		<span
-			title={wrap ? undefined : text}
 			className={cn(
 				"min-w-0",
 				wrap ? "break-words whitespace-pre-wrap" : "truncate",
@@ -256,9 +255,7 @@ export function Property({
 		>
 			<Term className={cn(look.label, labelClassName)}>
 				{labelMono && typeof label === "string" ? (
-					<span className="block truncate font-mono" title={label}>
-						{label}
-					</span>
+					<span className="block truncate font-mono">{label}</span>
 				) : (
 					label
 				)}

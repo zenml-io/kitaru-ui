@@ -6,8 +6,11 @@ import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 import { cn } from "../../lib/utils";
 import { usePortalContainer } from "../portal-provider/portal-provider";
 
+/** Default open delay for every tooltip; TruncationHints and hover popovers reuse it so all hints open at one pace */
+const TOOLTIP_DELAY = 300;
+
 function TooltipProvider({
-	delay = 0,
+	delay = TOOLTIP_DELAY,
 	...props
 }: React.ComponentProps<typeof TooltipPrimitive.Provider>) {
 	return (
@@ -124,6 +127,7 @@ function TooltipContent({
 }
 
 export {
+	TOOLTIP_DELAY,
 	Tooltip,
 	TooltipTrigger,
 	TooltipContent,

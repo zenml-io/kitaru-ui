@@ -1,4 +1,5 @@
 import { ShellLayout } from "@/modules/root/ui/ShellLayout";
+import { CommandPaletteProvider } from "@/modules/command-palette";
 import {
 	DEFAULT_SESSIONS_SEARCH,
 	SessionsRouteProvider,
@@ -82,23 +83,25 @@ function NavbarRouteAdapter() {
 											}),
 									}}
 								>
-									<ShellLayout />
-									{/* Floats above every screen. */}
-									<ImportProgressDockContainer
-										currentAgentId={currentAgentId}
-									/>
-									<EvaluationProgressDockContainer
-										onViewSessions={({ agentId, jobId }) =>
-											void navigate({
-												to: agentTabPaths.sessions,
-												params: { agentId },
-												search: fromSessionsSearch({
-													...DEFAULT_SESSIONS_SEARCH,
-													evaluationJobId: jobId,
-												}),
-											})
-										}
-									/>
+									<CommandPaletteProvider>
+										<ShellLayout />
+										{/* Floats above every screen. */}
+										<ImportProgressDockContainer
+											currentAgentId={currentAgentId}
+										/>
+										<EvaluationProgressDockContainer
+											onViewSessions={({ agentId, jobId }) =>
+												void navigate({
+													to: agentTabPaths.sessions,
+													params: { agentId },
+													search: fromSessionsSearch({
+														...DEFAULT_SESSIONS_SEARCH,
+														evaluationJobId: jobId,
+													}),
+												})
+											}
+										/>
+									</CommandPaletteProvider>
 								</ImportsRouteProvider>
 							</JobsRouteProvider>
 						</InsightsRouteProvider>

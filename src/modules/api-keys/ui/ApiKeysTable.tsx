@@ -68,11 +68,7 @@ export function ApiKeysTable({
 								className="size-4 text-tertiary-foreground"
 							/>
 						}
-						title={
-							<span className="truncate" title={apiKey.name}>
-								{apiKey.name}
-							</span>
-						}
+						title={<span className="truncate">{apiKey.name}</span>}
 						subtitle={shortId(apiKey.id)}
 						subtitleCopyText={apiKey.id}
 					/>

@@ -25,7 +25,7 @@ const ORCHESTRATOR: StackComponentHeaderChipResource = {
 /**
  * A compact chip naming one component of a deployment's stack — orchestrator,
  * artifact store, container registry, and so on. It shows the flavor logo (when
- * present) and the flavor or component name, with a hover title carrying the
+ * present) and the flavor or component name, with a tooltip naming the
  * component type. When the viewer lacks access it falls back to a
  * `LockedResourceTag` instead of leaking the name.
  */

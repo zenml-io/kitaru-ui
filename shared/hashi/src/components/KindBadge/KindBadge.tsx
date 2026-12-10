@@ -15,9 +15,7 @@ function KindBadge({
 			radius="sm"
 			className={cn("max-w-full min-w-0", className)}
 		>
-			<span className="truncate" title={children}>
-				{children}
-			</span>
+			<span className="truncate">{children}</span>
 		</Badge>
 	);
 }

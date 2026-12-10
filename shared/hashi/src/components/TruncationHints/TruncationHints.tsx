@@ -2,10 +2,12 @@
 
 import * as React from "react";
 
-import { Tooltip, TooltipContent } from "../../primitives/tooltip/tooltip";
-
-/** Waits like the house tooltips do before a hover counts */
-const DELAY = 300;
+import {
+	TOOLTIP_DELAY,
+	Tooltip,
+	TooltipContent,
+} from "../../primitives/tooltip/tooltip";
+import { ROW_LINK_SELECTOR } from "../../lib/row-link";
 
 /** Keys that scroll the page or a list, so a hint over moving text closes */
 const SCROLL_KEYS = new Set([
@@ -36,6 +38,10 @@ function isClipped(node: Element): node is HTMLElement {
 const hasTooltip = (node: Element) =>
 	node.closest("[data-tooltip-trigger]") !== null;
 
+/** A table row's press cover: a DataTable row link, or anything marked `data-row-cover` */
+const isRowCover = (node: Element) =>
+	node.matches(`[data-row-cover], ${ROW_LINK_SELECTOR}`);
+
 /** The clipped element at this node or above it */
 function clippedFrom(start: Element): HTMLElement | null {
 	for (
@@ -62,8 +68,7 @@ function clippedAt(top: Element, x: number, y: number): HTMLElement | null {
 		return null;
 	const found = clippedFrom(top);
 	if (found) return found;
-	if (!(top instanceof HTMLElement) || top.dataset.rowCover === undefined)
-		return null;
+	if (!isRowCover(top)) return null;
 	const row = top.closest("tr, [role=row]");
 	if (!row) return null;
 	for (const element of row.querySelectorAll("*")) {
@@ -93,7 +98,7 @@ function firstClipped(scope: Element): HTMLElement | null {
 function clippedWithin(target: Element): HTMLElement | null {
 	if (hasTooltip(target)) return null;
 	if (isClipped(target)) return target;
-	if (target instanceof HTMLElement && target.dataset.rowCover !== undefined) {
+	if (isRowCover(target)) {
 		const row = target.closest("tr, [role=row]");
 		return row ? firstClipped(row) : null;
 	}
@@ -133,7 +138,7 @@ function TruncationHints({ maxWidth = 320 }: { maxWidth?: number }) {
 			current = element;
 			timer = setTimeout(
 				() => setShown({ element, text: element.textContent?.trim() ?? "" }),
-				DELAY
+				TOOLTIP_DELAY
 			);
 		};
 		const move = (event: PointerEvent) => {
@@ -142,12 +147,7 @@ function TruncationHints({ maxWidth = 320 }: { maxWidth?: number }) {
 			frame = requestAnimationFrame(() => {
 				const top = document.elementFromPoint(event.clientX, event.clientY);
 				// Under a row's press cover the cell beneath the pointer can change while the cover stays the same
-				if (
-					!top ||
-					(top === lastTop &&
-						!(top instanceof HTMLElement && top.dataset.rowCover !== undefined))
-				)
-					return;
+				if (!top || (top === lastTop && !isRowCover(top))) return;
 				lastTop = top;
 				show(clippedAt(top, event.clientX, event.clientY));
 			});

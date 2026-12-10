@@ -3,6 +3,7 @@ import { queryClient } from "@/modules/root/query-client";
 import { apiClient } from "@/shared/api/domain/api-client";
 import { KITARU_SCOPE_KEY } from "@/shared/api/domain/kitaru-scope";
 import { QueryClientProvider } from "@tanstack/react-query";
+import { TruncationHints } from "@zenml/hashi/components/TruncationHints";
 import { TooltipProvider } from "@zenml/hashi/primitives/tooltip";
 import {
 	KitaruApiClientProvider,
@@ -28,7 +29,10 @@ export function RootProviders({ children }: RootProvidersProps) {
 						apiBaseUrl={apiBaseUrl}
 						kitaruVersionTarget={LATEST_KITARU_VERSION_TARGET}
 					>
-						<TooltipProvider>{children}</TooltipProvider>
+						<TooltipProvider>
+							<TruncationHints />
+							{children}
+						</TooltipProvider>
 					</KitaruProvider>
 				</KitaruApiClientProvider>
 			</QueryClientProvider>

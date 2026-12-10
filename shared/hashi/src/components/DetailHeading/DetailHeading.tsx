@@ -32,10 +32,7 @@ export function DetailHeading({
 			) : (
 				media
 			)}
-			<h1
-				className="min-w-0 truncate font-mono text-h20 font-medium text-foreground"
-				title={name}
-			>
+			<h1 className="min-w-0 truncate font-mono text-h20 font-medium text-foreground">
 				{name}
 			</h1>
 			{copyName && <CopyButton text={name} label="Copy name" />}

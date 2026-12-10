@@ -49,12 +49,19 @@ export function SessionChip({
 					className
 				)}
 			>
-				<span
-					className={cn(id, "text-muted-foreground-text line-through")}
-					title={fullId}
-				>
-					{shortId}
-				</span>
+				<Tooltip>
+					<TooltipTrigger
+						render={
+							<span
+								tabIndex={0}
+								className={cn(id, "text-muted-foreground-text line-through")}
+							/>
+						}
+					>
+						{shortId}
+					</TooltipTrigger>
+					<TooltipContent className="font-mono">{fullId}</TooltipContent>
+				</Tooltip>
 				{note ? (
 					<span className="text-label text-muted-foreground-text">{note}</span>
 				) : null}
@@ -76,9 +83,12 @@ export function SessionChip({
 					aria-hidden
 					className="size-3 shrink-0 text-tertiary-foreground"
 				/>
-				<span className={id} title={fullId}>
-					{shortId}
-				</span>
+				<Tooltip>
+					<TooltipTrigger render={<span tabIndex={0} className={id} />}>
+						{shortId}
+					</TooltipTrigger>
+					<TooltipContent className="font-mono">{fullId}</TooltipContent>
+				</Tooltip>
 				{note ? (
 					<span className="text-label text-muted-foreground-text">{note}</span>
 				) : null}

@@ -78,9 +78,7 @@ function RunBadge({
 		>
 			{status && <StatusMark status={status} size={12} />}
 			{statusLabel && <span className="sr-only">{statusLabel} </span>}
-			<span className="truncate" title={children}>
-				{children}
-			</span>
+			<span className="truncate">{children}</span>
 		</Badge>
 	);
 }

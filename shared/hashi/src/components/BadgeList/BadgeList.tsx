@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactNode, Ref } from "react";
 
 import { CellBadge } from "@zenml/hashi/components/CellBadge";
+import { pressRowLink } from "@zenml/hashi/components/DataTable";
 import { useFitCount } from "@zenml/hashi/hooks/use-fit-count";
 import { cn } from "@zenml/hashi/lib/utils";
 import { Badge } from "@zenml/hashi/primitives/badge";
@@ -9,12 +10,18 @@ import {
 	PopoverContent,
 	PopoverTrigger,
 } from "@zenml/hashi/primitives/popover";
+import {
+	TOOLTIP_DELAY,
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@zenml/hashi/primitives/tooltip";
 
 interface BadgeListItem {
 	key: string;
-	/** The chip's text, and its line in the +N tooltip. */
+	/** The chip's text, and its line in the +N popover. */
 	label: string;
-	/** The full value behind a shortened label (an id), shown on hover. */
+	/** The full value behind a shortened label (an id), in a tooltip on the default chip; ignored with `renderItem`. */
 	title?: string;
 	/** Tints the chip (a resource's kind). Without one it is the filled neutral chip. */
 	variant?: ComponentProps<typeof Badge>["variant"];
@@ -45,21 +52,40 @@ function BadgeList<T extends BadgeListItem>({
 		items.length
 	);
 	const rest = items.slice(fitCount);
-	const chip = (item: T, chipClassName: string, measure = false) =>
-		renderItem ? (
-			renderItem(item, chipClassName)
-		) : (
+	const chip = (item: T, chipClassName: string, measure = false) => {
+		if (renderItem) return renderItem(item, chipClassName);
+		const hinted = !measure && !!item.title;
+		const badge = (
 			<Badge
 				key={item.key}
 				variant={item.variant ?? "neutral"}
 				emphasis={item.variant ? "light" : undefined}
 				radius="sm"
-				title={measure ? undefined : item.title}
-				className={cn("max-w-full min-w-0 tabular-nums", chipClassName)}
+				className={cn(
+					"max-w-full min-w-0 tabular-nums",
+					// Sits above a row's link overlay so the chip can be hovered
+					hinted && "pointer-events-auto relative z-10",
+					chipClassName
+				)}
 			>
 				<span className="truncate">{item.label}</span>
 			</Badge>
 		);
+		if (!hinted) return badge;
+		return (
+			<Tooltip key={item.key}>
+				{/* The trigger's own data-slot would replace the badge's; the press
+				    goes on to the row's link so the row still opens */}
+				<TooltipTrigger
+					data-slot="badge"
+					tabIndex={0}
+					onClick={pressRowLink}
+					render={badge}
+				/>
+				<TooltipContent>{item.title}</TooltipContent>
+			</Tooltip>
+		);
+	};
 
 	return (
 		<span
@@ -75,7 +101,7 @@ function BadgeList<T extends BadgeListItem>({
 				<Popover>
 					<PopoverTrigger
 						openOnHover
-						delay={0}
+						delay={TOOLTIP_DELAY}
 						render={
 							<button
 								type="button"

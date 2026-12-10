@@ -3,6 +3,7 @@ import { createRoot, type Root } from "react-dom/client";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 
+import { TooltipProvider } from "@zenml/hashi/primitives/tooltip";
 import { BadgeList } from "./BadgeList";
 
 (
@@ -55,5 +56,40 @@ describe("BadgeList", () => {
 			.element(page.getByRole("dialog"))
 			.toHaveTextContent(/citation-audit/);
 		expect(onRowClick).not.toHaveBeenCalled();
+	});
+
+	it("shows a chip's full value in a tooltip, raised so a row link does not swallow the hover", async () => {
+		container = document.createElement("div");
+		document.body.append(container);
+		root = createRoot(container);
+		act(() =>
+			root?.render(
+				<TooltipProvider>
+					<div style={{ width: 400 }}>
+						<BadgeList
+							items={[
+								{
+									key: "a",
+									label: "Agent · 95dcab12",
+									title: "019fb387-95dcab12",
+								},
+								{ key: "b", label: "Evaluator" },
+							]}
+						/>
+					</div>
+				</TooltipProvider>
+			)
+		);
+
+		// The first match is the chip shown; the rest are hidden measuring copies
+		const pinned = page.getByText("Agent · 95dcab12").first();
+		const chip = pinned.element().closest("[data-slot=badge]");
+		expect(chip?.className).toContain("pointer-events-auto");
+		expect(chip?.hasAttribute("title")).toBe(false);
+		await pinned.hover();
+		await expect.element(page.getByText("019fb387-95dcab12")).toBeVisible();
+
+		const plain = page.getByText("Evaluator").first().element();
+		expect(plain.closest("[data-tooltip-trigger]")).toBeNull();
 	});
 });
